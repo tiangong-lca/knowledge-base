@@ -2,7 +2,14 @@ import type { Metadata } from 'next';
 import { SiteChrome, SiteProvider } from '@/components/site-header';
 import { getPublishedPaths } from '@/lib/search-entries';
 import { EN_PUBLIC_ENABLED } from '@/lib/i18n';
-import { languageAlternates, localeMetadata, siteOrigin } from '@/lib/seo-policy.mjs';
+import {
+  baiduMobileMeta,
+  buildSocialMetadata,
+  buildVerificationMetadata,
+  languageAlternates,
+  localeMetadata,
+  siteOrigin,
+} from '@/lib/seo-policy.mjs';
 import '../global.css';
 
 export const metadata: Metadata = {
@@ -13,6 +20,8 @@ export const metadata: Metadata = {
     canonical: '/',
     languages: languageAlternates('', EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']),
   },
+  verification: buildVerificationMetadata(),
+  other: baiduMobileMeta,
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -20,20 +29,14 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
   },
-  openGraph: {
-    type: 'website',
-    locale: 'zh_CN',
-    siteName: localeMetadata.zh.siteName,
+  ...buildSocialMetadata({
+    lang: 'zh',
     title: localeMetadata.zh.title,
     description: localeMetadata.zh.description,
-    images: [{ url: '/icon-512x512.png', width: 512, height: 512, alt: localeMetadata.zh.siteName }],
-  },
-  twitter: {
-    card: 'summary',
-    title: `${localeMetadata.zh.title} | ${localeMetadata.zh.siteName}`,
-    description: localeMetadata.zh.description,
-    images: ['/icon-512x512.png'],
-  },
+    canonicalPath: '/',
+    type: 'website',
+    enPublicEnabled: EN_PUBLIC_ENABLED,
+  }),
 };
 
 export default function EntryRootLayout({ children }: { children: React.ReactNode }) {

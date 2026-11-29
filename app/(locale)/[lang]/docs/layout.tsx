@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { SidebarKeyboard } from '@/components/sidebar-keyboard';
+import { SiteFooter } from '@/components/site-footer';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { getSource } from '@/lib/source';
 import { baseOptions } from '@/lib/layout.shared';
@@ -19,9 +20,12 @@ export default async function LocalizedDocsLayout({
   const rawTree = getSource(locale).getPageTree();
   const tree = getWebsiteTree(rawTree, locale);
   return (
-    <DocsLayout {...baseOptions(locale)} tree={tree}>
-      <SidebarKeyboard />
-      {children}
-    </DocsLayout>
+    <>
+      <DocsLayout {...baseOptions(locale)} tree={tree}>
+        <SidebarKeyboard />
+        {children}
+      </DocsLayout>
+      <SiteFooter lang={locale} />
+    </>
   );
 }

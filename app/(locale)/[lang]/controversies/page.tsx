@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Link from 'next/link';
@@ -5,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { PublicationShell } from '@/components/publication-shell';
 import { enClaimsMap } from '@/components/en-chapter-content';
 import { EN_PUBLIC_ENABLED, isSupportedLocale, SUPPORTED_LOCALES } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { readerGuideConfig } from '@/lib/reader-guide';
 import enReaderGuide from '@/config/editions/en/reader-guide.json';
 import controversiesData from '@/config/editions/controversies.json';
@@ -31,7 +32,7 @@ export function generateStaticParams() {
   return SUPPORTED_LOCALES.map(lang => ({ lang }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/controversies', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
@@ -41,8 +42,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       title,
       description,
       alternates,
-      openGraph: { title, description },
-      twitter: { title, description },
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
@@ -52,8 +58,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title,
     description,
     alternates,
-    openGraph: { title, description },
-    twitter: { title, description },
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
   };
 }
 

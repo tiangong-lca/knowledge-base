@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { CopyeditHistoricalTitle } from '@/components/copyedit-history';
@@ -6,7 +7,7 @@ import { formatZhReaderLocator, getEnSourcePublisher, getEnSourceTitle, getEnSou
 import { PublicationNote } from '@/components/publication-note';
 import catalog from '@/lib/catalog';
 import { EN_PUBLIC_ENABLED, isSupportedLocale, SUPPORTED_LOCALES } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { getLegacyCitations, getPrintPages, logicalPageUrl, type ReaderPage } from '@/lib/reader-book';
 import { getSource } from '@/lib/source';
 import { currentReaderOrdinaryAttributes, ChapterContent, LegacyCitationAliases } from '@/components/chapter-content';
@@ -34,22 +35,44 @@ export function generateStaticParams() {
   return SUPPORTED_LOCALES.map(lang => ({ lang }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/print', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
+  const webUnits = getPresentationUnits('web');
+  const chCount = webUnits.filter(u => u.kind === 'chapter').length;
+  const topicCount = webUnits.filter(u => u.kind === 'topic').length;
+  const appCount = webUnits.filter(u => u.kind === 'appendix').length;
   if (lang === 'en') {
-    const webUnits = getPresentationUnits('web');
-    const chCount = webUnits.filter(u => u.kind === 'chapter').length;
-    const topicCount = webUnits.filter(u => u.kind === 'topic').length;
-    const appCount = webUnits.filter(u => u.kind === 'appendix').length;
+    const title = UI_SURFACES.fullTextPrint.en;
+    const description = `Complete continuous reading and printable English edition covering all ${readerParts.length} parts, ${chCount} chapters, ${topicCount} topical essays, ${appCount} appendices, and references.`;
     return {
-      title: UI_SURFACES.fullTextPrint.en,
-      description: `Complete continuous reading and printable English edition covering all ${readerParts.length} parts, ${chCount} chapters, ${topicCount} topical essays, ${appCount} appendices, and references.`,
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
-  return { title: UI_SURFACES.fullTextPrint.zh, alternates };
+  const title = UI_SURFACES.fullTextPrint.zh;
+  const description = `《生命周期评价的前世今生》全书连续阅读与打印版，按 ${readerParts.length} 部 ${chCount} 章、${topicCount} 篇专题、${appCount} 份附录与参考文献连续编排。`;
+  return {
+    title,
+    description,
+    alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
+  };
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

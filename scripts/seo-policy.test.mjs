@@ -3,7 +3,22 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import htmlParser from 'next/dist/compiled/node-html-parser/index.js';
-import { docsSearchMetadata, homePath, languageAlternates, localizedPageAlternates, siteOrigin } from '../lib/seo-policy.mjs';
+import {
+  baiduMobileMeta,
+  buildDocBreadcrumbs,
+  buildDocJsonLd,
+  buildHomeJsonLd,
+  buildSocialMetadata,
+  buildVerificationMetadata,
+  docsSearchMetadata,
+  homePath,
+  languageAlternates,
+  localeMetadata,
+  localizedPageAlternates,
+  organizationId,
+  siblingSites,
+  siteOrigin,
+} from '../lib/seo-policy.mjs';
 
 test('docsSearchMetadata resolves question-led search titles for Chapter 28 while preserving fallback defaults', () => {
   assert.deepEqual(
@@ -75,6 +90,95 @@ test('localizedPageAlternates produces self-referencing canonicals and full bili
     'zh-CN': '/zh/print/',
     en: '/en/print/',
   });
+});
+
+test('Wave 2 SEO policy builders emit canonical Organization @id, JSON-LD, social previews, sibling links, and optional Baidu verification', () => {
+  assert.equal(organizationId, 'https://www.tiangong.earth/#organization');
+  assert.equal(localeMetadata.zh.title, '生命周期评价的前世今生 | 天工 LCA 知识库');
+  assert.equal(localeMetadata.en.title, 'The Past and Present of Life Cycle Assessment | TianGong LCA Knowledge Base');
+  assert.deepEqual(baiduMobileMeta, { 'applicable-device': 'pc,mobile' });
+
+  // Optional Baidu verification: nothing emitted when unset/blank
+  assert.equal(buildVerificationMetadata({}), undefined);
+  assert.equal(buildVerificationMetadata({ BAIDU_SITE_VERIFICATION: '   ' }), undefined);
+  assert.deepEqual(buildVerificationMetadata({ BAIDU_SITE_VERIFICATION: ' codeva-test-123 ' }), {
+    other: { 'baidu-site-verification': 'codeva-test-123' },
+  });
+
+  // Homepage JSON-LD (ZH & EN)
+  for (const lang of ['zh', 'en']) {
+    const ld = buildHomeJsonLd(lang);
+    assert.equal(ld['@context'], 'https://schema.org');
+    const org = ld['@graph'].find((n) => n['@type'] === 'Organization');
+    const site = ld['@graph'].find((n) => n['@type'] === 'WebSite');
+    const book = ld['@graph'].find((n) => n['@type'] === 'Book');
+    assert.equal(org['@id'], 'https://www.tiangong.earth/#organization');
+    assert.equal(org.name, 'TianGong Initiative');
+    assert.equal(org.alternateName, '天工计划');
+    assert.equal(org.url, 'https://www.tiangong.earth');
+    assert.deepEqual(site.publisher, { '@id': 'https://www.tiangong.earth/#organization' });
+    assert.deepEqual(book.publisher, { '@id': 'https://www.tiangong.earth/#organization' });
+    assert.equal(site.url, lang === 'en' ? `${siteOrigin}/en/` : `${siteOrigin}/`);
+    assert.equal(book.inLanguage, lang === 'en' ? 'en' : 'zh-CN');
+  }
+
+  // Doc JSON-LD and BreadcrumbList (never links non-existent /docs/appendices/)
+  const ch28Ld = buildDocJsonLd({
+    lang: 'en',
+    logicalPath: '/docs/book/lca-database-landscape-and-history',
+    canonicalPath: '/en/docs/book/lca-database-landscape-and-history/',
+    headline: 'Comparing & Choosing LCA Background Databases: Regions, Models & Licenses',
+    name: 'Background Database Evolution and Methodological Divergences',
+    description: 'desc',
+    unitKind: 'chapter',
+    ordinal: 28,
+  });
+  const article = ch28Ld['@graph'].find((n) => Array.isArray(n['@type']) && n['@type'].includes('Article'));
+  const crumbs = ch28Ld['@graph'].find((n) => n['@type'] === 'BreadcrumbList');
+  assert.ok(article['@type'].includes('Chapter'));
+  assert.equal(article.position, 28);
+  assert.equal(article.isPartOf['@type'], 'Book');
+  assert.deepEqual(article.publisher, { '@id': 'https://www.tiangong.earth/#organization' });
+  assert.deepEqual(
+    crumbs.itemListElement.map((i) => i.item),
+    [
+      `${siteOrigin}/en/`,
+      `${siteOrigin}/en/docs/book/`,
+      `${siteOrigin}/en/docs/book/lca-database-landscape-and-history/`,
+    ],
+  );
+
+  const appendixCrumbs = buildDocBreadcrumbs('/docs/appendices/lca-timeline', 'zh', '生命周期评价发展大事记');
+  assert.ok(!appendixCrumbs.some((c) => c.item.endsWith('/docs/appendices/')));
+  assert.deepEqual(
+    appendixCrumbs.map((c) => c.item),
+    [
+      `${siteOrigin}/`,
+      `${siteOrigin}/zh/coverage/`,
+      `${siteOrigin}/zh/docs/appendices/lca-timeline/`,
+    ],
+  );
+
+  // Social metadata uses dedicated 1200x630 previews
+  const socialZh = buildSocialMetadata({
+    lang: 'zh',
+    title: '章标题',
+    description: '章描述',
+    canonicalPath: '/zh/docs/book/integrative-ambitions/',
+    type: 'article',
+  });
+  assert.equal(socialZh.openGraph.type, 'article');
+  assert.equal(socialZh.openGraph.images[0].url, '/og-zh.png');
+  assert.equal(socialZh.openGraph.images[0].width, 1200);
+  assert.equal(socialZh.openGraph.images[0].height, 630);
+  assert.equal(socialZh.twitter.card, 'summary_large_image');
+
+  // Sibling site contract: 5 canonical URLs per locale, never /zh/ for static sites
+  assert.equal(siblingSites.zh.length, 5);
+  assert.equal(siblingSites.en.length, 5);
+  for (const site of [...siblingSites.zh, ...siblingSites.en]) {
+    assert.ok(!/\/zh\/?$/.test(site.href), `sibling URL must never point to static /zh/ alias: ${site.href}`);
+  }
 });
 
 function walkHtml(dir) {
@@ -257,5 +361,151 @@ test('rendered static HTML emits exact canonicals, hreflang alternates, and reso
     assert.ok(hasQuestionLink, `missing question-led inbound link to ${check.targetHref} on ${check.file}`);
     const hasExt = anchors.some((a) => a.getAttribute('href') === check.externalHref);
     assert.ok(hasExt, `missing static SSR link to ${check.externalHref} on ${check.file}`);
+  }
+
+  // Wave 2 (#375): verify homepage titles, JSON-LD with canonical Organization @id,
+  // per-chapter OG/Twitter 1200x630 images, distinct ZH descriptions, Baidu mobile meta,
+  // valid BreadcrumbList targets, and all 5 sibling footer links in initial SSR HTML.
+  const homeChecks = [
+    {
+      file: join(outRoot, 'index.html'),
+      lang: 'zh',
+      expectedTitle: '生命周期评价的前世今生 | 天工 LCA 知识库',
+      expectedOgImage: `${siteOrigin}/og-zh.png`,
+      expectedSiblings: siblingSites.zh.map((s) => s.href),
+    },
+    {
+      file: join(outRoot, 'en', 'index.html'),
+      lang: 'en',
+      expectedTitle: 'The Past and Present of Life Cycle Assessment | TianGong LCA Knowledge Base',
+      expectedOgImage: `${siteOrigin}/og-en.png`,
+      expectedSiblings: siblingSites.en.map((s) => s.href),
+    },
+  ];
+  for (const check of homeChecks) {
+    const html = readFileSync(check.file, 'utf8');
+    const doc = htmlParser.parse(html);
+    assert.equal(doc.querySelector('head title')?.text, check.expectedTitle);
+    assert.equal(
+      doc.querySelector('head meta[name="applicable-device"]')?.getAttribute('content'),
+      'pc,mobile',
+    );
+    assert.equal(
+      doc.querySelector('head meta[property="og:image"]')?.getAttribute('content'),
+      check.expectedOgImage,
+    );
+    assert.equal(doc.querySelector('head meta[property="og:image:width"]')?.getAttribute('content'), '1200');
+    assert.equal(doc.querySelector('head meta[property="og:image:height"]')?.getAttribute('content'), '630');
+    assert.equal(
+      doc.querySelector('head meta[name="twitter:card"]')?.getAttribute('content'),
+      'summary_large_image',
+    );
+
+    const ldScripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    assert.ok(ldScripts.length >= 1, `missing JSON-LD on ${check.file}`);
+    const nodes = ldScripts.flatMap((s) => {
+      const parsed = JSON.parse(s.text);
+      return Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+    });
+    const orgNode = nodes.find((n) => n['@type'] === 'Organization');
+    const webSiteNode = nodes.find((n) => n['@type'] === 'WebSite');
+    const bookNode = nodes.find((n) => n['@type'] === 'Book');
+    assert.equal(orgNode?.['@id'], organizationId);
+    assert.equal(webSiteNode?.publisher?.['@id'], organizationId);
+    assert.equal(bookNode?.publisher?.['@id'], organizationId);
+
+    const bodyHrefs = new Set(doc.querySelectorAll('body a[href]').map((a) => a.getAttribute('href')));
+    for (const siblingHref of check.expectedSiblings) {
+      assert.ok(bodyHrefs.has(siblingHref), `missing sibling link ${siblingHref} on ${check.file}`);
+    }
+  }
+
+  // Verify Chapter 28 EN/ZH per-chapter OG, JSON-LD (Article/Chapter + BreadcrumbList), Baidu meta, and sibling links
+  const ch28Wave2Checks = [
+    {
+      file: join(outRoot, 'zh', 'docs', 'book', 'lca-database-landscape-and-history', 'index.html'),
+      expectedOgTitle: '如何比较与选择 LCA 背景数据库：体系演变、系统模型与许可边界',
+      expectedOgImage: `${siteOrigin}/og-zh.png`,
+      expectedSiblings: siblingSites.zh.map((s) => s.href),
+    },
+    {
+      file: join(outRoot, 'en', 'docs', 'book', 'lca-database-landscape-and-history', 'index.html'),
+      expectedOgTitle: 'Comparing & Choosing LCA Background Databases: Regions, Models & Licenses',
+      expectedOgImage: `${siteOrigin}/og-en.png`,
+      expectedSiblings: siblingSites.en.map((s) => s.href),
+    },
+  ];
+  for (const check of ch28Wave2Checks) {
+    const doc = htmlParser.parse(readFileSync(check.file, 'utf8'));
+    assert.equal(
+      doc.querySelector('head meta[property="og:type"]')?.getAttribute('content'),
+      'article',
+    );
+    assert.equal(
+      doc.querySelector('head meta[property="og:title"]')?.getAttribute('content'),
+      check.expectedOgTitle,
+    );
+    assert.equal(
+      doc.querySelector('head meta[property="og:image"]')?.getAttribute('content'),
+      check.expectedOgImage,
+    );
+    assert.equal(
+      doc.querySelector('head meta[name="twitter:card"]')?.getAttribute('content'),
+      'summary_large_image',
+    );
+    assert.equal(
+      doc.querySelector('head meta[name="applicable-device"]')?.getAttribute('content'),
+      'pc,mobile',
+    );
+    const ldScripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    assert.ok(ldScripts.length >= 1, `missing JSON-LD on ${check.file}`);
+    const nodes = ldScripts.flatMap((s) => {
+      const parsed = JSON.parse(s.text);
+      return Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+    });
+    const articleNode = nodes.find((n) => {
+      const types = Array.isArray(n['@type']) ? n['@type'] : [n['@type']];
+      return types.includes('Article') || types.includes('Chapter');
+    });
+    const breadcrumbNode = nodes.find((n) => n['@type'] === 'BreadcrumbList');
+    assert.equal(articleNode?.publisher?.['@id'], organizationId);
+    assert.equal(articleNode?.isPartOf?.['@type'], 'Book');
+    assert.ok(Array.isArray(breadcrumbNode?.itemListElement) && breadcrumbNode.itemListElement.length >= 2);
+    for (const item of breadcrumbNode.itemListElement) {
+      const relPath = item.item.replace(siteOrigin, '').replace(/^\/|\/$/g, '');
+      const diskPath = relPath ? join(outRoot, relPath, 'index.html') : join(outRoot, 'index.html');
+      assert.ok(existsSync(diskPath), `BreadcrumbList item does not exist on disk: ${item.item}`);
+      assert.ok(!/http-equiv=["']refresh["']/i.test(readFileSync(diskPath, 'utf8')), `BreadcrumbList points to redirect: ${item.item}`);
+    }
+    const bodyHrefs = new Set(doc.querySelectorAll('body a[href]').map((a) => a.getAttribute('href')));
+    for (const siblingHref of check.expectedSiblings) {
+      assert.ok(bodyHrefs.has(siblingHref), `missing sibling link ${siblingHref} on ${check.file}`);
+    }
+  }
+
+  // Verify no duplicate descriptions across home and ZH reference pages
+  const zhDescRoutes = [
+    join(outRoot, 'index.html'),
+    join(outRoot, 'zh', 'claims', 'index.html'),
+    join(outRoot, 'zh', 'concepts', 'index.html'),
+    join(outRoot, 'zh', 'sources', 'index.html'),
+    join(outRoot, 'zh', 'research', 'index.html'),
+    join(outRoot, 'zh', 'print', 'index.html'),
+    join(outRoot, 'zh', 'coverage', 'index.html'),
+    join(outRoot, 'zh', 'changes', 'index.html'),
+    join(outRoot, 'zh', 'controversies', 'index.html'),
+  ];
+  const seenDescs = new Map();
+  for (const file of zhDescRoutes) {
+    const doc = htmlParser.parse(readFileSync(file, 'utf8'));
+    const desc = (doc.querySelector('head meta[name="description"]')?.getAttribute('content') ?? '').trim();
+    assert.ok(desc.length >= 15, `missing or short description on ${file}`);
+    assert.ok(!seenDescs.has(desc), `duplicate ZH description between ${seenDescs.get(desc)} and ${file}: ${desc}`);
+    seenDescs.set(desc, file);
+    assert.equal(
+      doc.querySelector('head meta[property="og:image"]')?.getAttribute('content'),
+      `${siteOrigin}/og-zh.png`,
+      `expected dedicated /og-zh.png on ${file}`,
+    );
   }
 });

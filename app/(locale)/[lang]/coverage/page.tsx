@@ -1,8 +1,9 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { PublicationShell } from '@/components/publication-shell';
 import { EN_PUBLIC_ENABLED, isSupportedLocale, SUPPORTED_LOCALES } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { getOrderedPages, logicalPageUrl } from '@/lib/reader-book';
 import { readerGuideConfig } from '@/lib/reader-guide';
 import enReaderGuide from '@/config/editions/en/reader-guide.json';
@@ -17,7 +18,7 @@ export function generateStaticParams() {
   return SUPPORTED_LOCALES.map(lang => ({ lang }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const webUnits = getPresentationUnits('web');
   const chCount = webUnits.filter(u => u.kind === 'chapter').length;
@@ -25,17 +26,35 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const appCount = webUnits.filter(u => u.kind === 'appendix').length;
   const alternates = localizedPageAlternates('/coverage', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = UI_SURFACES.bookGuide.en;
+    const description = `Complete ${readerParts.length}-part, ${chCount}-chapter roadmap, ${topicCount} topical essays, ${appCount} appendices, and reference apparatus.`;
     return {
-      title: UI_SURFACES.bookGuide.en,
-      description: `Complete ${readerParts.length}-part, ${chCount}-chapter roadmap, ${topicCount} topical essays, ${appCount} appendices, and reference apparatus.`,
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
+  const title = UI_SURFACES.bookGuide.zh;
+  const description = `${readerParts.length} 部 ${chCount} 章逻辑主线、多种阅读路径、按问题速查、${topicCount} 篇专题与 ${appCount} 份附录的完整阅读地图。`;
   return {
-    title: UI_SURFACES.bookGuide.zh,
-    description: `${readerParts.length} 部 ${chCount} 章逻辑主线、多种阅读路径、按问题速查、${topicCount} 篇专题与 ${appCount} 份附录的完整阅读地图。`,
+    title,
+    description,
     alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
   };
 }
 

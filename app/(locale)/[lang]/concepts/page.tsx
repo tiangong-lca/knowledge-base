@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PublicationShell } from '@/components/publication-shell';
@@ -7,7 +8,7 @@ import enMappingsFile from '@/knowledge/editions/en/mappings.json';
 import { formatEnConceptTitle } from '@/lib/en-citation-format';
 import { formatMathNotation } from '@/scripts/reader-math-notation.mjs';
 import { EN_PUBLIC_ENABLED, isSupportedLocale } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import catalog from '@/lib/catalog';
 
@@ -27,18 +28,40 @@ const EN_RELATIONS: Record<string, string> = {
   unresolved: 'Unresolved',
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/concepts', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = UI_SURFACES.conceptIndex.en;
+    const description = 'Core LCA concepts, cross-framework definitions, and conceptual mappings.';
     return {
-      title: UI_SURFACES.conceptIndex.en,
-      description: 'Core LCA concepts, cross-framework definitions, and conceptual mappings.',
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
-  return { title: UI_SURFACES.conceptIndex.zh, alternates };
+  const title = UI_SURFACES.conceptIndex.zh;
+  const description = '生命周期评价核心术语与概念索引，对照英文原词、来源标准体系定义及跨体系条件映射关系。';
+  return {
+    title,
+    description,
+    alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
+  };
 }
 
 export default async function LocalizedConceptsPage({ params }: { params: Promise<{ lang: string }> }) {

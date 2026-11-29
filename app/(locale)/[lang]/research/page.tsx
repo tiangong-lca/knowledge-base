@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import catalog from '@/lib/catalog';
@@ -12,23 +13,45 @@ import {
   getEnSourceVersion,
 } from '@/lib/en-citation-format';
 import { EN_PUBLIC_ENABLED, isSupportedLocale } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import rawMap from '@/knowledge/research/literature-map.json';
 import rawLedger from '@/knowledge/research/readings.json';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/research', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = `${UI_SURFACES.references.en} — Bibliography`;
+    const description = 'Primary standards, reports, scholarly papers, and verified passage-level reading locators.';
     return {
-      title: `${UI_SURFACES.references.en} — Bibliography`,
-      description: 'Primary standards, reports, scholarly papers, and verified passage-level reading locators.',
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
-  return { title: `${UI_SURFACES.references.zh} — 原始书目`, alternates };
+  const title = `${UI_SURFACES.references.zh} — 原始书目`;
+  const description = '全书引用的原始报告、方法论文、国际标准与软件文档书目，附具体章节页码定位。';
+  return {
+    title,
+    description,
+    alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
+  };
 }
 
 export default async function LocalizedResearchPage({ params }: { params: Promise<{ lang: string }> }) {
