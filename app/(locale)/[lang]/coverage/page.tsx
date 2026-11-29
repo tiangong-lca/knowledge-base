@@ -312,9 +312,14 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
                 { href: '/en/timeline/', title: UI_SURFACES.timeline.en, desc: 'Key historical milestones from 1969 to 2026 with source provenance.' },
                 { href: '/en/print/', title: UI_SURFACES.fullTextPrint.en, desc: 'Complete book assembled in one continuous printable document.' },
                 { href: '/en/changes/', title: UI_SURFACES.revisionsErrata.en, desc: 'Reader-facing revisions, chapter updates, and errata submission.' },
+                { href: 'https://www.tiangong.earth/en/lca-database', title: 'TianGong Open LCA Database', desc: 'Browse open public unit-process, elementary-flow, and regional LCI records structured around the open TIDAS specification.' },
               ].map(tool => (
                 <li key={tool.href} className={styles.unitCard}>
-                  <Link href={tool.href} className={styles.unitLink}>{tool.title}</Link>
+                  {tool.href.startsWith('http') ? (
+                    <a href={tool.href} className={styles.unitLink}>{tool.title}</a>
+                  ) : (
+                    <Link href={tool.href} className={styles.unitLink}>{tool.title}</Link>
+                  )}
                   <p className={styles.unitDesc}>{tool.desc}</p>
                 </li>
               ))}
@@ -567,14 +572,23 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             <p className={styles.sectionMeta}>从正文注释直达原始文献、术语定义与修订记录</p>
           </div>
           <ul className={styles.cardGrid}>
-            {readerGuideConfig.tools.map(tool => (
-              <li key={tool.href} className={styles.unitCard}>
-                <Link href={zhHref(tool.href)} className={styles.unitLink}>
-                  {tool.title}
-                </Link>
-                <p className={styles.unitDesc}>{tool.description}</p>
-              </li>
-            ))}
+            {readerGuideConfig.tools.map(tool => {
+              const targetHref = zhHref(tool.href);
+              return (
+                <li key={tool.href} className={styles.unitCard}>
+                  {targetHref.startsWith('http') ? (
+                    <a href={targetHref} className={styles.unitLink}>
+                      {tool.title}
+                    </a>
+                  ) : (
+                    <Link href={targetHref} className={styles.unitLink}>
+                      {tool.title}
+                    </Link>
+                  )}
+                  <p className={styles.unitDesc}>{tool.description}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </div>
