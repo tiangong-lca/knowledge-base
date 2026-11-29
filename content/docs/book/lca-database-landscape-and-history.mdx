@@ -1,9 +1,11 @@
 ---
 title: 背景数据库的演变与方法差异
-description: 梳理背景数据库从早期清单表到解耦链接系统的演进脉络与主流范式边界，对照系统模型、聚合形态、地理残差与资本品截断四重底层分歧。
+description: 如何按地区、系统模型与许可边界比较和选择 LCA 背景数据库？本章对照 ecoinvent、Sphera MLC（原 GaBi）、欧盟 EF 3.1、USLCI、IDEA、CLCD、AGRIBALYSE、投入产出模型与天工开放规范，梳理四代演进与系统模型、聚合形态、地理残差、资本品截断四重分歧。
 ---
 
 ## 从手工清单表到解耦链接 [#从手工清单表到解耦链接]
+
+开展一项生命周期评价时，研究者常首先面对一个实际问题：该如何在 ecoinvent、Sphera MLC（原 GaBi）、欧盟 EF 3.1、USLCI、IDEA、CLCD、AGRIBALYSE、投入产出模型与开放数据规范之间比较和选择背景数据库？不同数据库在地区代表性、系统模型、聚合深度与许可边界上的差异，并非偶然的技术细节，而是各自历史源流与制度目标的直接产物。下面先梳理背景数据库的四代演进，再依循治理定位、系统模型、地理残差与资本品截断四条主线展开对照。
 
 <Prose ids="cl-db26-why-background-db cl-db26-early-tables-to-ecoinvent-v1 cl-db26-linked-to-federated-era" />
 
@@ -24,6 +26,8 @@ description: 梳理背景数据库从早期清单表到解耦链接系统的演�
 | 农业食品与化工专库（Agri-footprint、WFLDB、Carbon Minds） | Blonk、Agroscope/Quantis、Carbon Minds 等专业机构 | 全球作物饲料畜牧加工或国别工艺路线级化学品 | 细分农业／化工单元过程与汇总清单 | 部分库并行经济／质量／能量分配变体或工艺路线对比 | 商业或联盟许可，集成于主流 LCA 软件 |
 | 投入产出与社会风险矩阵（USEEIO v2.0、EXIOBASE 3、PSILCA、SHDB） | 美国 EPA、EXIOBASE 联盟、GreenDelta、New Earth 等 | 全经济体货币—环境矩阵及贸易耦合社会风险工时 | 对称投入产出矩阵＋环境或社会风险卫星账户 | 行业／商品技术投影，零上游截断（详见《混合清单》与《社会表现与影响》） | USEEIO 开源可复现、EXIOBASE 科研开放；PSILCA/SHDB 为商业许可 |
 
+按表 1 筛选背景数据库时，通常须同时核对四项约束：目标供应链所在地区（如欧洲合规供应链、北美公有领域基准或中国与亚太本土电网及工业链条）、研究是否受法定规则锁定（例如欧盟 PEF/OEF 须采用 EF 合规次级库，建筑声明常受 EN 15804 约束）、是否需要透明单元过程以替换前景电网或传播不确定性，以及团队对商业授权与二次分发的许可承受范围。若希望直接检视采用开放数据规范（TIDAS）与公开过程元数据结构组织的生命周期数据目录，可结合表 1 浏览[天工 LCA 公开数据库目录](https://www.tiangong.earth/zh-CN/lca-database)，对照单元过程、基本流与数据来源的公开呈现方式（关于公开数据契约与消费端合规门禁的权责边界，另见[数据适用性](/docs/book/data-applicability/)）。
+
 ## 系统模型与聚合形态 [#系统模型与聚合形态]
 
 <Prose ids="cl-db27-same-product-different-scores cl-db27-ecoinvent-four-system-models cl-db27-cross-db-multifunctionality-split cl-db27-unit-vs-aggregated-processes cl-db27-aggregation-locks-assumptions" />
@@ -43,5 +47,7 @@ description: 梳理背景数据库从早期清单表到解耦链接系统的演�
 | 资本品与截断准则 | 全库默认纳入厂房、设备与基础设施；过程级截断 | 多数工业过程默认排除或选择性纳入资本品 | 物料、能量与各影响类别累计截断均低于 3.0%；资本品依规则限定 | 资本品覆盖度不均；早期 USLCI 单库存在未闭合上游缺口 | 原则上全经济体零上游截断（是否含固定资本形成取决于扩展配置） |
 
 <Prose ids="cl-db27-method-divergence-bridge" />
+
+在正式锁定背景数据库前，建议对照表 2 逐项核查四项前提：所选系统模型（Cut-off、APOS、Consequential 或 CFF）是否与研究目的和第三部规范一致（各系统模型的机制辨析另见[系统模型辨读](/docs/allocation/)）、交付颗粒度是否满足前景电网替换与不确定性传播需求、地理残差与运输／网损边界是否会与前景过程重复计入，以及资本品与时间基准是否对比较方案构成非对称偏置。各主流数据库的版本演进速查见[标准与方法版本谱系](/docs/appendices/standards-and-methods-lineage/)；如需进一步检索按地区与行业分类的开放过程清单实例，也可前往[天工 LCA 数据库](https://www.tiangong.earth/zh-CN/lca-database)查阅公开记录。
 
 继续阅读：[流与过程的跨库对应](/docs/book/elementary-flows-and-lcia-coupling/)。

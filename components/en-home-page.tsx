@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getSource } from '@/lib/source';
+import enReaderGuide from '@/config/editions/en/reader-guide.json';
 import { NumberedTitle } from '@/components/numbered-heading';
 import { EN_PARTS, UI_SURFACES } from '@/lib/ui-glossary';
 import { getPresentationUnits, readerParts } from '@/scripts/reader-numbering.mjs';
@@ -9,6 +10,7 @@ const logicalKey = (url: string) => url.replace(/^\/(zh|en)(?=\/|$)/, '').replac
 export function EnHomePage() {
   const enPages = new Map(getSource('en').getPages().map(page => [logicalKey(page.url), page]));
   const units = getPresentationUnits('web');
+  const unitByKey = new Map(units.map(unit => [unit.key, unit]));
   const chapters = units.filter(unit => unit.kind === 'chapter');
   const topics = units.filter(unit => unit.kind === 'topic');
   const appendices = units.filter(unit => unit.kind === 'appendix');
@@ -60,6 +62,29 @@ export function EnHomePage() {
             <strong>Revisable Judgment</strong>
           </div>
           <div className="figure-foot">History · Methods · Argument</div>
+        </div>
+      </section>
+
+      <section className="reading-section" aria-labelledby="en-home-practical-questions">
+        <div className="section-heading">
+          <h2 id="en-home-practical-questions">Start from Practical Questions</h2>
+          <Link href="/en/coverage/#en-problem-routes">All Questions &amp; Reading Paths</Link>
+        </div>
+        <div className="chapter-list">
+          {enReaderGuide.problemRoutes.map(prob => {
+            const primary = prob.targets[0];
+            if (!primary) return null;
+            const targetUnit = unitByKey.get(primary.route);
+            return (
+              <Link className="chapter-row" href={`/en${primary.route}/`} key={prob.id}>
+                <div>
+                  <h3>{prob.question}</h3>
+                  <p>{prob.summary}</p>
+                </div>
+                <span className="chapter-action">{targetUnit?.ordinal ? `Chapter ${targetUnit.ordinal}` : 'Read'}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -158,6 +183,9 @@ export function EnHomePage() {
           <Link href="/en/changes/">
             {UI_SURFACES.revisionsErrata.en}<span>Reader-facing revisions and errata reporting</span>
           </Link>
+          <a href="https://www.tiangong.earth/en/lca-database">
+            TianGong Open LCA Database<span>Public unit-process, elementary-flow, and regional LCI catalog</span>
+          </a>
         </div>
       </section>
     </main>

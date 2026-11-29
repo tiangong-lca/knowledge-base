@@ -3,7 +3,40 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import htmlParser from 'next/dist/compiled/node-html-parser/index.js';
-import { homePath, languageAlternates, localizedPageAlternates, siteOrigin } from '../lib/seo-policy.mjs';
+import { docsSearchMetadata, homePath, languageAlternates, localizedPageAlternates, siteOrigin } from '../lib/seo-policy.mjs';
+
+test('docsSearchMetadata resolves question-led search titles for Chapter 28 while preserving fallback defaults', () => {
+  assert.deepEqual(
+    docsSearchMetadata('/docs/book/lca-database-landscape-and-history', 'zh', {
+      title: '背景数据库的演变与方法差异',
+      description: 'desc-zh',
+    }),
+    {
+      title: '如何比较与选择 LCA 背景数据库：体系演变、系统模型与许可边界',
+      description: 'desc-zh',
+    },
+  );
+  assert.deepEqual(
+    docsSearchMetadata('/docs/book/lca-database-landscape-and-history/', 'en', {
+      title: 'Background Database Evolution and Methodological Divergences',
+      description: 'desc-en',
+    }),
+    {
+      title: 'Comparing & Choosing LCA Background Databases: Regions, Models & Licenses',
+      description: 'desc-en',
+    },
+  );
+  assert.deepEqual(
+    docsSearchMetadata('/docs/book/data-applicability', 'zh', {
+      title: '数据适用性',
+      description: 'fallback-desc',
+    }),
+    {
+      title: '数据适用性',
+      description: 'fallback-desc',
+    },
+  );
+});
 
 test('localizedPageAlternates produces self-referencing canonicals and full bilingual hreflang alternates', () => {
   assert.deepEqual(localizedPageAlternates('', 'zh', ['zh', 'en']), {
@@ -146,5 +179,83 @@ test('rendered static HTML emits exact canonicals, hreflang alternates, and reso
     const xml = readFileSync(sitemapPath, 'utf8');
     assert.ok(!xml.includes('/zh/timeline/'), 'sitemap.xml should not list non-canonical /zh/timeline/ alias');
     assert.ok(!xml.includes('/en/timeline/'), 'sitemap.xml should not list non-canonical /en/timeline/ alias');
+  }
+
+  // Wave 0 (#374): verify Chapter 28 bilingual search metadata, contextual static SSR links to
+  // www.tiangong.earth LCA database catalog, and question-led inbound links from entry pages.
+  const ch28Checks = [
+    {
+      file: join(outRoot, 'zh', 'docs', 'book', 'lca-database-landscape-and-history', 'index.html'),
+      expectedTitle: '如何比较与选择 LCA 背景数据库：体系演变、系统模型与许可边界 | 天工 LCA 知识库',
+      expectedDescSubstring: '如何按地区、系统模型与许可边界比较和选择 LCA 背景数据库',
+      expectedExternalHref: 'https://www.tiangong.earth/zh-CN/lca-database',
+    },
+    {
+      file: join(outRoot, 'en', 'docs', 'book', 'lca-database-landscape-and-history', 'index.html'),
+      expectedTitle: 'Comparing & Choosing LCA Background Databases: Regions, Models & Licenses | TianGong LCA Knowledge Base',
+      expectedDescSubstring: 'How do you compare and choose an LCA background database by region, system model, and license?',
+      expectedExternalHref: 'https://www.tiangong.earth/en/lca-database',
+    },
+  ];
+  for (const check of ch28Checks) {
+    assert.ok(existsSync(check.file), `missing rendered Chapter 28 HTML: ${check.file}`);
+    const doc = htmlParser.parse(readFileSync(check.file, 'utf8'));
+    assert.equal(doc.querySelector('head title')?.text, check.expectedTitle);
+    const metaDesc = doc.querySelector('head meta[name="description"]')?.getAttribute('content') ?? '';
+    assert.ok(metaDesc.includes(check.expectedDescSubstring), `unexpected meta description on ${check.file}: ${metaDesc}`);
+    const extLinks = doc
+      .querySelectorAll('article a[href], main a[href]')
+      .filter((a) => a.getAttribute('href') === check.expectedExternalHref);
+    assert.ok(extLinks.length >= 1, `missing static SSR link to ${check.expectedExternalHref} in ${check.file}`);
+  }
+
+  const inboundChecks = [
+    {
+      file: join(outRoot, 'index.html'),
+      targetHref: '/zh/docs/book/lca-database-landscape-and-history/',
+      anchorNeedle: '如何按地区、系统模型与许可边界比较和选择 LCA 背景数据库',
+      externalHref: 'https://www.tiangong.earth/zh-CN/lca-database',
+    },
+    {
+      file: join(outRoot, 'en', 'index.html'),
+      targetHref: '/en/docs/book/lca-database-landscape-and-history/',
+      anchorNeedle: 'How should I compare and choose an LCA background database by region, system model, and license',
+      externalHref: 'https://www.tiangong.earth/en/lca-database',
+    },
+    {
+      file: join(outRoot, 'zh', 'coverage', 'index.html'),
+      targetHref: '/zh/docs/book/lca-database-landscape-and-history/',
+      anchorNeedle: '如何按地区、系统模型与许可边界比较和选择背景数据库',
+      externalHref: 'https://www.tiangong.earth/zh-CN/lca-database',
+    },
+    {
+      file: join(outRoot, 'en', 'coverage', 'index.html'),
+      targetHref: '/en/docs/book/lca-database-landscape-and-history/',
+      anchorNeedle: 'How to compare and choose LCA background databases by region, model & license',
+      externalHref: 'https://www.tiangong.earth/en/lca-database',
+    },
+    {
+      file: join(outRoot, 'zh', 'docs', 'book', 'index.html'),
+      targetHref: '/zh/docs/book/lca-database-landscape-and-history/',
+      anchorNeedle: '如何比较与选择 LCA 背景数据库',
+      externalHref: 'https://www.tiangong.earth/zh-CN/lca-database',
+    },
+    {
+      file: join(outRoot, 'en', 'docs', 'book', 'index.html'),
+      targetHref: '/en/docs/book/lca-database-landscape-and-history/',
+      anchorNeedle: 'how to compare and choose an LCA background database',
+      externalHref: 'https://www.tiangong.earth/en/lca-database',
+    },
+  ];
+  for (const check of inboundChecks) {
+    assert.ok(existsSync(check.file), `missing entry HTML: ${check.file}`);
+    const doc = htmlParser.parse(readFileSync(check.file, 'utf8'));
+    const anchors = doc.querySelectorAll('body a[href]');
+    const hasQuestionLink = anchors.some(
+      (a) => a.getAttribute('href') === check.targetHref && a.text.includes(check.anchorNeedle),
+    );
+    assert.ok(hasQuestionLink, `missing question-led inbound link to ${check.targetHref} on ${check.file}`);
+    const hasExt = anchors.some((a) => a.getAttribute('href') === check.externalHref);
+    assert.ok(hasExt, `missing static SSR link to ${check.externalHref} on ${check.file}`);
   }
 });

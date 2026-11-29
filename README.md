@@ -14,8 +14,8 @@ checkPaths:
   - "package.json"
   - "app/**"
   - "scripts/**"
-lastReviewedAt: 2026-11-28
-lastReviewedCommit: 61f409f51013aff363da55a13d6a19f16653a1bb
+lastReviewedAt: 2026-11-29
+lastReviewedCommit: a3afd992b5ffd47be129116713bcc2766067557c
 ---
 
 # LCA Living Knowledge Base and Review

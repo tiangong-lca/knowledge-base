@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getOrderedPages } from '@/lib/reader-book';
+import { readerGuideConfig } from '@/lib/reader-guide';
 import { NumberedTitle } from '@/components/numbered-heading';
 import { EN_PUBLIC_ENABLED } from '@/lib/i18n';
 import { UI_SURFACES } from '@/lib/ui-glossary';
@@ -10,6 +11,7 @@ const logicalKey = (url: string) => url.replace(/^\/(zh|en)(?=\/|$)/, '').replac
 export function ZhHomePage() {
   const pages = new Map(getOrderedPages().map(page => [logicalKey(page.url), page]));
   const units = getPresentationUnits('web');
+  const unitByKey = new Map(units.map(unit => [unit.key, unit]));
   const chapters = units.filter(unit => unit.kind === 'chapter');
   const topics = units.filter(unit => unit.kind === 'topic');
   const appendices = units.filter(unit => unit.kind === 'appendix');
@@ -61,6 +63,29 @@ export function ZhHomePage() {
             <strong>理解判断</strong>
           </div>
           <div className="figure-foot">历史 · 方法 · 论证</div>
+        </div>
+      </section>
+
+      <section className="reading-section" aria-labelledby="home-practical-questions">
+        <div className="section-heading">
+          <h2 id="home-practical-questions">从高频实务问题切入</h2>
+          <Link href="/zh/coverage/#problem-routes">全部问题与阅读路径</Link>
+        </div>
+        <div className="chapter-list">
+          {readerGuideConfig.problemRoutes.map(prob => {
+            const primary = prob.targets[0];
+            if (!primary) return null;
+            const targetUnit = unitByKey.get(primary.route);
+            return (
+              <Link className="chapter-row" href={`/zh${primary.route}/`} key={prob.id}>
+                <div>
+                  <h3>{prob.question}</h3>
+                  <p>{prob.summary}</p>
+                </div>
+                <span className="chapter-action">{targetUnit?.label ?? '查阅'}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -155,6 +180,9 @@ export function ZhHomePage() {
           <Link href="/zh/changes/">
             {UI_SURFACES.revisionsErrata.zh}<span>读者可见修订与勘误入口</span>
           </Link>
+          <a href="https://www.tiangong.earth/zh-CN/lca-database">
+            天工开放 LCA 数据库<span>公开过程、基本流与区域生命周期清单目录</span>
+          </a>
         </div>
       </section>
     </main>

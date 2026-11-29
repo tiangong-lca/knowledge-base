@@ -10,7 +10,7 @@ import { EN_PARTS, getEnNumberedToc, getEnUnitLabel, getNumberedToc, getUnitNumb
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import { EN_PUBLIC_ENABLED, SUPPORTED_LOCALES, isSupportedLocale, type Locale } from '@/lib/i18n';
 import { getMDXComponents } from '@/mdx-components';
-import { languageAlternates } from '@/lib/seo-policy.mjs';
+import { docsSearchMetadata, languageAlternates } from '@/lib/seo-policy.mjs';
 
 export const dynamicParams = false;
 
@@ -28,9 +28,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!page) return {};
   const logicalPath = `/docs${slug?.length ? `/${slug.join('/')}` : ''}`;
   const publishedLocales = availableDocLocales(slug).filter((l) => l === 'zh' || EN_PUBLIC_ENABLED);
-  return {
+  const searchMeta = docsSearchMetadata(logicalPath, locale, {
     title: page.data.title,
     description: page.data.description,
+  });
+  return {
+    title: searchMeta.title,
+    description: searchMeta.description,
     robots: locale === 'en' && !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     alternates: {
       canonical: page.url.endsWith('/') ? page.url : `${page.url}/`,

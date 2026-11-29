@@ -1,9 +1,11 @@
 ---
 title: Background Database Evolution and Methodological Divergences
-description: Tracing how background LCA databases evolved from printed tables into decoupled linked systems and major database paradigms, then contrasting divergences across system models, aggregation depth, geographic residuals, and capital-goods cut-offs.
+description: How do you compare and choose an LCA background database by region, system model, and license? Contrast ecoinvent, Sphera MLC (formerly GaBi), EU EF 3.1, USLCI, IDEA, CLCD, AGRIBALYSE, input–output matrices, and open TianGong (TIDAS) specifications across four foundational methodological divergences.
 ---
 
 ## From Printed Tables to Decoupled Systems [#from-printed-tables-to-decoupled-systems]
+
+Before assembling an inventory, practitioners face a recurring practical question: how should you compare and choose among background databases such as ecoinvent, Sphera MLC (formerly GaBi), EU EF 3.1, USLCI, IDEA, CLCD, AGRIBALYSE, input–output matrices, and open data specifications? Differences in regional coverage, system models, aggregation depth, and licensing are not incidental details—they reflect each database's institutional lineage and intended use. This chapter first traces four generations of database evolution, then contrasts mainstream paradigms across governance, system models, geographic residuals, and capital-goods boundaries.
 
 <Prose ids="cl-db26-why-background-db cl-db26-early-tables-to-ecoinvent-v1 cl-db26-linked-to-federated-era" />
 
@@ -24,6 +26,8 @@ Table 1. Comparative matrix of eight mainstream LCA background database paradigm
 | Agri-food and chemical specialty libraries (Agri-footprint, WFLDB, Carbon Minds) | Blonk, Agroscope/Quantis, Carbon Minds | Global crops, feed, livestock, food processing, or route-specific regional chemicals | Specialized agri-food or chemical unit and aggregated datasets | Multi-variant allocation options (economic/mass/energy) or regional technology-route contrasts | Commercial or consortium license; integrated in major LCA software |
 | Input–output & social risk matrices (USEEIO v2.0, EXIOBASE 3, PSILCA, SHDB) | U.S. EPA, EXIOBASE Consortium, GreenDelta, New Earth | Economy-wide monetary–environmental matrices and trade-coupled social risk hours | Symmetric IO matrices + environmental or social satellite accounts | Industry/commodity technology projection; zero upstream truncation (see Hybrid Inventory Analysis and Social Performance and Impacts) | USEEIO open-source reproducible; EXIOBASE open for research; PSILCA/SHDB commercial |
 
+When narrowing candidate databases from Table 1, four constraints typically govern selection together: geographic fit for the target supply chain (such as European regulatory baselines, U.S. public-domain chains, or domestic Chinese and Asia-Pacific grids and industry), statutory lock-in (for example, EU PEF/OEF studies bound to EF secondary datasets or construction declarations governed by EN 15804), the need for transparent unit processes to substitute local electricity or propagate uncertainty, and licensing terms for commercial use and redistribution. Readers wishing to inspect a live public catalog organized around the open TianGong LCA Data System specification (TIDAS) and transparent unit-process metadata can explore the [TianGong Open LCA Database](https://www.tiangong.earth/en/lca-database) alongside Table 1 (for how open semantic contracts remain separate from downstream compliance gates, see [Data Applicability](/en/docs/book/data-applicability/)).
+
 ## System Models and Aggregation Depth [#system-models-and-aggregation-depth]
 
 <Prose ids="cl-db27-same-product-different-scores cl-db27-ecoinvent-four-system-models cl-db27-cross-db-multifunctionality-split cl-db27-unit-vs-aggregated-processes cl-db27-aggregation-locks-assumptions" />
@@ -43,5 +47,7 @@ Table 2. Foundational methodological comparison of five major background databas
 | Capital goods & cut-off rules | Capital goods and infrastructure included by default across most processes; process cut-offs | Industrial profiles frequently exclude or selectively include capital goods | Cumulative cut-offs < 3.0% for mass, energy, and each impact category; rule-bound capital goods | Uneven capital-goods coverage; standalone USLCI historically has unclosed upstream gaps | Zero upstream economy-wide truncation (capital formation depends on endogenization) |
 
 <Prose ids="cl-db27-method-divergence-bridge" />
+
+Before locking in a background database for a study, verify four premises against Table 2: whether the system model (Cut-off, APOS, Consequential, or CFF) matches the study goal and Part III rules (see [Reading System Models](/en/docs/allocation/) for a focused breakdown), whether delivery granularity supports local-grid substitution and uncertainty propagation, whether geographic residuals and embedded transport or grid losses risk double-counting against foreground activities, and whether capital-goods coverage or reference-year lags bias one alternative over another. For a chronological version reference across major databases, see [Standards, Methods, and Databases Version Lineage](/en/docs/appendices/standards-and-methods-lineage/); to browse open process datasets organized by region and sector, consult the [TianGong LCA Database](https://www.tiangong.earth/en/lca-database).
 
 Continue reading: [Cross-Database Mapping of Flows and Processes](/en/docs/book/elementary-flows-and-lcia-coupling/).
