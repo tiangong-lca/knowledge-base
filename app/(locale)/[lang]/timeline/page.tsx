@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PublicationShell } from '@/components/publication-shell';
 import { LcaTimeline } from '@/components/lca-timeline';
 import { EN_PUBLIC_ENABLED, isSupportedLocale } from '@/lib/i18n';
-import { languageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, languageAlternates } from '@/lib/seo-policy.mjs';
 import { TIMELINE_MILESTONES } from '@/lib/timeline-data';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import { getPresentationUnits } from '@/scripts/reader-numbering.mjs';
@@ -13,17 +13,37 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   const languages = languageAlternates('/docs/appendices/lca-timeline', EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = 'LCA Historical Timeline (1969–2026)';
+    const description = `Interactive timeline of ${TIMELINE_MILESTONES.length} life cycle assessment milestones across five historical eras, with primary-source citations and chapter links.`;
+    const canonical = '/en/docs/appendices/lca-timeline/';
     return {
-      title: 'LCA Historical Timeline (1969–2026)',
-      description: `Interactive timeline of ${TIMELINE_MILESTONES.length} life cycle assessment milestones across five historical eras, with primary-source citations and chapter links.`,
-      alternates: { canonical: '/en/docs/appendices/lca-timeline/', languages },
+      title,
+      description,
+      alternates: { canonical, languages },
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
+  const title = '生命周期评价发展大事记';
+  const description = '从 1969 年饮料容器研究到 2026 年欧盟数字产品护照与前瞻动态方法，按时期与主题串联全书关键历史节点、文献来源与对应正文。';
+  const canonical = '/zh/docs/appendices/lca-timeline/';
   return {
-    title: '生命周期评价发展大事记',
-    description: '从 1969 年饮料容器研究到 2026 年欧盟数字产品护照与前瞻动态方法，按时期与主题串联全书关键历史节点、文献来源与对应正文。',
-    alternates: { canonical: '/zh/docs/appendices/lca-timeline/', languages },
+    title,
+    description,
+    alternates: { canonical, languages },
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
   };
 }
 

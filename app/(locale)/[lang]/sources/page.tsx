@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PublicationShell } from '@/components/publication-shell';
@@ -12,23 +13,45 @@ import {
   getEnSourceVersion,
 } from '@/lib/en-citation-format';
 import { EN_PUBLIC_ENABLED, isSupportedLocale } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { formatMathNotation } from '@/scripts/reader-math-notation.mjs';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import catalog, { getClaimEvidence } from '@/lib/catalog';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/sources', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = `${UI_SURFACES.references.en} — Citation Locators`;
+    const description = 'Primary source versions, passage-level citation locators, and linked English notes.';
     return {
-      title: `${UI_SURFACES.references.en} — Citation Locators`,
-      description: 'Primary source versions, passage-level citation locators, and linked English notes.',
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
-  return { title: `${UI_SURFACES.references.zh} — 引文定位`, alternates };
+  const title = `${UI_SURFACES.references.zh} — 引文定位`;
+  const description = '全书原始参考文献的版本信息、逐段引文定位与对应章末注释索引。';
+  return {
+    title,
+    description,
+    alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
+  };
 }
 
 export default async function LocalizedSourcesPage({ params }: { params: Promise<{ lang: string }> }) {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PublicationShell } from '@/components/publication-shell';
@@ -11,23 +12,45 @@ import {
   getEnSourceVersion,
 } from '@/lib/en-citation-format';
 import { EN_PUBLIC_ENABLED, isSupportedLocale } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { formatMathNotation } from '@/scripts/reader-math-notation.mjs';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import catalog, { getClaimEvidence } from '@/lib/catalog';
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/claims', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = UI_SURFACES.chapterNotes.en;
+    const description = 'Chapter-end notes, primary-source citations, validity scopes, caveats, and premise links.';
     return {
-      title: UI_SURFACES.chapterNotes.en,
-      description: 'Chapter-end notes, primary-source citations, validity scopes, caveats, and premise links.',
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
-  return { title: UI_SURFACES.chapterNotes.zh, alternates };
+  const title = UI_SURFACES.chapterNotes.zh;
+  const description = '全书各章章末注释汇编，集中查阅每条论述的原始文献依据、推理前提、适用范围与边界条件。';
+  return {
+    title,
+    description,
+    alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
+  };
 }
 
 export default async function LocalizedClaimsPage({ params }: { params: Promise<{ lang: string }> }) {

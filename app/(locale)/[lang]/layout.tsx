@@ -3,7 +3,15 @@ import { notFound } from 'next/navigation';
 import { SiteChrome, SiteProvider } from '@/components/site-header';
 import { EN_PUBLIC_ENABLED, SUPPORTED_LOCALES, isSupportedLocale, toHtmlLang, type Locale } from '@/lib/i18n';
 import { getPublishedPaths } from '@/lib/search-entries';
-import { homePath, languageAlternates, localeMetadata, siteOrigin } from '@/lib/seo-policy.mjs';
+import {
+  baiduMobileMeta,
+  buildSocialMetadata,
+  buildVerificationMetadata,
+  homePath,
+  languageAlternates,
+  localeMetadata,
+  siteOrigin,
+} from '@/lib/seo-policy.mjs';
 import '../../global.css';
 
 export const dynamicParams = false;
@@ -17,15 +25,18 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const locale: Locale = isSupportedLocale(lang) ? lang : 'zh';
   const meta = localeMetadata[locale];
   const isEn = locale === 'en';
+  const canonical = homePath(locale);
   return {
     metadataBase: new URL(siteOrigin),
     title: { default: meta.title, template: meta.titleTemplate },
     description: meta.description,
     robots: isEn && !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     alternates: {
-      canonical: homePath(locale),
+      canonical,
       languages: languageAlternates('', EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']),
     },
+    verification: buildVerificationMetadata(),
+    other: baiduMobileMeta,
     icons: {
       icon: [
         { url: '/favicon.ico', sizes: 'any' },
@@ -33,21 +44,14 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ],
       apple: [{ url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
     },
-    openGraph: {
-      type: 'website',
-      locale: meta.openGraphLocale,
-      alternateLocale: isEn ? ['zh_CN'] : (EN_PUBLIC_ENABLED ? ['en_US'] : []),
-      siteName: meta.siteName,
+    ...buildSocialMetadata({
+      lang: locale,
       title: meta.title,
       description: meta.description,
-      images: [{ url: '/icon-512x512.png', width: 512, height: 512, alt: meta.siteName }],
-    },
-    twitter: {
-      card: 'summary',
-      title: `${meta.title} | ${meta.siteName}`,
-      description: meta.description,
-      images: ['/icon-512x512.png'],
-    },
+      canonicalPath: canonical,
+      type: 'website',
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
   };
 }
 

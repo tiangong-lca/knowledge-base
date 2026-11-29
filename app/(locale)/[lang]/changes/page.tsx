@@ -1,10 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PublicationNote } from '@/components/publication-note';
 import { PublicationShell } from '@/components/publication-shell';
 import { getBuildIdentity } from '@/lib/build-identity';
 import { EN_PUBLIC_ENABLED, isSupportedLocale, SUPPORTED_LOCALES } from '@/lib/i18n';
-import { localizedPageAlternates } from '@/lib/seo-policy.mjs';
+import { buildSocialMetadata, localizedPageAlternates } from '@/lib/seo-policy.mjs';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import { buildPublicRevisionsAndErrata } from '@/scripts/reader-public-revisions.mjs';
 
@@ -37,21 +38,39 @@ export function generateStaticParams() {
   return SUPPORTED_LOCALES.map(lang => ({ lang }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   const alternates = localizedPageAlternates('/changes', lang, EN_PUBLIC_ENABLED ? ['zh', 'en'] : ['zh']);
   if (lang === 'en') {
+    const title = UI_SURFACES.revisionsErrata.en;
+    const description = 'Reader-facing content revisions, structural updates, and errata for The Past and Present of Life Cycle Assessment.';
     return {
-      title: UI_SURFACES.revisionsErrata.en,
-      description: 'Reader-facing content revisions, structural updates, and errata for The Past and Present of Life Cycle Assessment.',
+      title,
+      description,
       alternates,
+      ...buildSocialMetadata({
+        lang: 'en',
+        title,
+        description,
+        canonicalPath: alternates.canonical,
+        enPublicEnabled: EN_PUBLIC_ENABLED,
+      }),
       robots: !EN_PUBLIC_ENABLED ? { index: false, follow: false } : undefined,
     };
   }
+  const title = UI_SURFACES.revisionsErrata.zh;
+  const description = '《生命周期评价的前世今生》的内容修订、结构调整与勘误记录。';
   return {
-    title: UI_SURFACES.revisionsErrata.zh,
-    description: '《生命周期评价的前世今生》的内容修订、结构调整与勘误记录。',
+    title,
+    description,
     alternates,
+    ...buildSocialMetadata({
+      lang: 'zh',
+      title,
+      description,
+      canonicalPath: alternates.canonical,
+      enPublicEnabled: EN_PUBLIC_ENABLED,
+    }),
   };
 }
 

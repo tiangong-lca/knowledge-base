@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { getSource } from '@/lib/source';
 import enReaderGuide from '@/config/editions/en/reader-guide.json';
+import { JsonLd } from '@/components/json-ld';
 import { NumberedTitle } from '@/components/numbered-heading';
+import { buildHomeJsonLd } from '@/lib/seo-policy.mjs';
 import { EN_PARTS, UI_SURFACES } from '@/lib/ui-glossary';
 import { getPresentationUnits, readerParts } from '@/scripts/reader-numbering.mjs';
 
@@ -15,9 +17,12 @@ export function EnHomePage() {
   const topics = units.filter(unit => unit.kind === 'topic');
   const appendices = units.filter(unit => unit.kind === 'appendix');
   const appendixRange = appendices.length > 1 ? `A–${String.fromCharCode(64 + appendices.length)}` : 'A';
+  const homeJsonLd = buildHomeJsonLd('en');
 
   return (
-    <main id="main-content">
+    <>
+      <JsonLd data={homeJsonLd} />
+      <main id="main-content">
       <section className="home-intro">
         <div className="home-copy">
           <p className="publication-name">TianGong LCA Knowledge Base</p>
@@ -188,6 +193,7 @@ export function EnHomePage() {
           </a>
         </div>
       </section>
-    </main>
+      </main>
+    </>
   );
 }

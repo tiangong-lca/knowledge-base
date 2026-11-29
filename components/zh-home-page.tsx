@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { getOrderedPages } from '@/lib/reader-book';
 import { readerGuideConfig } from '@/lib/reader-guide';
+import { JsonLd } from '@/components/json-ld';
 import { NumberedTitle } from '@/components/numbered-heading';
 import { EN_PUBLIC_ENABLED } from '@/lib/i18n';
+import { buildHomeJsonLd } from '@/lib/seo-policy.mjs';
 import { UI_SURFACES } from '@/lib/ui-glossary';
 import { getPresentationUnits, readerParts } from '@/scripts/reader-numbering.mjs';
 
@@ -16,8 +18,11 @@ export function ZhHomePage() {
   const topics = units.filter(unit => unit.kind === 'topic');
   const appendices = units.filter(unit => unit.kind === 'appendix');
   const appendixRange = appendices.length > 1 ? `A–${String.fromCharCode(64 + appendices.length)}` : 'A';
+  const homeJsonLd = buildHomeJsonLd('zh');
   return (
-    <main id="main-content">
+    <>
+      <JsonLd data={homeJsonLd} />
+      <main id="main-content">
       <section className="home-intro">
         <div className="home-copy">
           <p className="publication-name">天工 LCA 知识库</p>
@@ -185,6 +190,7 @@ export function ZhHomePage() {
           </a>
         </div>
       </section>
-    </main>
+      </main>
+    </>
   );
 }

@@ -11,7 +11,7 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import { baseOptions } from '@/lib/layout.shared';
 import type { Locale } from '@/lib/i18n';
-import { UI_SURFACES } from '@/lib/ui-glossary';
+import { SiteFooter } from '@/components/site-footer';
 import { entryDestination, languageDestination, saveManualLanguage } from '@/lib/locale-preference.mjs';
 import enUi from '@/config/editions/en/ui.json';
 
@@ -188,24 +188,10 @@ export function SiteChrome({ lang = 'zh', children }: { lang?: Locale; children:
   ) {
     return children;
   }
-  const isEn = lang === 'en';
-  const prefix = `/${lang}`;
   return (
     <HomeLayout {...baseOptions(lang)} slots={{ container: HomeContainer }}>
       {children}
-      <footer className="site-footer">
-        <div>
-          <strong>{isEn ? enUi.footer.title : '天工 LCA 知识库'}</strong>
-          <p>{isEn ? enUi.footer.tagline : '每个判断均可回溯出处，每次修订说明所改之处。'}</p>
-        </div>
-        <nav aria-label={isEn ? 'Footer navigation' : '页脚导航'}>
-          <a href={`${prefix}/timeline/`}>{UI_SURFACES.timeline[lang]}</a>
-          <a href={`${prefix}/controversies/`}>{UI_SURFACES.controversies[lang]}</a>
-          <a href={`${prefix}/changes/`}>{UI_SURFACES.revisionsErrata[lang]}</a>
-          <a href={`${prefix}/print/`}>{UI_SURFACES.fullTextPrint[lang]}</a>
-          <a href="https://github.com/tiangong-lca/knowledge-base">GitHub</a>
-        </nav>
-      </footer>
+      <SiteFooter lang={lang} />
     </HomeLayout>
   );
 }
