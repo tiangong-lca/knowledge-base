@@ -38777,6 +38777,254 @@
       "sourceKeys": [
         "IIASA-RR-89-11"
       ]
+    },
+    {
+      "id": "rd-w2-1-2-cordella-2019-jrc114337",
+      "workId": "work-w2-1-2-cordella-2019-jrc114337",
+      "title": "Analysis and development of a scoring system for repair and upgrade of products – Final report",
+      "version": "EUR 29711 EN / JRC114337, 2019 (188-page PDF)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC114337/jrc114337_report_repair_scoring_system_final_report.pdf",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "产品的可靠性、可维修性、可升级性与消费者维修门槛如何影响多年期功能单位向参考流的折算？",
+      "argumentSummary": "JRC114337 明确耐用性只有转化为实际延寿才有环境价值（闲置抽屉中的淘汰品不带来收益），并区分可靠性与可维修性的互补与权衡；以故障率 ≥3%/≥10% 筛选优先部件，指出廉价易损件与软固件均可触发整机报废，并汇总利益相关方维修成本上限（购价 30%–40%，电子产品 <30%，升级约 25%）、1–2 周工期与四类产品预期寿命区间。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-2-cordella-2019-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "2eb1d1ade35be71c06f918fdad10190db9778bd6877f8641ec0ebe4104034943",
+          "resolvedUrl": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC114337/jrc114337_report_repair_scoring_system_final_report.pdf",
+          "pageCount": 188
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-2-jrc114337-durability-thresholds",
+          "artifactId": "art-w2-1-2-cordella-2019-pdf",
+          "locator": "Executive Summary, Introduction, §§2.1.3–2.1.4, §2.2.1, §2.4, §§3.1.1–3.1.3, §4.1",
+          "printedPages": "6–9, 18–19, 21–22, 54, 57, 131",
+          "topics": [
+            "耐用性",
+            "可维修性",
+            "优先部件",
+            "维修成本阈值",
+            "可靠性权衡"
+          ],
+          "limits": [
+            "第 3.2–3.4 节三类产品细项打分表与附录 II 问卷原始汇总未逐项审计；pdfIndices 严格采用 0-based（本报告自封面起连续编页，pdfIndex = printedPage - 1）。"
+          ],
+          "pdfIndices": [
+            5,
+            6,
+            7,
+            8,
+            17,
+            18,
+            20,
+            21,
+            53,
+            56,
+            130
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "欧盟联合研究中心公开最终报告原版 PDF 文本核读与 SHA-256 校验。",
+        "methodologicalScope": "欧洲循环经济与生态设计政策支持研究，用于界定耐用品功能单位折算中的维修与真实延寿机制。",
+        "independence": "独立于既有 ILCD/PEF 墙漆算例，提供机电与电子消费品的实证维修与故障门槛。",
+        "limitations": [
+          "维修费用比例与预期寿命来自欧洲利益相关方征询，非全球通用实测常数。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "欧盟委员会决定 2011/833/EU 再利用政策；本仓仅保留原创分析、定位索引与校验摘要。",
+      "unread": [
+        "第 3.2–3.4 节笔记本电脑、吸尘器与洗衣机分部件评分细表及附录 I–II 全文。"
+      ],
+      "sourceKeys": [
+        "JRC114337"
+      ]
+    },
+    {
+      "id": "rd-w2-1-2-fao-2021-nlca",
+      "workId": "work-w2-1-2-fao-2021-nlca",
+      "title": "Integration of environment and nutrition in life cycle assessment of food items: opportunities and challenges",
+      "version": "FAO 2021, ISBN 978-92-5-135532-9, last updated 2022-01-10 (163-page PDF)",
+      "url": "https://www.fao.org/3/cb8054en/cb8054en.pdf",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "食品 LCA 中改用份量、干重、能量、单项营养素或综合 NRF 营养密度指数作为功能单位会如何改变排序，并触发哪些数学失效？",
+      "argumentSummary": "FAO（2021）第 6 章第 6.3 节（第 50–62 页）用荷兰 NEVO/RIVM 数据在表 10–12 中证明：质量、份量、干重、热量、蛋白质及 NRF6.0/9.3/11.0/15.3/20.3 会剧烈改变食物排放排序；同时在第 62 页指出扣减饱和脂肪、钠和糖等限制性营养素不仅缺乏单位可通约性，更会产生零值或负值分母，令甜点、酱料、加工肉类与橄榄油在 NRF9.3 下出现 NA 或伪负排放读数。经独立回算还发现表 11（第 57 页）钙列印出值系由 100 kcal 列除以每 100 克钙含量算得而非鲜重列，故正文仅采信经物理量纲自洽校验的列。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-2-fao-2021-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "e4fa023590cb4297ad68a07b7c0938e66008716f1abec47226556117eeb38494",
+          "resolvedUrl": "https://www.fao.org/3/cb8054en/cb8054en.pdf",
+          "pageCount": 163
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-2-fao-2021-ch6-nfu",
+          "artifactId": "art-w2-1-2-fao-2021-pdf",
+          "locator": "Chapter 6 §6.3, Boxes 9–10, Tables 10–12, §6.3.2 & fn. 5",
+          "printedPages": "50–62",
+          "topics": [
+            "营养生命周期评价",
+            "功能单位反转",
+            "NRF 指数",
+            "负分母失效",
+            "表 11 钙列量纲核验"
+          ],
+          "limits": [
+            "仅核读第 6 章功能单位核心节段，未逐章审计第 7 章膳食健康影响评价模型；pdfIndices 严格采用 0-based（本报告阿拉伯页码 1 前含 17 页前置页，故 pdfIndex = printedPage + 16）。"
+          ],
+          "pdfIndices": [
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "FAO 官方开放获取 PDF 全文校验、表 11 视觉核图与逐格量纲反算核对。",
+        "methodologicalScope": "国际权威营养 LCA 综述指南，直接提供可核对的多分母对比与负分母机制分析。",
+        "independence": "独立于传统工业产品功能单位指南（ILCD/PEF），专注食品与膳食多维功能特征。",
+        "limitations": [
+          "表 11–12 数据限于荷兰 NEVO/RIVM 摇篮到消费者算例；表 11 钙列存在内部公式偏差、表 12 底部注记存在沿用表 11 的文字瑕疵，均已显式记录。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "FAO CC BY-NC-SA 3.0 IGO 开放获取；本仓仅保留原创分析与核对索引。",
+      "unread": [
+        "第 1–5 章背景与生物利用度细目及第 7–8 章健康影响评价与沟通指南全文。"
+      ],
+      "sourceKeys": [
+        "FAO-2021-nLCA"
+      ]
+    },
+    {
+      "id": "rd-w2-1-2-freitag-2021-patterns",
+      "workId": "work-w2-1-2-freitag-2021-patterns",
+      "title": "The real climate and transformative impact of ICT: A critique of estimates, trends, and regulations",
+      "version": "Patterns 2(9):100340 (2021), PMCID PMC8441580 (with 2022 correction PMC9403341 verified)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441580/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "ICT 与数字服务的碳足迹估算为何存在显著分歧，以及峰值容量配置、隐含制造占比与反弹效应如何制约数字功能单位的线性缩放？",
+      "argumentSummary": "Freitag 等（2021）统一边界后将 2020 年全球 ICT 过程 LCA 估算汇总为 1.0–1.7 GtCO₂e（1.8%–2.8%；隐含约 23%，用户终端尤以短寿命智能手机约 50%），经 SWC EEIO 补足供应链截断误差后升至 1.2–2.2 GtCO₂e（2.1%–3.9%；约 30%/70%），指出网络按峰值配置打破简单按 GB 缩放、能效进步伴随反弹与不完全替代（并核验 Masanet 等 2010–2018 年 194→205 TWh 序列及该节一处误印 2020 的内部矛盾），并转述 ITU 2020 年自愿路径（援引 ITU-T L.1450 A2–A6，不含 ICT 服务）。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-2-freitag-2021-xml",
+          "mediaType": "application/xml",
+          "sha256": "7218b8fa65c3c401c0d913d174f019ffd29cd6a60a649a9056480e356bd73b64",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8441580&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-2-freitag-2021-ict-fu",
+          "artifactId": "art-w2-1-2-freitag-2021-xml",
+          "locator": "Summary; ICT carbon footprint & truncation error; energy efficiency & rebound; data traffic vs. peak capacity; enablement; ITU 2020 voluntary recommendation",
+          "topics": [
+            "ICT 碳足迹",
+            "截断误差",
+            "峰值容量",
+            "反弹效应",
+            "不完全替代"
+          ],
+          "limits": [
+            "EEIO 截断调整依赖 Small World Consulting 补充模型且作者明示高度不确定；未核读作者补充附录 PDF 全文；文中效率小节对 Masanet 等末年误印 2020（同文他处确认为 2018）已记录。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 全文核读、SHA-256 校验，并核验 2022 年更正（PMC9403341）。",
+        "methodologicalScope": "同行评审开放获取综述，系统剖析数字与 ICT 部门 LCA 的边界、截断与反弹争议。",
+        "independence": "独立评审 Andrae、Belkhir、Malmodin 与 GeSI 等多方估算并披露利益冲突审视。",
+        "limitations": [
+          "覆盖截至 2020–2021 年文献，不包含 2023 年后大模型训练与推理实测能耗。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY 4.0 开放获取；本仓仅保留原创分析与定位索引。",
+      "unread": [
+        "补充材料 Appendix A 完整 EEIO 敏感性表格。"
+      ],
+      "sourceKeys": [
+        "Freitag-2021-Patterns"
+      ]
+    },
+    {
+      "id": "rd-w2-1-2-bw2calc-4-2-0-lca-base",
+      "workId": "work-w2-1-2-bw2calc-4-2-0-lca-base",
+      "title": "brightway2-calc 4.2.0 — pinned release source — src/bw2calc/lca_base.py",
+      "version": "v4.2.0, commit 98c9293dd46c357fc21713078a2efa323fe03f94",
+      "url": "https://github.com/brightway-lca/brightway2-calc/blob/98c9293dd46c357fc21713078a2efa323fe03f94/src/bw2calc/lca_base.py",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "现代开源 LCA 计算引擎如何在源码层分派稀疏求解器、拦截非方阵技术矩阵、处理浮点抵消残余并以稀疏 LU 分解替代显式矩阵求逆？",
+      "argumentSummary": "brightway2-calc v4.2.0 在第 89–126 行分派 PARDISO/UMFPACK/KLU/SuperLU 求解器，在 load_lci_data() 校验行列相等否则抛出 NonsquareTechnosphere（提示使用 LeastSquaresLCA 或修复输入数据），并在 snap_cancelled_technosphere_entries() 将代数相消后的舍入残余置零；在 decompose_technosphere() 与 solve_linear_system() 中援引 Higham（2002，p. 260），优先采用稀疏 LU 分解（含 UMFPACK/SuperLU 之 Aᵀ = LU 提速、迭代精化与跨需求复用），并提示显式 invert_technosphere_matrix() 通常效率偏低。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-2-bw2calc-lca-base-py",
+          "mediaType": "text/x-python",
+          "sha256": "3b70cd4d06ca96c04c7fd0490f8cba49f0c69532fa335622a4c2c994efc67a6b",
+          "resolvedUrl": "https://raw.githubusercontent.com/brightway-lca/brightway2-calc/98c9293dd46c357fc21713078a2efa323fe03f94/src/bw2calc/lca_base.py"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-2-bw2calc-sparse-lu",
+          "artifactId": "art-w2-1-2-bw2calc-lca-base-py",
+          "locator": "src/bw2calc/lca_base.py :: lines 89–126, 230–252, 269–295, 315–370, 464–483",
+          "topics": [
+            "四求解器分派",
+            "非方阵拦截",
+            "稀疏 LU 分解",
+            "浮点抵消置零",
+            "避免显式求逆"
+          ],
+          "limits": [
+            "仅检查 lca_base.py 核心求解路径，未审计 utils.py 内部求解器封装或运行实机基准测试。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "锁定版本标签 v4.2.0 提交 98c9293d 的源码逐行核读与 SHA-256 校验。",
+        "methodologicalScope": "代表性开源矩阵 LCA 求解器架构证据，用以说明理论记号 A⁻¹ 与真实稀疏求解之间的工程差别。",
+        "independence": "独立于方法学教科书（Heijungs & Suh 2002），提供可公开复核的生产软件源码实证。",
+        "limitations": [
+          "不外推至 SimaPro、GaBi 或未核读版本 openLCA 的内部求解器实现细节。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "BSD 开源许可；本仓仅记录版本定位、SHA-256 与原创工程释义。",
+      "unread": [
+        "src/bw2calc/utils.py、least_squares.py 与 iterative_lca.py 全文。"
+      ],
+      "sourceKeys": [
+        "brightway2-calc-4.2.0"
+      ]
     }
   ],
   "gaps": [

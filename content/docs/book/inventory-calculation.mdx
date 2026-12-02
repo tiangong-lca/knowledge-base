@@ -1,6 +1,6 @@
 ---
 title: 过程网络
-description: 由过程记录求满足需求的活动量，比较表示转换丢失服务约束与漏算供应反馈的不同后果，并用贡献分析、解析扰动、方差分解与优先级矩阵定位网络关键议题。
+description: 由过程记录求满足需求的活动量，区分内部反馈截断与外部系统边界遗漏，解析非方阵／奇异故障与稀疏 LU 求解，并用贡献分析、解析扰动、方差分解与优先级矩阵定位网络关键议题。
 ---
 
 ## 数量坐标 [#数量坐标]
@@ -23,15 +23,24 @@ description: 由过程记录求满足需求的活动量，比较表示转换丢�
 
 <Prose ids="cl-service102-residual-condition cl-service102-redundant cl-service102-service-meaning" />
 
-## 反馈边界 [#反馈边界]
+## 反馈边界、截断误差与矩阵可解性 [#反馈边界]
 
-<Prose ids="cl-inv-example-truncated cl-inv-example-meaning" />
+<Prose ids="cl-inv-example-truncated cl-inv-example-meaning cl-w2-1-2-power-series-truncation-vs-inversion cl-w2-1-2-nonsquare-and-singular-technosphere cl-w2-1-2-sparse-lu-and-numerical-hygiene" />
+
+表 1 过程网络求解中的四类关键计算与建模诊断对照（综合 Heijungs 与 Suh，2002；Suh，2004 第 II、V 章；Heijungs 等，2013；brightway2-calc v4.2.0 公开源码）。
+
+| 问题类型 | 典型表现 | 本质归因 | 正确处置与方法边界 |
+| --- | --- | --- | --- |
+| 内部反馈回路截断 | 烤面包机钢—蒸汽回路逐跳迭代 3 步仍低估精确解（详见正文式 (2)–(4) 对照） | 有限层过程树展开无法收束模型内已有过程的无穷阶互供 | 改用联立方程矩阵求解一步收束全部已入账内部回路 |
+| 外部系统边界截断 | 未写入矩阵的上游服务、资本品与外围分支按幂律随层级膨胀（系统性偏低） | 数据与边界遗漏，而非方程求解不精确 | 矩阵求逆无法自动补回，须通过数据扩充或混合投入产出分析评估，同时防范聚合、价格与编表时滞偏差 |
+| 非方阵或奇异技术矩阵 | 多功能或悬空流触发 NonsquareTechnosphere，或木椅零定价行导致矩阵不可逆 | 系统建模缺口（多功能未处理、供应断链或表示退化），非数值算法故障 | 优先细分过程、系统扩展、补齐供应链接或按规则分配，不以最小二乘伪逆替代建模判断 |
+| 大型稀疏求解与数值条件 | 数千至数万过程矩阵高度稀疏，显式求逆变稠密且放大量纲悬殊带来的舍入误差 | 数值线性代数结构与浮点条件数约束 | 采用稀疏 LU 分解（如 PARDISO、KLU，以及按 Aᵀ = LU 分解的 UMFPACK/SuperLU）、因子复用、迭代精化与抵消残余置零，并核查残差 |
 
 ## 结果分解、扰动与关键议题 [#结果分解扰动与关键议题]
 
 <Prose ids="cl-dec36-contribution-and-perturbation cl-wallext52-matrix-decomposition cl-dec36-ecoinvent96-perturbation-and-key-issue cl-dec36-ilcd-priority-and-bridge" />
 
-表 1 矩阵求解后的五类核心数值解释与诊断路径对照（综合 Heijungs 与 Kleijn，2001；Heijungs、Suh 与 Kleijn，2005；ILCD 通用导则，2010）。
+表 2 矩阵求解后的五类核心数值解释与诊断路径对照（综合 Heijungs 与 Kleijn，2001；Heijungs、Suh 与 Kleijn，2005；ILCD 通用导则，2010）。
 
 | 诊断方法 | 所需额外输入 | 回答的核心问题 | 实证特征与代表限制 |
 | --- | --- | --- | --- |

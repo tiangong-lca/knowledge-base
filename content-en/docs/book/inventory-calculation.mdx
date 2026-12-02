@@ -1,6 +1,6 @@
 ---
 title: Process Networks
-description: Solve for the activity levels needed to meet external demand from process records, contrast representation changes with omitted feedback, and diagnose key drivers via contribution analysis, analytical perturbation, variance decomposition, and the Priority Matrix.
+description: Solve for the activity levels needed to meet external demand from process records, distinguish internal loop truncation from external boundary omission, diagnose non-square/singular faults and sparse LU solving, and identify key drivers via contribution analysis, analytical perturbation, variance decomposition, and the Priority Matrix.
 ---
 
 ## Quantity Coordinates [#quantity-coordinates]
@@ -23,15 +23,24 @@ description: Solve for the activity levels needed to meet external demand from p
 
 <Prose ids="cl-service102-residual-condition cl-service102-redundant cl-service102-service-meaning" />
 
-## Feedback Boundaries [#feedback-boundaries]
+## Feedback Boundaries, Truncation Error, and Matrix Solvability [#feedback-boundaries]
 
-<Prose ids="cl-inv-example-truncated cl-inv-example-meaning" />
+<Prose ids="cl-inv-example-truncated cl-inv-example-meaning cl-w2-1-2-power-series-truncation-vs-inversion cl-w2-1-2-nonsquare-and-singular-technosphere cl-w2-1-2-sparse-lu-and-numerical-hygiene" />
+
+Table 1. Comparison of four core computational and modeling failure modes in process-network solving (synthesized from Heijungs & Suh, 2002; Suh, 2004, Chapters II and V; Heijungs et al., 2013; brightway2-calc v4.2.0 source code).
+
+| Failure / solver issue | Typical manifestation | Root cause | Proper remediation & methodological boundary |
+| --- | --- | --- | --- |
+| Internal feedback truncation | Three single-hop iterations of the toaster steel–steam loop still fall short of the exact total (see prose comparison of Eqs. 2–4) | Finite-tier process-tree expansion stops before infinite internal feedback converges | Solve simultaneous linear balance equations to close all modeled internal loops in one step |
+| External boundary truncation | Unmodeled upstream services, capital goods, and outer branches grow by a power law with tier depth (systematic downward bias) | System-boundary and data omission rather than solver inaccuracy | Matrix inversion cannot recover omitted processes; expand inventories or evaluate via hybrid IO while guarding against aggregation, price, and publication-lag errors |
+| Non-square or singular technosphere | Multifunctionality or unlinked flows trigger NonsquareTechnosphere; zero-priced sitting row makes chair matrix singular | Modeling gap (unresolved multifunctionality, broken provider link, or degenerate representation), not a numerical bug | Subdivide processes, expand the system, link missing providers, or apply explicit allocation rather than masking gaps with least-squares pseudoinverses |
+| Large-scale sparse solving & conditioning | Real databases of thousands to tens of thousands of processes are sparse; explicit inversion fills in densely and amplifies scale-induced round-off | Numerical linear-algebra sparsity and floating-point conditioning constraints | Use sparse LU factorization (e.g., PARDISO, KLU, and UMFPACK/SuperLU via Aᵀ = LU), reuse factors across demands, apply iterative refinement and cancellation snapping, and check residuals |
 
 ## Result Decomposition, Perturbation, and Key Issues [#result-decomposition-perturbation-and-key-issues]
 
 <Prose ids="cl-dec36-contribution-and-perturbation cl-wallext52-matrix-decomposition cl-dec36-ecoinvent96-perturbation-and-key-issue cl-dec36-ilcd-priority-and-bridge" />
 
-Table 1. Comparison of five post-solution numerical interpretation and diagnostic pathways (synthesized from Heijungs & Kleijn, 2001; Heijungs, Suh & Kleijn, 2005; ILCD General Guide, 2010).
+Table 2. Comparison of five post-solution numerical interpretation and diagnostic pathways (synthesized from Heijungs & Kleijn, 2001; Heijungs, Suh & Kleijn, 2005; ILCD General Guide, 2010).
 
 | Diagnostic method | Extra inputs required | Core question answered | Empirical properties and key limits |
 | --- | --- | --- | --- |
