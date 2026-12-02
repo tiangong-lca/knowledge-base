@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "packageId": "W2-2.4",
+  "issue": "tiangong-lca/knowledge-base#392",
+  "targetRoute": "/docs/book/market-instruments-mass-balance-and-offsets",
+  "reviewedAt": "2026-12-02",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "contextIsolation": {
+    "enforced": true,
+    "round1PrePostSha256Identical": true,
+    "round1ManifestSha256": "3494ff06ac76d062f041f4fe0e2bcb046fe770d07ca72bcb14890b406a853c9d",
+    "round2TemplateDPrePostSha256Identical": true,
+    "round2ManifestSha256": "1a0cb79f16ca30d50ef0e530cce15c7d2b210e02523e42c12765341316db9b6a"
+  },
+  "channels": [
+    {
+      "channel": "internal-primary-source-auditor",
+      "agentConversationId": "570ee268-898e-4a67-901e-0dbd6ef18723",
+      "scope": "Direct verification of all 6 downloaded primary PDFs/XMLs (Brander & Bjørn 2023, Riepin & Brown 2024 arXiv:2403.07876v1, Holzapfel et al. 2025, NIST SP 1500-206, Backes et al. 2026, Probst et al. 2024 PMC11564741), SHA-256 digests, PDF page counts, 0-based pdfIndices, equations, disclosures, readingId/passageId bindings, rendered static HTML, and asset:reader-css integrity.",
+      "round1Verdict": "NEEDS REVISION (0 Blocking, 3 Major, 6 Minor)",
+      "resolution": "All 3 Major (0-based pdfIndices completeness across NIST incl. pdfIndex 24, Brander +11, Holzapfel +12, Riepin +0 & Sec. S1–S2, Backes +10; Brander & Bjørn fn. 4 attribution, Catena-X v2 credit-method-only operational control, Table 1 Principle 4 vs. 5 & CFE_t iteration vs. 20% export cap; stale Ch. 37 scope/reasoning, duplicated '原则 原则 6', '本章后文' -> '本部后文') and all 6 Minor items resolved and verified in Round 2."
+    },
+    {
+      "channel": "third-party-desktop-app-deepseek-harness",
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (1 Blocking, 3 Major, 14 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (6/6 items PASS; New Blocking findings: None; 2 tiny metadata/checklist numbering notes; zero files modified)",
+      "keyContributions": [
+        "Caught Chinese legal overstatement conflating LCA no-netting with EU ECGT Annex I point 4c B2C offset-based product claim bans, and flagged missing ev-pol33-ecgt-ucpd-bans in Note 7.",
+        "Caught mistranslation of Riepin & Brown's 'volume mechanism' as '容量机制' (corrected to '余电外售的电量（volume）机制') and unit clarity (3.7–571.6 kg CO₂/(MWh·年)).",
+        "Prompted primary-source verification confirming Backes et al. (2026) explicitly cite CSRD, CBAM, and SEC climate rules on pp. 123–124, aligning both ZH and EN caveats accurately."
+      ]
+    },
+    {
+      "channel": "third-party-desktop-app-chatgpt-codex",
+      "app": "ChatGPT.app (Codex mode, Location: This computer)",
+      "model": "GPT-6.2 Astra High",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (2 Blocking [1 content + 1 pre-existing site-wide footnote anchor architecture], 6 Major, 3 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (6/6 items PASS; New Blocking findings: None; 3 tiny wording polish notes deferred to Stage 4 polish; zero files modified)",
+      "architecturalDisposition": "ChatGPT R1 Blocking #2 noted that existing site-wide footnote URL anchors use #en-claim-cl-... / data-reader-reference across all 43 chapters (while confirming zero visible internal IDs in reading text); refactoring site-wide anchor serialization is outside this chapter PR's scope and tracked separately.",
+      "keyContributions": [
+        "Split Table 1 Row 5 mass-balance rules accurately by scheme (TfS v2.1 vs. Catena-X v2 credit-method operational control vs. Backes ISCC 3-month example) and qualified 50% double counting as Holzapfel Fig. 2's 50/50 worked example.",
+        "Sharpened Riepin & Brown cost denominators, Denmark 2030 / Poland 2025 labels, NIST three chemical-recycling pathways (purification/depolymerization/conversion), 2022 dating, and Probst 2,346 project evaluations & 26.5% forestry non-permanence over-issuance.",
+        "Separated NIST's four polymer allocation methods from the four programme frameworks in both ZH and EN reader-guide.json and separated accounting vs. ECGT legal grounds in Redline 1."
+      ]
+    }
+  ]
+}
