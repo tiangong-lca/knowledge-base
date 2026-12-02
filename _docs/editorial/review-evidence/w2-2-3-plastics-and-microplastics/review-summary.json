@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "packageId": "W2-2.3",
+  "issue": "tiangong-lca/knowledge-base#390",
+  "targetRoute": "/docs/book/resources-land-and-biodiversity",
+  "reviewedAt": "2026-12-02",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "contextIsolation": {
+    "enforced": true,
+    "round1PrePostSha256Identical": true,
+    "round1ManifestSha256": "e3e90249bb242af9cb869d4562564ab344c8f13c7843399eec02aa42522b5f4b",
+    "round2TemplateDPrePostSha256Identical": true,
+    "round2ManifestSha256": "0045c5c41c5e6b342b6b871deabfd1e0840df572d93f94fc1403a71207b211ee",
+    "round3TemplateD2PrePostSha256Identical": true,
+    "round3ManifestSha256": "bc23516a564889f5599a61da84706f96904ce4dc250ae92db097bb7438e8e8de"
+  },
+  "channels": [
+    {
+      "channel": "internal-primary-source-auditor",
+      "agentConversationId": "4daa57d9-e299-43ed-85a9-5733489dc21e",
+      "scope": "Direct verification of all 4 downloaded primary sources (Askham et al. 2023 PMC9760571, Pellengahr et al. 2025 PDF, Saadi et al. 2026/2027 PDF, Guillard et al. 2026 PMC12951799), SHA-256 digests, page counts, 0-based pdfIndices, numbers, units, readingId/passageId bindings, rendered static HTML, and asset:reader-css integrity.",
+      "round1Verdict": "NEEDS REVISION (1 Blocking, 3 Major, 7 Minor)",
+      "resolution": "All 1 Blocking (Askham et al. Table 1 exact L1/L2/L3 metadata items with density and weathering distinguished as prose-level items), 3 Major (Guillard/OECD 460 Mt/yr consumption denominator breakdown; Pellengahr 4 °C 3% / ~96% SSDR reduction & 1 μm Table 6 fiber size; ReCiPe no-GEP vs. GLAM with-GEP distinction), and 7 Minor items (readingId/passageId bindings on catalog sources & evidence, Askham reading summary alignment, blank line before H2, Saadi vol. 237 [2027] citation framing, cotton T-shirt plastic-PPF qualification) resolved and verified."
+    },
+    {
+      "channel": "third-party-desktop-app-deepseek-harness",
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (2 Blocking, 7 Major, 13 Minor)",
+      "round2TemplateDVerdict": "NEEDS REVISION (5/6 PASS, 1 FAIL; caught 2 New Blocking: cl-resources-table-checks ZH bridge not updated & EN S7.3/-105.6 parity drift; Pellengahr Table 6 fiber size 100 μm vs. 1 μm; plus 2 Minor: ZH Appendix G anchor #共识盲区清单 and EN Table 3 caption style)",
+      "round3TemplateD2Verdict": "PASS WITH MINOR (3/3 items PASS; New Blocking findings: None; 1 pre-existing HEAD copyedit note on EN cl-resources-table-checks 'actual species-extinction counts'; zero files modified)",
+      "keyContributions": [
+        "Caught Table 3 structural mismatch against the closing four-boundary list and missing Guillard product cases, driving the clean 4-study Table 3 redesign.",
+        "Caught the Chinese caveat typo ('涤纶 T 恤' instead of '纯棉 T 恤') and sharpened cotton T-shirt zero plastic PPF qualification.",
+        "Caught in Template D that cl-resources-table-checks ZH text had remained unpatched before Section 22.6 while EN had dropped S7.3/-105.6 prose checks, and caught the Pellengahr Table 6 fiber diameter typo (100 μm vs. 1 μm for 1.06×10¹ vs. 1.38×10⁻¹), plus the ZH Appendix G anchor (#共识盲区清单) and EN Table 3 caption convention."
+      ]
+    },
+    {
+      "channel": "third-party-desktop-app-chatgpt-codex",
+      "app": "ChatGPT.app (Codex mode, Location: This computer)",
+      "model": "GPT-6.2 Astra High",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (2 Blocking, 4 Major, 2 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (6/6 items PASS; New Blocking findings: None; 2 minor ZH Table 3 wording notes '非洲与中东' and '细分粒径档与分粒径质量', both resolved in Round 2 remediation; zero files modified)",
+      "keyContributions": [
+        "Independently caught Askham Table 1 L1/L2/L3 exact item boundaries and Guillard 460 Mt/yr denominator consistency.",
+        "Flagged LCI background-database elementary-flow omission vs. LCIA characterization blind-spot separation in Appendix G and Controversies.",
+        "Verified PCL hypothetical textile sensitivity framing, weekly wash/downcycling EN parity, and ZH Table 3 wording polish."
+      ]
+    }
+  ]
+}
