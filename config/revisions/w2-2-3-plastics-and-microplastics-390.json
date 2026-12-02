@@ -1,0 +1,645 @@
+{
+  "schemaVersion": 1,
+  "id": "w2-2-3-plastics-and-microplastics-390",
+  "date": "2026-12-02",
+  "task": "#390",
+  "title": "《资源、土地与生物多样性》新增塑料泄漏、海洋垃圾与微塑料表征独立大节并同步附录 G 与争议盲区页（中英双语）",
+  "rationale": "按第二阶段扩张计划 W2-2.3 与审定结构决策，在第四部《资源、土地与生物多样性》（/docs/book/resources-land-and-biodiversity）末尾新增独立大节《塑料泄漏、海洋垃圾与微塑料表征》（含表 3），依托四篇公开一手文献（Askham 2023、Pellengahr 2025、Saadi 2026/2027 PEBBLE、Guillard 2026 PPF）打通受体—排放端数据接口、可降解聚合物海水降解与运动衫案例、区域化多介质 MarILCA PEBBLE 与预防性塑料颗粒足迹（PPF）四层边界，并同步更新双语附录 G 共识盲区表与 /controversies/（A10）盲区卡片。",
+  "routes": [
+    "/docs/book/resources-land-and-biodiversity",
+    "/docs/appendices/lcia-method-coverage"
+  ],
+  "publicSummary": {
+    "id": "pub-2026-12-02-plastics-marine-litter-and-microplastics",
+    "date": "2026-12-02",
+    "kind": "addition",
+    "routes": [
+      "/docs/book/resources-land-and-biodiversity",
+      "/docs/appendices/lcia-method-coverage"
+    ],
+    "title": {
+      "zh": "《资源、土地与生物多样性》新增塑料泄漏、海洋垃圾与微塑料表征大节并同步更新附录 G 与盲区页",
+      "en": "Added Plastic Leakage, Marine Litter, and Microplastic Characterization to Resources, Land, and Biodiversity (with Appendix G & Blind Spots Sync)"
+    },
+    "summary": {
+      "zh": "在《资源、土地与生物多样性》新增《塑料泄漏、海洋垃圾与微塑料表征》独立大节与表 3，依据四篇公开一手研究辨析微纳塑料受体—排放端三级数据要求、PCL/PLA/PBSA 北海海水降解与纺织品失控废弃情景、跨海陆淡区域化 MarILCA PEBBLE 方法与背景库清单缺口，以及保守基本流塑料颗粒足迹（PPF）在电水壶、周转箱、饮料容器与 T 恤上的碳—塑权衡，并同步刷新中英附录 G 与争议盲区页。",
+      "en": "Added an independent major section on Plastic Leakage, Marine Litter, and Microplastic Characterization (with Table 3) to Resources, Land, and Biodiversity. Grounded in four openly accessible primary studies, it unpacks the emitter-versus-receptor data divide, marine biodegradation experiments for PCL/PLA/PBSA and a running-shirt open-dumping stress test, the regionalized multimedia MarILCA PEBBLE method alongside the ecoinvent LCI gap, and precautionary Plastic Particle Footprints (PPF) across four everyday items, while synchronizing bilingual Appendix G and the Controversies & Blind Spots page."
+    }
+  },
+  "sources": [
+    {
+      "op": "add",
+      "id": "src-w2-2-3-askham-2023-mnp-lcia-data",
+      "rationale": "Add verified primary source for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "src-w2-2-3-askham-2023-mnp-lcia-data",
+        "key": "Askham-2023-MNPLCIAData",
+        "title": "Generating environmental sampling and testing data for micro- and nanoplastics for use in life cycle impact assessment",
+        "authors": [
+          "Cecilia Askham",
+          "Valentina H. Pauna",
+          "Anne-Marie Boulay",
+          "Peter Fantke",
+          "Olivier Jolliet",
+          "Jérôme Lavoie",
+          "Andy M. Booth",
+          "Claire Coutris",
+          "Francesca Verones",
+          "Miriam Weber",
+          "Martina G. Vijver",
+          "Amy Lusher",
+          "Carla Hajjar"
+        ],
+        "year": 2023,
+        "publisher": "Science of the Total Environment 859:160038",
+        "version": "Sci Total Environ 859:160038 (2023, OA, CC BY 4.0), DOI 10.1016/j.scitotenv.2022.160038, PMCID PMC9760571",
+        "url": "https://doi.org/10.1016/j.scitotenv.2022.160038",
+        "rights": "CC BY 4.0 开放获取期刊论文；本仓仅记录原创中文释义与定位索引。",
+        "preservation": "已核对 PubMed Central 开放获取 JATS XML（PMC9760571，PMID 36395847）及其 SHA-256（86a962de7b3695c2181b07af7a73f0852472ccf5e2bee05d170513fff20a38fa），选节核读摘要、MarILCA 与受体—排放端差异分析、微塑料与纳米塑料界定、表 1 三级数据报告要求及展望节。",
+        "accessedAt": "2026-12-02",
+        "accessStatus": "public-passages-inspected",
+        "artifact": {
+          "mediaType": "application/xml",
+          "sha256": "86a962de7b3695c2181b07af7a73f0852472ccf5e2bee05d170513fff20a38fa",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC9760571&retmode=xml"
+        },
+        "reading": {
+          "status": "selected-passages",
+          "scope": "选节核读 PMC9760571 摘要、Introduction、Marine Impacts in Life Cycle Assessment (MarILCA)、Microplastics (>1 μm ≤ 5 mm)、Nanoplastics (≤1 μm)、The MarILCA Framework and links to environmental sampling and laboratory testing、Data requirements（表 1 三级要求）与 Recommendations/outlook。",
+          "checkedAt": "2026-12-02",
+          "readingId": "rd-w2-2-3-askham-2023-mnp-lcia-data"
+        },
+        "kind": "article",
+        "note": "揭示微塑料与纳米塑料环境采样/毒理试验（受体视角）与 LCA（排放端视角）之间的结构性脱节，提出面向 LCIA 建模的三级标准化数据记录与报告要求（表 1）。"
+      }
+    },
+    {
+      "op": "add",
+      "id": "src-w2-2-3-pellengahr-2025-biodegradable-mp",
+      "rationale": "Add verified primary source for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "src-w2-2-3-pellengahr-2025-biodegradable-mp",
+        "key": "Pellengahr-2025-BiodegradableMP",
+        "title": "Modeling marine microplastic emissions in Life Cycle Assessment: characterization factors for biodegradable polymers and their application in a textile case study",
+        "authors": [
+          "Felicitas Pellengahr",
+          "Elena Corella-Puertas",
+          "Valérie Mattelin",
+          "Nadim Saadi",
+          "Francesca Bertella",
+          "Anne-Marie Boulay",
+          "Yvonne van der Meer"
+        ],
+        "year": 2025,
+        "publisher": "Frontiers in Toxicology 7:1494220",
+        "version": "Front Toxicol 7:1494220 (2025, OA, CC BY 4.0), DOI 10.3389/ftox.2025.1494220, PMCID PMC11962433",
+        "url": "https://doi.org/10.3389/ftox.2025.1494220",
+        "rights": "CC BY 4.0 开放获取期刊论文；本仓仅记录原创中文释义与定位索引。",
+        "preservation": "已核对 PubMed Central 开放获取 JATS XML（PMC11962433，PMID 40177402）及其 SHA-256（cf32eb90e7817a7a673a8dce310343615a5befe2acb9eda1ab7938b45dd07b08），选节核读第 2.3—2.7 节方法、第 3.1—3.4 节实验降解率、表 5—表 6、图 7 及第 4 节结论。",
+        "accessedAt": "2026-12-02",
+        "accessStatus": "public-passages-inspected",
+        "artifact": {
+          "mediaType": "application/xml",
+          "sha256": "cf32eb90e7817a7a673a8dce310343615a5befe2acb9eda1ab7938b45dd07b08",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11962433&retmode=xml"
+        },
+        "reading": {
+          "status": "selected-passages",
+          "scope": "选节核读 PMC11962433 摘要、第 2.3—2.7 节（ASTM D 6691-09 CO₂ 释放法、SSDR 式 4、运动衫案例设定）、第 3.1—3.4 节（PCL/PLA/PBSA 6 个月海水降解率、表 6 三形状×五粒径中终点因子、图 7 运动衫情景分析）与第 4 节结论。",
+          "checkedAt": "2026-12-02",
+          "readingId": "rd-w2-2-3-pellengahr-2025-biodegradable-mp"
+        },
+        "kind": "article",
+        "note": "实测可降解聚合物（PCL、PLA、PBSA）北海海水降解率并构建 MarILCA 微塑料中终点表征因子，通过 160 g 运动衫案例展示粒径、温度与末端失控废弃对微塑料生态损害的决定性影响。"
+      }
+    },
+    {
+      "op": "add",
+      "id": "src-w2-2-3-saadi-2026-pebble-marilca",
+      "rationale": "Add verified primary source for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "src-w2-2-3-saadi-2026-pebble-marilca",
+        "key": "Saadi-2026-PEBBLE",
+        "title": "MarILCA characterization factors for microplastics, tire particles and cellulosic fibers in life cycle assessment: the PEBBLE method for regionalized physical impacts in marine, freshwater and terrestrial ecosystems",
+        "authors": [
+          "Nadim Saadi",
+          "Carla Hajjar",
+          "Louisa Ospital",
+          "Joris T. K. Quik",
+          "Elena Corella-Puertas",
+          "Anne R. Hids",
+          "Marion Lebrun",
+          "Juliette Louvet",
+          "Yibo Tang",
+          "Nils Thonemann",
+          "Anne-Marie Boulay"
+        ],
+        "year": 2026,
+        "publisher": "Resources, Conservation & Recycling 237 (2027) 109193 (online 10 October 2026)",
+        "version": "Resour Conserv Recycl 237 (2027) 109193 (online 10 Oct 2026, CC BY-NC 4.0, Leiden Repository hdl:1887/5007061, 16 PDF pp.), DOI 10.1016/j.resconrec.2026.109193",
+        "url": "https://doi.org/10.1016/j.resconrec.2026.109193",
+        "rights": "CC BY-NC 4.0 开放获取期刊论文（莱顿大学知识库出版商版本）；本仓仅记录原创中文释义与定位索引。",
+        "preservation": "已核对莱顿大学知识库 16 页 PDF 原件及其 SHA-256（7a9aa4de2b22c98faad40eee187489f4d0eecb1105dbc4a8b41d5d724fad9cb1），选页核读正文第 1—12 页（含摘要、第 2—3 节方法与结果、表 1 跨方法单位对照、第 3.4—3.6 节区域化与 LCI 缺口及第 4 节结论）。",
+        "accessedAt": "2026-12-02",
+        "accessStatus": "public-passages-inspected",
+        "artifact": {
+          "mediaType": "application/pdf",
+          "sha256": "7a9aa4de2b22c98faad40eee187489f4d0eecb1105dbc4a8b41d5d724fad9cb1",
+          "resolvedUrl": "https://scholarlypublications.universiteitleiden.nl/download/1887/5007061/1?col=81522199720002711",
+          "pageCount": 16
+        },
+        "reading": {
+          "status": "selected-passages",
+          "scope": "选页核读正文第 1—12 页（PEBBLE 方法覆盖 10 种常规聚合物、6 种可降解聚合物、6 种纤维素材料与轮胎磨损颗粒 TRWP，SimpleBox SBoo 与 TrackMPD 生物污损沉降、表 1 兼容 IMPACT World+/ReCiPe/GLAM、区域化 GEP 差异及 ecoinvent 等背景库 LCI 缺口）。",
+          "checkedAt": "2026-12-02",
+          "readingId": "rd-w2-2-3-saadi-2026-pebble-marilca"
+        },
+        "kind": "article",
+        "note": "提出 MarILCA 工作组新一代区域化多介质 PEBBLE 方法，将微塑料、轮胎磨损颗粒与纤维素微纤维的物理生态效应扩展至大气、土壤、淡水与海洋全区室，并对接 IMPACT World+、ReCiPe 与 GLAM 三套终点框架。"
+      }
+    },
+    {
+      "op": "add",
+      "id": "src-w2-2-3-guillard-2026-ppf",
+      "rationale": "Add verified primary source for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "src-w2-2-3-guillard-2026-ppf",
+        "key": "Guillard-2026-PPF",
+        "title": "A pioneering plastic particle footprint concept for addressing the challenges posed by plastic pollution",
+        "authors": [
+          "Valérie Guillard",
+          "Elisa Chapuis",
+          "Joshua Sohn",
+          "Nathalie Gontard"
+        ],
+        "year": 2026,
+        "publisher": "Science Advances 12(20):eaec1418",
+        "version": "Sci Adv 12(20):eaec1418 (2026, OA, CC BY-NC 4.0), DOI 10.1126/sciadv.aec1418, PMCID PMC13170644",
+        "url": "https://doi.org/10.1126/sciadv.aec1418",
+        "rights": "CC BY-NC 4.0 开放获取期刊论文；本仓仅记录原创中文释义与定位索引。",
+        "preservation": "已核对 PubMed Central 开放获取 JATS XML（PMC13170644，PMID 42127181）及其 SHA-256（b0928b4f229e5051b6bc999d26063bd798de57006ee8baa1f28253b49d0c8fdc），选节核读摘要、Introduction、Results（含 Boucher 等三类塑料足迹与图 2 四类日用品案例）与 Discussion。",
+        "accessedAt": "2026-12-02",
+        "accessStatus": "public-passages-inspected",
+        "artifact": {
+          "mediaType": "application/xml",
+          "sha256": "b0928b4f229e5051b6bc999d26063bd798de57006ee8baa1f28253b49d0c8fdc",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13170644&retmode=xml"
+        },
+        "reading": {
+          "status": "selected-passages",
+          "scope": "核读 OECD 4.6 亿吨年度消费口径（23% 在用、约 3.5 亿吨统计报告废弃物；按总消费量计 17% 失控/乱丢、7%［3,300 万吨］宣称回收、38% 填埋）、塑料颗粒足迹（PPF）方法以及电水壶、周转箱、饮料包装、T 恤四类案例与未建模边界。",
+          "checkedAt": "2026-12-02",
+          "readingId": "rd-w2-2-3-guillard-2026-ppf"
+        },
+        "kind": "article",
+        "note": "提出作为清单基本流并列报告的保守“塑料颗粒足迹（PPF）”，以电水壶、周转箱、饮料容器与 T 恤四类日常产品揭示碳足迹相近时塑料长期碎裂风险引发的方案反转与权衡。"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "op": "add",
+      "id": "ev-w2-2-3-askham-2023-emitter-receptor",
+      "rationale": "Add verified evidence record for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "ev-w2-2-3-askham-2023-emitter-receptor",
+        "sourceId": "src-w2-2-3-askham-2023-mnp-lcia-data",
+        "locator": "Abstract; Introduction; Marine Impacts in Life Cycle Assessment (MarILCA); Microplastics (>1 μm ≤ 5 mm); Nanoplastics (≤1 μm); Data requirements; Table 1; Recommendations/outlook (PMC9760571)",
+        "relation": "supports",
+        "summary": "Askham 等（2023）区分环境监测“受体视角”与 LCA“排放端视角”，指出两者的单位与元数据断层，并在表 1 提出面向 LCA 的三档数据报告要求：1 级即覆盖聚合物类型、形状、尺寸（纳米 ≤1 μm、小微塑料 >1 μm 至 ≤1 mm、大微塑料 >1 至 ≤5 mm）、环境区室与颗粒总质量；2 级补充生物污损、添加剂、细分小微塑料粒径档、分粒径质量、长径比、粒径分布与实验室 NOEC/LOEC/气体/失重项；3 级要求逐粒原始尺寸与质量、单体占比、比表面积（m²/g）、共存化学品及降解速率（密度与老化在正文中另述）。",
+        "checkedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "readingId": "rd-w2-2-3-askham-2023-mnp-lcia-data",
+        "passageId": "psg-w2-2-3-askham-2023-mnp-lcia-data"
+      }
+    },
+    {
+      "op": "add",
+      "id": "ev-w2-2-3-pellengahr-2025-biodegradable-case",
+      "rationale": "Add verified evidence record for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "ev-w2-2-3-pellengahr-2025-biodegradable-case",
+        "sourceId": "src-w2-2-3-pellengahr-2025-biodegradable-mp",
+        "locator": "Sections 2.3.1–2.3.2, 2.4, 2.6, 2.7.1, 2.7.4, 3.1–3.4, 4; Tables 4–6; Figs. 2–4, 7 (PMC11962433)",
+        "relation": "supports",
+        "summary": "Pellengahr 等（2025）用 ASTM D 6691-09 CO₂ 释放法测得北海海水 6 个月降解率：20 °C 下 PCL 粉末达 56%（39%—65%）与 58%（43%—77%）、PCL 颗粒仅 26%（但纯表面模型式 4 反推颗粒 SSDR 高约 5 倍）、4 °C 下 PCL 粉末骤降至 3%（SSDR 1.98 μm/年，降幅约 96%），而 PLA 仅约 1%（0.87 μm/年）、PBSA 仅 3%（1.98 μm/年）；表 6 中终点因子受粒径（1—5,000 μm）跨 3—4 个数量级主导（1 μm PLA 纤维 1.06×10¹ 对 PCL 1.38×10⁻¹ PDF·m²·yr/kg）；160 g 荷兰运动衫案例中，基准海洋微塑料仅占总生态损害 0.06%（改 PCL 降 71%），但失控露天倾倒情景令物理效应飙升三个数量级（整衣流失且 100% 碎裂时可达总生态损害的 31%）。",
+        "checkedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "readingId": "rd-w2-2-3-pellengahr-2025-biodegradable-mp",
+        "passageId": "psg-w2-2-3-pellengahr-2025-biodegradable-mp"
+      }
+    },
+    {
+      "op": "add",
+      "id": "ev-w2-2-3-saadi-2026-pebble-method",
+      "rationale": "Add verified evidence record for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "ev-w2-2-3-saadi-2026-pebble-method",
+        "sourceId": "src-w2-2-3-saadi-2026-pebble-marilca",
+        "locator": "Sections 2.1–2.6, 3.1–3.6, 4; Table 1; Figs. 2–5 (printed pp. 1–12; PDF pp. 2–13)",
+        "relation": "supports",
+        "summary": "Saadi 等（2026，卷期 237 [2027] 109193）提出 MarILCA PEBBLE 方法，覆盖 10 种常规聚合物、6 种可降解聚合物、6 种纤维素材料与轮胎磨损颗粒（TRWP），基于 SimpleBox SBoo、TrackMPD 海洋流与生物污损（使 EPS/PP/LDPE/HDPE 低密度塑料海洋沉降速率提升 1—5 个数量级；沉积物浓度高出上覆水体 3—5 个数量级）及 PlasticFADE 降解模型，构建兼容 IMPACT World+、ReCiPe 与 GLAM（GEP）三套终点体系的跨海陆淡区域化与时间窗口因子，并明示 ecoinvent 等主流背景库仍缺乏塑料／微塑料排放清单。",
+        "checkedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "readingId": "rd-w2-2-3-saadi-2026-pebble-marilca",
+        "passageId": "psg-w2-2-3-saadi-2026-pebble-marilca"
+      }
+    },
+    {
+      "op": "add",
+      "id": "ev-w2-2-3-guillard-2026-ppf-cases",
+      "rationale": "Add verified evidence record for plastics and microplastics section.",
+      "from": null,
+      "to": {
+        "id": "ev-w2-2-3-guillard-2026-ppf-cases",
+        "sourceId": "src-w2-2-3-guillard-2026-ppf",
+        "locator": "Abstract; Introduction; Results; Fig. 2; Discussion (PMC13170644)",
+        "relation": "supports",
+        "summary": "Guillard、Chapuis、Sohn 与 Gontard（2026，Science Advances）指出全球每年消费 4.6 亿吨塑料（23% 仍在用，约 3.5 亿吨统计报告为年度废弃物；按总消费量计 17% 失控/乱丢、7%［3,300 万吨］宣称回收、38% 进入填埋场），提出预防性清单基本流指标塑料颗粒足迹（PPF），并在电水壶（0.279 对 0.364 kg）、50 次周转箱（−280 g 温室气体对 +21 g 持续性微纳塑料）、1 L 饮料包装（PET 43.4% 回收拆分为 17.33% 闭环＋26.07% 不替代同类原生料的降级回收）与澳大利亚 T 恤（涤纶 0.184 kg 对纯棉塑料 PPF 为 0，未计棉纤维微纤维与上游农膜塑料）四组案例中演示气候与塑料污染的权衡与翻转。",
+        "checkedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "readingId": "rd-w2-2-3-guillard-2026-ppf",
+        "passageId": "psg-w2-2-3-guillard-2026-ppf"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "op": "modify",
+      "id": "cl-resources-table-checks",
+      "rationale": "保留 RIVM 2016-0104 附表 S7.3 与化石章 −105.6 核验及四项阅读检查原文，将末句过渡调整为先衔接新增的 22.6 塑料泄漏与微塑料表征节，再由末节统一转入第五部。",
+      "from": {
+        "id": "cl-resources-table-checks",
+        "text": "土地利用、矿产与化石能源的已发表方法报告同样存在必须分开核对的印表异文与口径边界。在 RIVM 2016-0104 原报告中，土地附表 S7.3 印出的草地／牧场与一年生作物两项恢复终点因子与正文公式和中点表不相符，按正文所列占用因子、平均恢复历时与转换系数复算，两行数值恰好互换（至报告显示精度）；化石章第 96 页与附表 S9.2 将累计开采量单位标为 kg 或 Nm³，若直接把原油的 1.61×10¹⁴ kg 代入印出的对数线性成本公式，分母约为 −105.6 而无法得到正成本，而图 13.2 横轴实际标为“十亿桶原油”——在未取得未刊原稿和底层能源署曲线前，只能按已发表表 13.1 与表 13.2 核验中点—终点关系，不能替原报告猜定单位换算系数来宣称重算了终点值。合看土地、矿产与化石三条路径，读任何资源或生物多样性指标都要同步核查四项前提：中点度量的是地质存量、未来矿石需求、热值还是局地物种相对损失；热值取净热值还是高位热值、天然铀归入化石还是矿产；恢复期或未来开采上限如何设定、缺资料燃料是否借用代理值；以及局地物种乘年、全球潜在消失物种比例乘年（PDF·yr，经由 GEP 或脆弱性评分）与 2013 美元究竟代表模型化生态风险与未来额外采选费——生态得分仅反映模型覆盖的部分生物类群与环境压力，既非无盲区的生物多样性担保，亦非实际物种灭绝计数或当期市场采购价。至此第四部各环境后果路径已逐一展开，第五部将转向多指标归一化、加权、空间本地化、时间尺度与未来情景、环境损害估值以及社会与成本维度的跨类别取舍。",
+        "scope": "RIVM 2016-0104 土地附表 S7.3 与化石章第 96 页印表异文核对、资源与土地路径四项阅读检查及衔接第五部《尺度与取舍》。",
+        "conceptIds": [
+          "cn-midpoint",
+          "cn-endpoint"
+        ],
+        "premiseIds": [
+          "cl-land111-midpoint",
+          "cl-land111-conversion",
+          "cl-mineral115-judgment",
+          "cl-fossil117-proxy-consequence"
+        ],
+        "evidenceIds": [
+          "ev-land111-rivm-printed-conflict",
+          "ev-land111-rivm-conversion",
+          "ev-fossil117-rivm-ffp-and-hhv",
+          "ev-fossil117-rivm-scp-curve-discrepancy",
+          "ev-mineral115-adp-cumulative",
+          "ev-fossil117-ef31-fossil-factors"
+        ],
+        "caveats": [
+          "所录 RIVM 2016-0104 附表异文属可定位的源内不一致，不代表官方已刊正式勘误；本章生物多样性讨论聚焦 ReCiPe 2016、LC-IMPACT v1.0、Verones 等（2022）GEP、Scherer 等（2023）破碎化模型与 GLAM v1.1 的生态系统质量框架，不穷尽所有生物多样性评价方法。",
+          "40.0 - 4.45·ln(1.61×10¹⁴) ≈ -105.6 仅用于证明印刷公式与表S9.2的kg单位不能直接闭合，不据此否定图13.2在十亿桶标度下的原拟合。",
+          "RIVM 2016-0104 化石章文献误引与单位细节：第 96 页将高位热值附表误引为表 S9.2（实际在表 S9.1），将原油成本曲线误引为图 11.2（实为图 13.2），将成本公式 C_x = 1/(a_x + b_x·ln CFE_x) 标到矿产 SOP 论文（Vieira 等 2016b）名下而将终点因子归于“准备中”未刊稿；附表 S9.2 列原油 a = 40.0、b = −4.45、CFE = 1.61×10¹⁴ kg，硬煤累计开采量印作 n.a.，当期成本标 USD2008 而正文终点表标 USD2013。"
+        ],
+        "reasoning": "承接 RIVM 2016-0104 土地与化石章的可定位印表核对，并归纳资源与土地路径的四项阅读检查以衔接第五部跨类别取舍。",
+        "kind": "synthesis",
+        "status": "reviewed",
+        "reviewKind": "agent-source-check",
+        "reviewedAt": "2026-11-27",
+        "evidenceLinks": [
+          {
+            "evidenceId": "ev-land111-rivm-printed-conflict",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 附表 S7.3 草地／牧场与一年生作物恢复终点行互换的核验依据。"
+          },
+          {
+            "evidenceId": "ev-land111-rivm-conversion",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 土地占用因子、平均恢复历时与固定转换系数复算依据。"
+          },
+          {
+            "evidenceId": "ev-fossil117-rivm-ffp-and-hhv",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 化石燃料高位热值中点表 13.1 与表 13.2 的依据。"
+          },
+          {
+            "evidenceId": "ev-fossil117-rivm-scp-curve-discrepancy",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 第 96 页及附表 S9.2 累计开采量单位与图 13.2 横轴不合的核验依据。"
+          },
+          {
+            "evidenceId": "ev-mineral115-adp-cumulative",
+            "relation": "supports",
+            "rationale": "提供 Van Oers 等（2020）累计地质存量 ADP 口径对照依据。"
+          },
+          {
+            "evidenceId": "ev-fossil117-ef31-fossil-factors",
+            "relation": "supports",
+            "rationale": "提供 EF 3.1 化石资源使用按净热值计 1 MJ/MJ 及纳入天然铀的依据。"
+          }
+        ]
+      },
+      "to": {
+        "id": "cl-resources-table-checks",
+        "text": "土地利用、矿产与化石能源的已发表方法报告同样存在必须分开核对的印表异文与口径边界。在 RIVM 2016-0104 原报告中，土地附表 S7.3 印出的草地／牧场与一年生作物两项恢复终点因子与正文公式和中点表不相符，按正文所列占用因子、平均恢复历时与转换系数复算，两行数值恰好互换（至报告显示精度）；化石章第 96 页与附表 S9.2 将累计开采量单位标为 kg 或 Nm³，若直接把原油的 1.61×10¹⁴ kg 代入印出的对数线性成本公式，分母约为 −105.6 而无法得到正成本，而图 13.2 横轴实际标为“十亿桶原油”——在未取得未刊原稿和底层能源署曲线前，只能按已发表表 13.1 与表 13.2 核验中点—终点关系，不能替原报告猜定单位换算系数来宣称重算了终点值。合看土地、矿产与化石三条路径，读任何资源或生物多样性指标都要同步核查四项前提：中点度量的是地质存量、未来矿石需求、热值还是局地物种相对损失；热值取净热值还是高位热值、天然铀归入化石还是矿产；恢复期或未来开采上限如何设定、缺资料燃料是否借用代理值；以及局地物种乘年、全球潜在消失物种比例乘年（PDF·yr，经由 GEP 或脆弱性评分）与 2013 美元究竟代表模型化生态风险与未来额外采选费——生态得分仅反映模型覆盖的部分生物类群与环境压力，既非无盲区的生物多样性担保，亦非实际物种灭绝计数或当期市场采购价。至此第四部各环境后果路径已逐一展开，第五部将转向多指标归一化、加权、空间本地化、时间尺度与未来情景、环境损害估值以及社会与成本维度的跨类别取舍。",
+        "scope": "跨体系矿产、化石、土地与生物多样性方法核查要点，以及向本章末节塑料泄漏与微塑料表征的过渡。",
+        "conceptIds": [
+          "cn-midpoint",
+          "cn-endpoint"
+        ],
+        "premiseIds": [
+          "cl-land111-midpoint",
+          "cl-land111-conversion",
+          "cl-mineral115-judgment",
+          "cl-fossil117-proxy-consequence"
+        ],
+        "evidenceIds": [
+          "ev-land111-rivm-printed-conflict",
+          "ev-land111-rivm-conversion",
+          "ev-fossil117-rivm-ffp-and-hhv",
+          "ev-fossil117-rivm-scp-curve-discrepancy",
+          "ev-mineral115-adp-cumulative",
+          "ev-fossil117-ef31-fossil-factors"
+        ],
+        "caveats": [
+          "所录 RIVM 2016-0104 附表异文属可定位的源内不一致，不代表官方已刊正式勘误；本章生物多样性讨论聚焦 ReCiPe 2016、LC-IMPACT v1.0、Verones 等（2022）GEP、Scherer 等（2023）破碎化模型与 GLAM v1.1 的生态系统质量框架，不穷尽所有生物多样性评价方法。",
+          "40.0 - 4.45·ln(1.61×10¹⁴) ≈ -105.6 仅用于证明印刷公式与表S9.2的kg单位不能直接闭合，不据此否定图13.2在十亿桶标度下的原拟合。",
+          "RIVM 2016-0104 化石章文献误引与单位细节：第 96 页将高位热值附表误引为表 S9.2（实际在表 S9.1），将原油成本曲线误引为图 11.2（实为图 13.2），将成本公式 C_x = 1/(a_x + b_x·ln CFE_x) 标到矿产 SOP 论文（Vieira 等 2016b）名下而将终点因子归于“准备中”未刊稿；附表 S9.2 列原油 a = 40.0、b = −4.45、CFE = 1.61×10¹⁴ kg，硬煤累计开采量印作 n.a.，当期成本标 USD2008 而正文终点表标 USD2013。"
+        ],
+        "reasoning": "汇总前文四类表征机制的关键核查项，并由化石与生物基合成聚合物的报废归趋自然衔接本章末节，而将跨第四部至第五部的收束交由末节完成。",
+        "kind": "synthesis",
+        "status": "reviewed",
+        "reviewKind": "agent-source-check",
+        "reviewedAt": "2026-12-02",
+        "evidenceLinks": [
+          {
+            "evidenceId": "ev-land111-rivm-printed-conflict",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 附表 S7.3 草地／牧场与一年生作物恢复终点行互换的核验依据。"
+          },
+          {
+            "evidenceId": "ev-land111-rivm-conversion",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 土地占用因子、平均恢复历时与固定转换系数复算依据。"
+          },
+          {
+            "evidenceId": "ev-fossil117-rivm-ffp-and-hhv",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 化石燃料高位热值中点表 13.1 与表 13.2 的依据。"
+          },
+          {
+            "evidenceId": "ev-fossil117-rivm-scp-curve-discrepancy",
+            "relation": "supports",
+            "rationale": "提供 RIVM 2016-0104 第 96 页及附表 S9.2 累计开采量单位与图 13.2 横轴不合的核验依据。"
+          },
+          {
+            "evidenceId": "ev-mineral115-adp-cumulative",
+            "relation": "supports",
+            "rationale": "提供 Van Oers 等（2020）累计地质存量 ADP 口径对照依据。"
+          },
+          {
+            "evidenceId": "ev-fossil117-ef31-fossil-factors",
+            "relation": "supports",
+            "rationale": "提供 EF 3.1 化石资源使用按净热值计 1 MJ/MJ 及纳入天然铀的依据。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "cl-w2-2-3-emitter-vs-receptor-and-marilca-data",
+      "rationale": "Add verified claim for plastics, marine litter, and microplastic characterization.",
+      "from": null,
+      "to": {
+        "id": "cl-w2-2-3-emitter-vs-receptor-and-marilca-data",
+        "kind": "source-statement",
+        "text": "如本书附录 G、争议页及本章表 1 所示，主流生命周期影响评价体系在塑料污染上存在明显断层：CML、ReCiPe 2016、欧盟 EF 3.1 与 LC-IMPACT v1.0 均未覆盖塑料泄漏与海洋垃圾，而联合国环境规划署（UNEP）GLAM v1.1 虽首次引入全球海洋微塑料物理效应因子，却仍止步于海洋单一区室。造成这一长期空白的根源不仅在于缺少归趋模型，更在于环境监测数据与 LCA 核算框架之间的结构错位。Askham 等（2023）在 MarILCA 工作组数据规范研究中系统区分了两种视角：传统海洋与生态监测采取“受体视角”，记录采样点的颗粒计数与浓度；生命周期评价则采取“排放端视角”，必须把特定产品系统释放的已知质量塑料（微塑料 >1 μm 至 ≤5 mm、纳米塑料 ≤1 μm）沿归趋、暴露与效应链条映射至生态系统质量损害。由于大量已发表监测文献缺少浓度单位换算、聚合物类型、粒径分布与颗粒质量等关键元数据，无法直接与排放端清单及毒理响应对接。为此，作者在表 1 中提出面向 LCA 数据采集与报告的三档要求：1 级为基础底线，已涵盖聚合物种类、颗粒形状、尺寸分类（纳米 ≤1 μm、小微塑料 >1 μm 至 ≤1 mm、大微塑料 >1 至 ≤5 mm）、环境区室与颗粒总质量；2 级增补生物污损（有/无）、颗粒添加剂、更细的小微塑料粒径分档（>1—100、>100—250、>250—500、>500—1,000 μm）、分粒径质量、长径比、粒径分布百分比，以及实验室研究中的无观察效应浓度（NOEC）／最低观察效应浓度（LOEC）、测试塑料单位质量对应的二氧化碳／甲烷／氧气排放与失重率（密度与风化老化状态则在正文讨论中另作说明）；3 级进一步要求逐粒原始尺寸及分布、单颗粒质量、聚合物内单体占比、微纳塑料比表面积（m²/g）、野外共存化学品或添加剂以及实验室降解速率。唯有弥合这一受体—排放端数据接口，塑料与微塑料才具备进入标准化生命周期影响评价比较的基本条件。",
+        "scope": "环境监测受体视角与 LCA 排放端视角的断层，以及 Askham 等（2023）表 1 提出的三档 LCA 报告要求",
+        "evidenceIds": [
+          "ev-w2-2-3-askham-2023-emitter-receptor"
+        ],
+        "premiseIds": [
+          "cl-bio35-blindspots-and-limits"
+        ],
+        "conceptIds": [
+          "cn-biodiversity-gep-blindspots",
+          "cn-cf",
+          "cn-missing-cf"
+        ],
+        "status": "reviewed",
+        "reviewedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "caveats": [
+          "Askham 等（2023）表 1 系 MarILCA 研究团队提出的数据报告建议框架，并非具有强制约束力的国际标准；密度与表面老化状态在论文正文（第 2.2 节）中结合质量换算与归趋建模另行讨论，未列入表 1 单元格。",
+          "纳米塑料（≤1 μm）虽已被纳入表 1 第 1 级尺寸定义，但现有野外采样检出限与毒理表征数据仍严重不足，不能将仅有颗粒计数的监测文献直接换算为质量基排放因子。"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "cl-w2-2-3-biodegradable-ssdr-and-textile-case",
+      "rationale": "Add verified claim for plastics, marine litter, and microplastic characterization.",
+      "from": null,
+      "to": {
+        "id": "cl-w2-2-3-biodegradable-ssdr-and-textile-case",
+        "kind": "source-statement",
+        "text": "即使跨过数据接口门槛，塑料进入海洋后的物理降解与生态效应也远非“可生物降解即无害”所能概括。Pellengahr 等（2025）依 ASTM D 6691-09 海水二氧化碳释放法，在比利时奥斯坦德北海海水中对常规聚合物与聚己内酯（PCL）、聚乳酸（PLA）、聚丁二酸丁二醇酯-己二酸丁二醇酯共聚物（PBSA）等可降解塑料开展 6 个月实测，并耦合 MarILCA 海洋微塑料框架评估其物理微塑料影响。结果显示，水温与材料配方对表面比降解速率（SSDR）具有决定性影响：20 °C 海水中两种牌号 PCL 粉末 6 个月平均矿化率分别达 56%（区间 39%—65%）与 58%（区间 43%—77%），但颗粒状 PCL 仅 26%，直接套用大颗粒公式外推微塑料会引入约 5 倍偏差；一旦水温降至 4 °C，PCL 6 个月矿化率骤降至 3%（SSDR 较 20 °C 下降约 96%），而常被贴上“可堆肥”标签的 PLA 在 20 °C 海水中 6 个月仅矿化约 1%（SSDR 仅 0.87 μm/年），PBSA 亦仅 3%（1.98 μm/年）。由此计算的表 6 海洋物理效应表征因子跨越多个数量级：粒径 1 μm 至 5,000 μm 对应因子随粒径变化跨越 3 至 4 个数量级，同为 100 μm 纤维时，低降解 PLA 表征因子高达 1.06×10¹ PDF·m²·年/kg，约为 20 °C 下快降解 PCL（1.38×10⁻¹ PDF·m²·年/kg）的 77 倍。将其代入 2023 年荷兰一件 160 g 运动衫（每周穿着并洗涤一次、为期一年）的生命周期案例后可见，在欧洲完善废弃物管理基准下，物理微塑料影响仅占总生态系统质量损害的 0.06%；在假设套用快降解 PCL 表征因子的敏感性情景下（原文明确注明 PCL 尚未用于纺织品），海洋物理微塑料影响下降 71%；但一旦出口废旧纺织品在巴基斯坦等地遭遇露天倾倒的极端失控管理，微塑料物理效应得分跃升三个数量级，占全周期生态系统质量损害的比重最高升至 31%。该对比证明，涵盖生产、使用与末端废弃全链条的塑料流失清单选择比单纯更换聚合物表征因子具有更高决定权重。",
+        "scope": "可降解聚合物北海实测降解速率、温度与粒径敏感性，以及运动衫案例中清单选择与表征因子的相对权重（Pellengahr et al. 2025）",
+        "evidenceIds": [
+          "ev-w2-2-3-pellengahr-2025-biodegradable-case"
+        ],
+        "premiseIds": [
+          "cl-w2-2-3-emitter-vs-receptor-and-marilca-data"
+        ],
+        "conceptIds": [
+          "cn-cf",
+          "cn-biodiversity-gep-blindspots",
+          "cn-localization-layers"
+        ],
+        "status": "reviewed",
+        "reviewedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "caveats": [
+          "Pellengahr 等（2025）明示 PCL 尚未用于商业纺织品，71% 降幅系将 PCL 表征因子代入纺织品清单的假设敏感性测试；31% 占比则对应整件运动衫流失并完全碎裂为微塑料的极端上界情景（非现实均值）。",
+          "关于 4 °C 下 PCL 的精确 SSDR 数值，原文第 3.1 节正文印为 1.98 μm/年，但正文所报告的 6 个月 3% 矿化率及相对 20 °C 约 96% 降幅与图 3 比例存在潜在数值口径差异，故本节仅采信稳健一致的 3% 矿化率与约 96% 降幅。"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "cl-w2-2-3-pebble-regionalized-multimedia-marilca",
+      "rationale": "Add verified claim for plastics, marine litter, and microplastic characterization.",
+      "from": null,
+      "to": {
+        "id": "cl-w2-2-3-pebble-regionalized-multimedia-marilca",
+        "kind": "source-statement",
+        "text": "为了突破 GLAM v1.1 仅覆盖全球海洋单一区室的局限，Saadi 等（2026，期刊卷期 237［2027］109193）在 MarILCA 框架下推出 PEBBLE 区域化多介质物理微塑料表征方法，将材料覆盖扩展至 23 类（10 种常规聚合物、6 种可降解塑料、6 种纤维素材料与轮胎磨损颗粒 TRWP），并将排放区室延伸至大气、土壤、淡水与海洋，同时表征陆地、淡水与海洋三大生态系统的物理微塑料影响（第 2.1—2.6、3.1—3.5 节）。该方法整合 SBoo 陆地归趋、Bagheri 与 Bonadonna（2016）大气沉降、TrackMPD 海洋输运、PlasticFADE 降解及 Ospital 等（2025）效应因子，并显式刻画四大驱动机制：第一，海洋生物污损使低密度塑料（如聚乙烯、聚丙烯）的沉降速率提升 1 至 5 个数量级，使原本漂浮的颗粒迅速转入海底沉积物，而作者所援引的实测文献显示沉积物中的微塑料浓度普遍高出水体 3 至 5 个数量级（注：当前淡水模块尚未纳入生物污损）；第二，由于陆地滞留因子高但水生效应因子远强于陆地，跨区室总物理微塑料影响总体仍由水生生态系统主导，同时可降解与纤维素材料虽较常规塑料低多个数量级却并非零影响；第三，从短期（如 100 年）切至无限稳态视野会显著抬升长寿命常规聚合物的累积归趋因子，凸显时间截断与持久性假定的敏感性；第四，PEBBLE 同步提供兼容 IMPACT World+（PDF·m²·年/kg）、采用区域物种密度分布但未引入全球灭绝概率的 ReCiPe（species_loc·年/kg）以及叠加全球灭绝概率（GEP）的 GLAM（PDF_glo·年/kg）三套终点口径，其中在 GLAM 口径下东南亚、非洲与中东及拉丁美洲因高物种特有性与高 GEP（以及非洲与中东较小的淡水体积）呈现显著更高的区域表征因子。尽管如此，Saadi 等（第 3.6.1 节）仍坦承方法落地的核心瓶颈在于清单端：ecoinvent 等主流背景数据库尚未内置微塑料与轮胎磨损颗粒基本流，研究者目前仍须依赖塑料泄漏项目（PLP）或塑料足迹网络（PFN）工具手工补齐排放清单。",
+        "scope": "MarILCA PEBBLE 区域化多介质（23 类材料、空/土/淡/海）物理微塑料表征机制、三套终点兼容口径与背景数据库基本流瓶颈（Saadi et al. 2026/2027）",
+        "evidenceIds": [
+          "ev-w2-2-3-saadi-2026-pebble-method"
+        ],
+        "premiseIds": [
+          "cl-w2-2-3-emitter-vs-receptor-and-marilca-data",
+          "cl-w2-2-3-biodegradable-ssdr-and-textile-case"
+        ],
+        "conceptIds": [
+          "cn-cf",
+          "cn-localization-layers",
+          "cn-biodiversity-gep-blindspots"
+        ],
+        "status": "reviewed",
+        "reviewedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "caveats": [
+          "Saadi 等（2026/2027）明确说明 PEBBLE 空间分辨率止步于大洲尺度、淡水区室暂未计入生物污损，且仅表征微塑料物理生态效应，不含大型塑料缠绕、塑料添加剂化学毒性与人体健康损害。",
+          "Saadi 等表 1 明确区分 ReCiPe 采用大陆物种占比加权而不使用 GEP（GEP used: No），仅 GLAM 叠加 GEP（GEP used: Yes）；跨方法对比区域热点时不得混同两套加权机制。"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "cl-w2-2-3-ppf-inventory-bridge-and-synthesis",
+      "rationale": "Add verified claim for plastics, marine litter, and microplastic characterization.",
+      "from": null,
+      "to": {
+        "id": "cl-w2-2-3-ppf-inventory-bridge-and-synthesis",
+        "kind": "synthesis",
+        "text": "面对归趋模型与表征因子仍存在大量空白的现实，Guillard、Chapuis、Sohn 与 Gontard（2026）在《科学进展》提出一条并行于生态损害建模的预防性清单路线。作者援引经合组织（OECD）数据指出，全球每年消费约 4.6 亿吨塑料，其中 23% 仍在在用存量中，其余约 3.5 亿吨作为年度塑料废弃物被统计报告；按全部塑料消费总量计，17% 处于失控管理或遭乱丢弃，仅 7%（约 3,300 万吨）被宣称回收，另有 38% 进入填埋场——而填埋场防渗膜寿命有限，填埋塑料在极长周期内仍会碎裂为持续性微纳塑料。由此，作者构建不依赖尚不完备的归趋与毒理参数的“塑料颗粒足迹（PPF）”，以全生命周期中未通过焚烧能量回收或闭环回收彻底消除、最终注定碎裂为持续性微纳塑料的质量（kg）作为保守清单基本流，并在四类经典产品对比中展示了与温室气体指标的剧烈张力：年烧水量 1,028 L 的电水壶比较中，金属质量占优款（塑料质量分数 30%）与塑料质量占优款（50%）碳足迹接近，但全生命周期 PPF 总量分别为 0.279 kg 与 0.364 kg（前者低 23.5%）；50 次复用 HDPE/PP 周转箱较一次性木箱减少温室气体排放 280 g，却以新增 21 g（0.021 kg）持续性微纳塑料为代价；1 L 饮料包装比较中，铝罐（仅约 1% 内涂层）与玻璃瓶的塑料颗粒足迹显著低于 33/50 cl PET 瓶（即便计入 43.4% 回收率，拆分为 17.33% 闭环回收与 26.07% 不替代同类原生料的降级回收后仍留存大量持续性塑料负担）；澳大利亚 T 恤比较中，涤纶 T 恤对应 0.184 kg 塑料颗粒足迹，而纯棉 T 恤在所建清单内的塑料颗粒足迹为 0（未计棉纤维微纤维及上游植棉塑料）。综合本节四项代表性研究，塑料污染在生命周期评价中的严谨处理须坚守四条边界：第一，区分预防性清单基本流（如 PPF 与 PLP/PFN 泄漏清单）与经归趋效应转化的生态损害得分，二者不可混为一谈；第二，区隔物理微塑料影响（GLAM v1.1 海洋微塑料与 PEBBLE 区域化多介质因子）与可降解标签的真实环境条件，绝不把工业堆肥标准外推至低温海水；第三，将塑料添加剂与单体浸出的化学毒性归入独立的生态毒性与人体毒性评价（参见前章《化学品毒性与暴露路径》），不与物理颗粒机制混淆；第四，对大型塑料物理缠绕、误食以及人体吸入与摄入微纳塑料健康终点等尚无共识表征因子的盲区保持诚实定性披露。至此，第四部涵盖的气候、生物源碳、臭氧与辐射、酸化与富营养化、颗粒物、缺水、化学品毒性、资源土地生物多样性及塑料污染等单类环境机制已全部落位；然而，不同影响类别之间常常彼此冲突，且结论高度依赖空间分母、未来情景与生态上限设定——下一部《尺度与取舍》将从生态稀缺目标距离赋权出发，系统拆解跨类别权衡的方法边界。",
+        "scope": "预防性清单基本流塑料颗粒足迹（PPF）、四类日用品案例与塑料污染在 LCA 中的四条处理边界，及第四部向第五部的收束过渡（Guillard et al. 2026）",
+        "evidenceIds": [
+          "ev-w2-2-3-guillard-2026-ppf-cases",
+          "ev-w2-2-3-saadi-2026-pebble-method",
+          "ev-w2-2-3-pellengahr-2025-biodegradable-case",
+          "ev-w2-2-3-askham-2023-emitter-receptor"
+        ],
+        "premiseIds": [
+          "cl-w2-2-3-emitter-vs-receptor-and-marilca-data",
+          "cl-w2-2-3-biodegradable-ssdr-and-textile-case",
+          "cl-w2-2-3-pebble-regionalized-multimedia-marilca"
+        ],
+        "conceptIds": [
+          "cn-biodiversity-gep-blindspots",
+          "cn-missing-cf",
+          "cn-study-result-and-decision"
+        ],
+        "status": "reviewed",
+        "reviewedAt": "2026-12-02",
+        "reviewKind": "agent-source-check",
+        "reasoning": "将 Guillard 等（2026）作为预防性基本流的 PPF 指标，与 Askham（2023）受体—排放端数据接口、Pellengahr（2025）可降解聚合物海水实测与失控废弃情景、以及 Saadi（2026/2027）PEBBLE 区域多介质表征并置综合，划清清单潜势、物理微塑料效应、添加剂化学毒性与未覆盖大型塑料／人体健康四层边界。",
+        "caveats": [
+          "Guillard 等（2026）明确指出 PPF 属于预防性清单指标而非生态或健康终点损害，且四项案例沿用原文献报废假设且未计入缺少资料的上游塑料用量；纯棉 T 恤的 0 值仅指所建清单内的塑料颗粒足迹为零，既未计入棉纤维的纤维素微纤维物理效应（后者在 Saadi 等 PEBBLE 中单独建有因子），也未计入原文讨论指出的植棉上游塑料用量。",
+          "PPF 将常规填埋与降级回收中的不可闭环塑料按极长期持续性颗粒计入，体现的是保守预防原则而非特定时间窗内的实测即时微塑料释放率。"
+        ]
+      }
+    }
+  ],
+  "research": {
+    "literature": {
+      "fromUpdatedAt": "2026-12-02",
+      "addedQueries": [
+        "q-w2-2-3-plastics-marilca-ppf-20261202"
+      ],
+      "addedRecords": [
+        "work-w2-2-3-askham-2023-mnp-lcia-data",
+        "work-w2-2-3-pellengahr-2025-biodegradable-mp",
+        "work-w2-2-3-saadi-2026-pebble-marilca",
+        "work-w2-2-3-guillard-2026-ppf"
+      ],
+      "modifiedRecords": []
+    },
+    "readings": {
+      "fromUpdatedAt": "2026-12-02",
+      "addedReadings": [
+        "rd-w2-2-3-askham-2023-mnp-lcia-data",
+        "rd-w2-2-3-pellengahr-2025-biodegradable-mp",
+        "rd-w2-2-3-saadi-2026-pebble-marilca",
+        "rd-w2-2-3-guillard-2026-ppf"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "content/docs/book/resources-land-and-biodiversity.mdx",
+      "op": "modify",
+      "fromSha256": "3f2156a475580ed74d9bc9e61c1a4e7282d9bc43bbc2b8a717f38a9b402c7a27",
+      "toSha256": "0a4719ecfca462d9fc82f6e38a09f609cbcef1f4eec7ae7c2478f6ea2766a9bf",
+      "previous": "---\ntitle: 资源、土地与生物多样性\ndescription: 土地利用、生物多样性、矿产采掘与化石能源开采走的是与污染物排放截然不同的评价路径。对照 ReCiPe 2016、LC-IMPACT、GLAM v1.1、EF 3.1 与 Van Oers 更新，辨析栖息地恢复、全球灭绝概率（GEP）与破碎化、生态评价盲区、稀缺代理、铀归类与印表异文。\n---\n\n## 土地利用与生物多样性恢复 [#土地利用与恢复]\n\n<Prose ids=\"cl-land111-midpoint cl-land111-conversion cl-land111-horizon cl-land111-integral cl-land111-aggregation\" />\n\n## 全球灭绝风险、土地强度与栖息地破碎化 [#灭绝风险与栖息地破碎化]\n\n<Prose ids=\"cl-bio35-local-vs-global-metrics cl-bio35-intensity-and-fragmentation\" />\n\n## 多压力生态系统质量整合与结构性盲区 [#多压力整合与生物多样性盲区]\n\n<Prose ids=\"cl-bio35-multipressure-integration\" />\n\n表 1 三套主流生态系统质量评价体系（ReCiPe 2016、LC-IMPACT v1.0 与 GLAM v1.1）在终点尺度、覆盖路径、空间粒度、边际／平均口径、生态毒性标定及跨领域规则上的对照。\n\n| 对比维度 | ReCiPe 2016（RIVM 2016-0104；Huijbregts 等，2017） | LC-IMPACT v1.0（Verones 等，2020 总报告） | GLAM 研究版 v1.1（Verones 等，2026） |\n| --- | --- | --- | --- |\n| 终点指标与尺度 | 局地 PDF·m²·yr／PDF·m³·yr 经固定全球平均物种密度折算为 species·yr（局地物种损失） | 全球潜在消失物种比例乘年（PDF·yr），在 3 条路径应用 IUCN 脆弱性评分（VS），其余路径用丰富度代理 | 统一全球 PDF·yr，全部区域化路径经全球归一化灭绝概率（GEP，各物种组全球求和为 1）转换 |\n| 生态系统覆盖路径 | 11 条路径（陆地 6、淡水 4、海洋仅海洋生态毒性 1 条） | 11 条路径（气候陆／淡、臭氧陆、酸化陆、富营养化淡［磷］／海［溶解态无机氮］、生态毒性三域、土地、耗水） | 8 个类别、逾 50 万个表征因子（生态毒性［淡／陆］、土地、淡水富营养化［磷＋氮］、海洋富营养化、气候三域、耗水、海洋水生微塑料、陆地酸化） |\n| 公开表征因子空间粒度 | 全球默认；臭氧、酸化、淡水富营养化与耗水具国家级因子（土地与生态毒性无国家级因子） | 原生生态区／流域／大海洋生态系／网格＋国家、大洲与全球 | 土地、耗水、淡水／海洋富营养化与陆地酸化 5 类具国家级＋全球；生态毒性、气候与微塑料仅全球级 |\n| 边际／平均与价值选择 | 各类别固定边际或线性口径；三类文化视角（个人主义／等级主义／平等主义，简称 I/H/E），但土地利用等 5 类未量化视角差异 | 尽可能并列提供边际与平均因子；以“100 年／长期 × 确定／全部影响”4 套模块化因子取代文化视角 | 气候与海洋富营养化仅平均、陆地酸化仅边际、其余 5 类并列提供 |\n| 生态毒性 PAF→PDF 标定 | 急性基准；损害因子（DF）取 1 | 优先慢性数据（缺省以急慢性比 ACR = 0.5 由急性折算）的慢性 HC50-L(E)C50；PAF 到 PDF 损害因子取 2 | 慢性 HC20-EC10；经机会物种校准采用 1:1 的 PAF 到 PDF 标定 |\n| 跨领域汇总与主要缺失 | 按固定物种密度直接相加为 species·yr；缺失海洋入侵物种、海洋塑料与爬行／两栖土地数据 | 建议陆、淡、海分域报告；排除节肢动物、真菌与细菌 | 建议分域报告（合并时三域各占 1/3）；移出渔业捕捞，缺失陆地无脊椎动物（如昆虫）、遗传／功能多样性、大型塑料、海洋酸化、海洋生态毒性与生态噪声 |\n\n<Prose ids=\"cl-bio35-blindspots-and-limits\" />\n\n关于全球灭绝概率（GEP）、脆弱性评分与生物多样性评价盲区的核心概念定义与来源索引，见 <ConceptRef id=\"cn-biodiversity-gep-blindspots\" />。\n\n## 矿产稀缺与费用代理 [#矿产稀缺与费用代理]\n\n<Prose ids=\"cl-mineral115-adp cl-mineral115-sop cl-mineral115-rank cl-mineral115-reserves cl-mineral115-cost-proxy cl-mineral115-metal-cost cl-mineral115-calibration cl-mineral115-assumptions cl-mineral115-judgment\" />\n\n## 化石能源边界与表值核对 [#化石能源边界与表值核对]\n\n<Prose ids=\"cl-fossil117-scarcity-energy cl-fossil117-heating-basis cl-fossil117-uranium-boundary\" />\n\n表 2 能量载体与天然铀在两套资源中点体系中的口径对照（ReCiPe 2016 化石燃料潜势与 EF 3.1 化石资源使用）。\n\n| 输入 | ecoinvent 高位热值（MJ-eq） | ReCiPe 2016 中点 | EF 3.1 化石资源使用 |\n| --- | --- | --- | --- |\n| 原油 | 45.8 /kg | 1 kg 油当量/kg | 1 MJ/MJ（净热值） |\n| 天然气 | 38.3 /Nm³ | 0.84 kg 油当量/Nm³ | 1 MJ/MJ（净热值） |\n| 硬煤 | 19.1 /kg | 0.42 kg 油当量/kg（未舍入约 0.4170） | 1 MJ/MJ（净热值） |\n| 褐煤 | 9.9 /kg | 0.22 kg 油当量/kg | 1 MJ/MJ（净热值） |\n| 泥炭 | 9.9 /kg | 0.22 kg 油当量/kg | 1 MJ/MJ（净热值） |\n| 天然铀 | — | 不在化石表；矿产 SOP 35.8（经济储量情景）、25.2（最终可采资源情景）kg 铜当量/kg | 1 MJ/MJ，列入化石资源使用 |\n\n注：ReCiPe 2016 化石中点由高位热值与原油高位热值之比舍入得到；Van Oers 等人 2020 年附表将天然铀留在元素耗竭中，累计 ADP 约 0.007823 kg 锑当量/kg（正文表舍入作 7.8×10⁻³）。\n\n<Prose ids=\"cl-fossil117-scenario-proxy cl-fossil117-equal-midpoint cl-fossil117-proxy-consequence cl-resources-table-checks\" />\n"
+    },
+    {
+      "path": "content/docs/appendices/lcia-method-coverage.mdx",
+      "op": "modify",
+      "fromSha256": "5ae2c916211a737bb1a2e228258dd0656ebcc8a9fd773e45343ac95c0cb569f0",
+      "toSha256": "f4a7950b52788752aa7edd4e2e4d05ee4ccc80f6b95b28153de3f1c0bc7a8444",
+      "previous": "---\ntitle: LCIA 方法 × 影响类别覆盖矩阵\ndescription: 对照十大主流生命周期影响评价（LCIA）方法体系与专项模型在十三项主流影响类别上的覆盖边界、关键参数分叉及八类共识盲区。\n---\n\n## 十大主流影响评价方法与模型总览 [#方法体系总览]\n\n同一份生命周期清单（LCI）交由不同的生命周期影响评价（LCIA）方法计算，往往产生截然不同的热点排序与结论强度。差异不仅来自“算中点还是算终点”，更深植于空间分辨率、时间积分窗口、价值视角假设、归一化分母与加权规则以及自然铀等边界物质的归类分歧。本附录把全书第四部与第五部逐章核验的十大主流方法与专项模型收束为三层检索矩阵：先总览各方法架构，再按十三项主流影响类别逐行比对，最后集中列出主流体系至今尚未形成共识的八类环境盲区。\n\n关于文本核验边界：莱顿大学环境科学研究所（CML）2001/2002 指南、ReCiPe 2016、欧盟（EU）环境足迹（EF）3.1、LC-IMPACT v1.0、IMPACT World+、联合国环境规划署（UNEP）全球生命周期影响评价方法指导（GLAM）v1.1、瑞士生态稀缺法 2013/2021、日本终点导向影响评价方法 LIME1/2、化学毒性共识模型 USEtox 1.0/2.0 与剩余可用水模型 AWARE 1.x/2.0 均直接核自公开原始报告、论文或官方因子包；LIME3 与 USEtox 2.1 系据已核公开文献转述（本书未检阅未公开发布的 USEtox 2.12 或付费标准正文）。表中未展开某方法对某类别的覆盖，表示本书所核公开文献未对其建立独立基线或该模型本身未设该类别，不作臆测补全。\n\n| 方法体系或专项模型 | 指标层级与保护领域 | 空间分辨率 | 时间窗口与价值框架 | 归一化与加权立场 | 详述章节 |\n| --- | --- | --- | --- | --- | --- |\n| CML 2001 / 2002（软件包常称 CML-IA［影响评价］基线） | 仅中点指标，不设终点汇总 | 欧洲与全球默认 | 固定物理／化学积分窗口（如 100 年全球增温潜势、稳态臭氧消耗潜势） | 强烈推荐归一化；加权列为可选，禁止用于公开比较断言 | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/)、[评价框架与分析步骤](/docs/book/framework-responsibilities/) |\n| ReCiPe 2016（荷兰国家公共卫生与环境研究院［RIVM］2016 报告；Huijbregts 等 2017） | 17 项中点 + 3 项保护领域终点（人体健康伤残调整生命年［DALY］、生态质量物种·年、资源稀缺 2013 年美元） | 全球默认；水、酸化、颗粒物、臭氧与淡水富营养化提供国家／大洲因子（土地与毒性无国别因子） | 三套文化视角：个人主义（I）、等级主义（H）、平等主义（E） | 止步于三项保护领域终点，不提供默认跨领域权重 | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[环境损害估值](/docs/book/lime-preferences-and-damage-weights/) |\n| 欧盟（EU）环境足迹 EF 3.1 / 产品环境足迹（PEF）（建议书 (EU) 2021/2279；欧盟联合研究中心［JRC］2023 更新） | 16 项固定中点；无官方终点指标 | 耗水（209 位置码）、土地、酸化（36 欧洲国别码）与陆地富营养化提供国别／区域年均因子；其余类别采全球默认，但酸化非欧排放回退欧洲默认 | 每类锁定单一默认窗口（如 100 年气候、稳态臭氧、10 万年电离辐射积分） | 强制 2010 年全球人均归一化（人口约 68.96 亿）乘 Sala 等（2018）混合权重（公众与专家 50:50 乘科学稳健度 0.17–0.87），用于 80% 热点筛查与单分 | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/)、[生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/)、[影响评价本地化](/docs/book/localization-evidence-and-denominators/) |\n| LC-IMPACT v1.0（Verones 等 2020） | 仅终点指标（无中点）；3 项保护领域（含 11 条生态路径） | 原生生态区（804 陆地、449 淡水）、约 11,050 流域、66 大海洋生态区、56 大气区及格网／国家／全球 | 4 套模块化组合：（100 年对长期）×（确定路径对全部路径），替代文化视角 | 终点保护领域分报，建议陆／淡／海分列，不设默认单一总分 | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[影响评价本地化](/docs/book/localization-evidence-and-denominators/) |\n| IMPACT World+（Bulle 等 2019） | 更新 IMPACT 2002+、工业产品环境设计方法（EDIP）与加拿大情境影响评价方法（LUCAS）；18 推荐（+1 临时）中点、21 推荐（+23 临时）损害类、3 保护领域 + 水／碳关切领域 | 四级空间层次：全球默认、大洲、国家、原生分辨率 | 全部长期影响类别统一拆分为短期（0–100 年）与长期（超过 100 年） | 仅在损害层提供归一化，不推荐默认加权；证明区域化后不存在全球恒定中点至终点换算比 | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/) |\n| 联合国环境规划署（UNEP）全球生命周期影响评价方法指导 GLAM v1.1（2026；含 2024 颗粒物与 2026 人体健康模块） | 全球共识中点与终点：8 项成熟生态类别（潜在消失物种比例［PDF］·年，超过 50 万条因子）+ 人体健康（DALY，含颗粒物与工作环境） | 5 项生态类提供国家与全球因子（土地、耗水、淡／海富营养化、陆地酸化），生态毒性／气候／微塑料仅全球；颗粒物达 0.1°–0.25° 及城乡区分 | 显式区分边际与平均因子及多时间窗口；全球灭绝概率（GEP）按类群归一至 1 | 生态三大域建议分报（合并时陆／淡／海各取三分之一）；第三阶段探索多准则决策分析（MCDA）与随机多属性可接受度分析（SMAA） | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[颗粒物与光化学臭氧](/docs/book/particulate-emissions-and-health/)、[社会表现与影响](/docs/book/social-assessment-objects-and-meaning/) |\n| 瑞士生态稀缺法 2013 / 2021（瑞士联邦环境署［BAFU］第 1330 / 2121 号） | 由清单或中点按法定政策目标距离直达单一环境负担点（生态点数，UBP）；同一物质只取最严一条路径 | 默认瑞士国家目标与现状流（淡水区域化；可借现状流与归一化流拆分实现跨区扩展） | 绑定特定基准年的现状排放账本与法定环境政策目标 | 内置目标距离平方加权；依国际标准化组织（ISO）通则禁用于公开比较断言 | [生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/)、[耗水与缺水潜势](/docs/book/water-scarcity-and-reference/) |\n| 日本终点导向影响评价方法 LIME1（2003/04）/ LIME2（2012）/ LIME3 | 面向 4 项保护对象的终点货币估值：人体健康（DALY）、社会资产（日元）、生物多样性（灭绝物种数）、初级生产力（干吨） | 日本（LIME1 为东京试点；LIME2 扩展至全国 147 站点、952 户）；LIME3 联合分析调查扩展至二十国集团（据 GLAM 第三阶段文献记载） | 依赖陈述偏好联合分析支付意愿调查年份（2003、2004 与 2012 权重表可致方案次序反转） | 直接货币加总或按年参照损害归一化后加权；禁用于 ISO 公开比较断言 | [环境损害估值](/docs/book/lime-preferences-and-damage-weights/)、[生命周期成本与综合评价](/docs/book/cost-perspectives-and-sustainability-combination/) |\n| 化学毒性共识模型 USEtox 1.0（2008）/ 2.0（2017）/ 2.1 | 专项化学毒性全球共识模型：人体致癌与非致癌毒性（人体比较毒性单位 CTUh）、淡水生态毒性（生态比较毒性单位 CTUe） | 嵌套多介质箱式模型（大洲与全球），含室内、城市与乡村区室（2.0 版文档内部存在室内／作物残留特征记载差异） | 稳态长期平均归趋（数月至数年）；显式区分“推荐”与“指示性”因子标签 | 定位为比较筛查工具而非绝对健康风险估计；被国际参考生命周期数据系统（ILCD）2011 与欧盟 EF 采纳（EF 3.0/3.1 调整生态效应因子为 0.2 除以 20% 物种危害浓度［HC20］） | [毒性路径](/docs/book/usetox-pathways-and-boundaries/) |\n| 剩余可用水模型 AWARE（2018）/ AWARE 2.0（2025）与取水压力指数 WSI（Pfister 2009） | 专项缺水表征：AWARE 为中点相对剥夺潜势（世界当量立方米，截断于 0.1–100）；WSI（0.01–1）嵌入 ReCiPe 2016 人体健康营养不良终点 | AWARE 原生为流域 × 月份（7 种时空分辨率；EF 3.1 压缩为国家年均）；WSI 为流域／国家 | 均依赖边际小清单假定；不同版本的水文、需水与环境需水基准期各异 | AWARE 属中点稀缺代理而非实测生态损害；WSI 接入人类健康营养不良终点 | [耗水与缺水潜势](/docs/book/water-scarcity-and-reference/) |\n\n## 影响类别一至七：气候、臭氧、辐射、颗粒物、酸化与富营养化 [#气候至富营养化]\n\n下表比对大气化学、辐射强迫、呼吸暴露与营养盐循环七项主流类别在各方法体系中的指标单位、关键截点与空间边界。\n\n| 影响类别 | CML 2001/02 与 ReCiPe 2016 | 欧盟 EF 3.1 / PEF（16 项中点） | LC-IMPACT v1.0 与 IMPACT World+ | GLAM v1.1（2026） | 专项模型／关键注意点与详述章 |\n| --- | --- | --- | --- | --- | --- |\n| 1. 气候变化 | CML 采 100 年全球增温潜势（GWP100，kg CO₂ 当量）。ReCiPe 2016 中点分 GWP20（I，无非 CO₂ 碳反馈）、GWP100（H，含反馈）、GWP1000（E，无反馈）；终点按视角恒定系数转 DALY 与陆／淡物种·年。 | 中点采政府间气候变化专门委员会（IPCC）第六次评估报告（AR6）GWP100：1,099 条 XML 流零重叠拆为化石（1,074 条，含全部 N₂O=273、化石 CH₄=29.8）、生物源（13 条，CO₂ 采 0/0，生物 CH₄=27.0）、土地利用变化（12 条，CO₂ 采 −1/+1）；一氧化碳归零并移出 XML 因子表；废除 100 年碳储存抵扣、直接土地利用变化取 20 年窗口；权重 21.06%。无终点。 | LC-IMPACT 仅终点：100 年对长期 × 确定（3 类疾病、陆地生态，淡水归零）与全部路径（6 类疾病加 ±42° 纬度内淡水鱼）。IMPACT World+ 将所有气候与长期路径统一拆分为 0–100 年与超过 100 年。 | 生态终点覆盖陆地、淡水与海洋三域 PDF·年（仅提供平均表征因子）。动态排放日历（绝对全球增温潜势［AGWP］／绝对全球温度变化潜势［AGTP］）与基于排放速率变化的增温当量指标 GWP* 作为独立分析工具处理。 | 瑞士生态稀缺法覆盖温室气体，LIME 映射到 4 项保护对象。参见 [气候当量](/docs/book/climate-equivalence/)、[时间尺度与未来情景](/docs/book/future-technology-and-context/)。 |\n| 2. 平流层臭氧消耗 | CML 采稳态臭氧消耗潜势（ODP，kg CFC-11 当量）。ReCiPe 2016 依世界气象组织（WMO）2011 设 20 年（I）、100 年（H）、无穷（E），含初步氧化亚氮（N₂O）因子（0.007/0.011/0.017）；终点仅人体健康 DALY（I/H 含皮肤癌，E 加白内障），无生态终点。 | 中点采 WMO 2014 稳态 ODP（kg CFC-11 当量），排除 N₂O（稳健度 0.6）。无终点。 | LC-IMPACT v1.0 11 条生态路径未单列臭氧消耗生态损害；重点走人体健康紫外暴露路径。 | 未列入 GLAM v1.1 的 8 项生态系统核心类别。 | ILCD 2011 判定 LIME 的紫外作物／林木／浮游生物损害尚不成熟；WMO 2022 附件 A-5 更新 Halon-1301=17、Halon-2402=15.6、N₂O=0.017。参见 [臭氧层与电离辐射](/docs/book/ozone-and-ionizing-radiation/)。 |\n| 3. 电离辐射 | CML 基线在本书未作电离辐射展开。ReCiPe 2016 中点采 Co-60 对空气当量（kBq）：20 年（I）、100 年（H）、10 万年（E），长寿命 α 核素（U-234/235/238、Th-230、Ra-226、Pu-238）在 I/H 留空、仅 E 填入；终点仅人体健康 DALY（剂量与剂量率效能因子 DDREF 10/6/2），无生态终点。 | 中点仅人体健康（kBq U-235 当量；沿用 Frischknecht 2000 的 10 万年积分尽管元数据标称时间无关，缺 Tc-99 与对空气 Sr-90，稳健度 0.47）。无生态指标，无终点。 | LC-IMPACT v1.0 的 11 条生态路径未包含电离辐射生态损害。 | 未列入 GLAM v1.1 的 8 项生态类别。 | ILCD 2011 认为 Garnier-Laplace 淡水生态辐射模型（50% 物种效应剂量率［EDR50］）尚不成熟而未作常规推荐。参见 [臭氧层与电离辐射](/docs/book/ozone-and-ionizing-radiation/)。 |\n| 4. 光化学臭氧形成 | CML 2002 采以乙烯为参照的光化学臭氧生成潜势（POCP），不给氮氧化物赋因子亦不计受体暴露。ReCiPe 2016 借全球大气化学传输快速情景筛查模型 TM5-FASST 拆为人健康臭氧形成潜势（HOFP）与陆地生态臭氧形成潜势（EOFP，基于超过 40 ppb 累积臭氧暴露量 AOT40），均以 kg NOₓ 当量计并允许负滴定值（如比荷卢 −0.48）；终点分别转 DALY 与物种·年。 | 仅人体健康中点，采欧洲大气化学传输模型 LOTOS-EUROS（kg 非甲烷挥发性有机物［NMVOC］当量；NOₓ=1.0、通用 NMVOC=1.0、通用 VOC=0.235；36 个欧洲国别码因子相同；权重 4.78%）。无生态指标，无终点。 | LC-IMPACT v1.0 包含陆地生态光化学臭氧路径（11 条生态路径之一）。 | 生态光化学臭氧在 GLAM v1.1 中仍被列为明确缺失盲区。 | 瑞士生态稀缺法按质量计 NMVOC（14 降至 12 UBP/g，不按物种分 POCP）与 NOₓ 臭氧目标（39 降至 33 UBP/g）。参见 [颗粒物与光化学臭氧](/docs/book/particulate-emissions-and-health/)、[生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/)。 |\n| 5. 细颗粒物与呼吸无机物 | 非 CML 2001/02 常规基线（ILCD 2011 引入 kg 细颗粒物［PM₂.₅］当量）。ReCiPe 2016 中点采 56 区域 TM5-FASST 吸入分数比（I 仅一次 PM₂.₅；H 加 SO₂=0.29；E 再加 NH₃=0.24、NOₓ=0.11）；终点统一乘 6.29×10⁻⁴ DALY/kg PM₂.₅ 当量（30 岁以上成人）。 | 中点标为“疾病发生数”（UNEP 与环境毒理学与化学学会［SETAC］2016 非线性暴露—响应模型；JRC 报告说明数值实质为过早死亡人数改名；按排放子区室分化；PM₂.₅₋₁₀ 与大于 10 微米颗粒因子为 0；权重 8.96% 居次席，稳健度 0.87）。无终点。 | LC-IMPACT 仅终点：56 区域 DALY/kg（确定路径仅一次 PM₂.₅，全球均值 6.29×10⁻⁴；全部路径加 SO₂/NH₃/NOₓ；不区分烟囱高度）。 | GLAM 颗粒物（2024）与人体健康（2026）提供 0.1°/0.25° 室外（一次 + SO₂/NOₓ/NH₃，4 种排放高度）加室内一次 PM₂.₅ 及职业室内 PM₂.₅，并列边际／平均／线性 DALY/kg（每例死亡 23.6 DALY）。 | 经典演进链见 Humbert 2011（吸入分数 iF）、Gronlund 2015（效应因子 EF）与 Fantke 2017/2026（归趋、暴露与非线性响应）。参见 [颗粒物与光化学臭氧](/docs/book/particulate-emissions-and-health/)、[颗粒物因子的复算](/docs/appendices/particulate-factor-calculations/)。 |\n| 6. 酸化（陆地对水生） | CML 采非空间／欧洲酸化潜势（kg SO₂ 当量）。ReCiPe 2016 中点仅陆地酸化（国别／格网 kg SO₂ 当量，吸收陆地氮富集），终点为陆地物种·年；无水生酸化。 | 中点采累积超载（AE，mol H⁺ 当量，涵盖陆地与部分内陆淡水临界负荷），仅含 36 个欧洲国别码（非欧排放一律回退欧洲默认 SO₂=1.31、NOₓ=0.74；权重 6.2%）。无终点。 | LC-IMPACT v1.0 仅终点陆地酸化 PDF·年（11 条生态路径之一）；无水生酸化。 | 陆地酸化 PDF·年（生态区尺度，维管植物覆盖率由 0.6% 升至 49%，仅提供边际因子）；水生酸化仍为明确盲区。 | 瑞士生态稀缺法对氨（NH₃）酸化路径为 40 UBP/g，但因直接减排目标 67 UBP/g 更严而取后者。UNEP GLAM 2019 陆地酸化（kg SO₂ 当量）与 EF 累积超载（mol H⁺ 当量）不可按固定常数互换。参见 [酸化与富营养化](/docs/book/acidification-and-nutrient-pathways/)、[影响评价本地化](/docs/book/localization-evidence-and-denominators/)。 |\n| 7. 富营养化（陆地、淡水与海洋） | CML 采合并非空间富营养化潜势（kg PO₄³⁻ 当量）。ReCiPe 2016 仅淡水富营养化（0.5° 格网磷模型，kg P 当量，土壤至淡水迁移率 0.10；终点乘恒定 6.1×10⁻⁷ 物种·年），无海洋类别，陆地氮并入酸化。 | 拆为三项独立中点：陆地（累积超载 mol N 当量，权重 3.71%）、淡水（欧洲大气沉降与水体营养盐传输模型 EUTREND，kg P 当量，土壤至淡水迁移率 0.05，权重 2.80%）、海洋（EUTREND，kg N 当量，权重 2.96%），三项合计权重 9.47%。无终点。 | LC-IMPACT v1.0 仅终点两类：淡水磷（449 生态区，仅鱼类）与海洋水体氮（66 大海洋生态区，57 种动物，大气沉降氮归零）；无陆地富营养化。 | 覆盖淡水（磷加氮，仅鱼类）与海洋（氮，仅平均因子）两项国别加全球 PDF·年；陆地富营养化仍为盲区。 | UNEP GLAM 2019 第二卷涵盖淡水磷与近海氮中点及局部可逆 PDF·m³·年终点，亦未单列陆地富营养化。参见 [酸化与富营养化](/docs/book/acidification-and-nutrient-pathways/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)。 |\n\n## 影响类别八至十三：毒性、耗水、土地生物多样性与矿产化石资源 [#毒性水土与资源]\n\n下表比对化学毒性、水资源剥夺、土地与生物多样性以及矿产化石资源六项主流类别。阅读最后两行时须特别留意自然铀的归属差异（CML 与 ReCiPe 2016 归入矿产金属，欧盟 EF 3.1 归入化石能源）以及高位热值（HHV）与低位热值（LHV）口径分叉。\n\n| 影响类别 | CML 2001/02 与 ReCiPe 2016 | 欧盟 EF 3.1 / PEF（16 项中点） | LC-IMPACT v1.0 与 IMPACT World+ | GLAM v1.1（2026） | 专项模型／关键注意点与详述章 |\n| --- | --- | --- | --- | --- | --- |\n| 8. 人体毒性（致癌与非致癌） | CML 采面向 LCA 改编的物质统一评价系统（USES-LCA）人体毒性潜势（kg 1,4-二氯苯当量）。ReCiPe 2016 拆为致癌与非致癌两项（USES-LCA 2.0 结合 USEtox 物质数据；I：20 年／金属 2 途径，H：100 年／9 途径，E：无穷／9 途径）；终点按恒定系数转 DALY。 | 基于 USEtox 设致癌（CTUh，权重 2.13%）与非致癌（CTUh，权重 1.84%，EF 3.1 因室外一氧化碳归零令归一化基准降 44%）两项中点，含室内区室（室内苯乙烯因子约室外 211 倍）；长期排放归零，稳健度均 0.17。无终点。 | LC-IMPACT 与 IMPACT World+ 均包含人体毒性损害路径（按时间窗口区分短期与长期排放归趋）。 | GLAM 人体健康 2026（Fantke 等 2026）在常规环境毒性外，首次通过职业吸入路径纳入 235 种工作场所化学品（DALY/美元）。 | USEtox 1.0/2.0/2.1 将缺失毒理数据按约定置零，须明示缺失资料而非误作无毒。参见 [毒性路径](/docs/book/usetox-pathways-and-boundaries/)、[社会表现与影响](/docs/book/social-assessment-objects-and-meaning/)。 |\n| 9. 生态毒性（淡水、陆地与海洋） | CML 分淡水、海洋与陆地三项生态毒性潜势（kg 1,4-二氯苯当量）。ReCiPe 2016 亦分淡水、海洋与陆地三项（排除了农田土壤排放以防与土地利用重复计算）；终点采急性基线且潜在受影响物种比例（PAF）至 PDF 的损害转化因子（DF）取 1。 | 仅淡水生态毒性一项中点（CTUe；EF 3.0 升 3.1 将金属转入 0.2/HC20 并更新欧洲化学品管理局与食品安全局档案［令铜汞比翻转约 3.2 万倍］，同时将未指明水体改赋全额淡水因子［推高归一化基准 33%］；长期排放归零；权重 1.92%，稳健度 0.17）。无海洋与陆地生态毒性，无终点。 | LC-IMPACT v1.0 覆盖淡水、陆地与海洋三域终点，采慢性物种危害浓度基准（默认急慢性比 0.5）与损害转化因子 DF=2。 | 覆盖淡水与陆地两域（基于慢性 10% 效应浓度［EC10］的 HC20-EC10，PAF 至 PDF 按 1:1 校准，仅全球因子）；海洋生态毒性与沉积物区室仍为明确盲区。 | USEtox 原版仅覆盖淡水 CTUe（0.5 除以 50% 物种危害浓度［HC50］基准），ILCD 与 EF 因成熟度限制排除了海洋与陆地生态毒性。参见 [毒性路径](/docs/book/usetox-pathways-and-boundaries/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)。 |\n| 10. 耗水与缺水潜势 | CML 2001/02 基线不含耗水。ReCiPe 2016 中点仅计 1 立方米/立方米蓝水消耗（无稀缺加权）；终点拆三条路径：人体健康营养不良（基于 Pfister 2009 取水压力指数 WSI，人类发展指数高于 0.88 置零）、陆地植物（I 视角归零）与 ±42° 纬度内淡水鱼。 | 中点代理采 AWARE（世界当量剥夺立方米，截断 0.1–100，压缩为 209 位置码国家年均值，7 项正流与 4 项负流计净蓝水；归一化基准 1.15×10⁴，稳健度 0.47）。无终点。 | LC-IMPACT v1.0 仅终点两路径：11,050 流域人体健康营养不良（DALY/m³）与 0.05° 湿地格网全球灭绝（PDF·年/m³；确定路径仅地表水，全部路径加地下水）。 | 生态终点通过 2,320 流域物种—径流量关系评估淡水鱼全球灭绝（不采用 AWARE；区域因子平均比全球高约 5 个数量级），提供国家与全球 PDF·年。 | AWARE 2.0（2025）更新受人类干预后的水文可用量，2026 研究补充模型集合不确定性与前瞻情景；ILCD 2011 曾临时采瑞士 6 档缺水因子。参见 [耗水与缺水潜势](/docs/book/water-scarcity-and-reference/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)。 |\n| 11. 土地利用与生物多样性 | CML 2001 属可选／非基线。ReCiPe 2016 中点为年作物当量平方米·年（局部物种丰富度损失，被动恢复取占有一半乘恢复期）；终点乘固定系数 8.88×10⁻⁹ 物种·年/（m²·年）（全球均值密度，不计特有种与濒危度，无国别因子）。 | 16 项固定中点之一，提供国别／区域与全球默认因子（稳健度 0.47；底层土壤质量指标模型在本书未另作逐页拆解）。无终点。 | LC-IMPACT v1.0 借乡村物种—面积模型（cSAR）与世界自然保护联盟（IUCN）脆弱性评分（VS，0–1），跨越 804 陆地生态区转为全球灭绝 PDF·年（转换恢复期分 100 年与完全恢复）。 | 整合 Scherer 等（2023）的 cSAR 加等效连通面积（ECA）破碎化模型（5 类土地利用 × 3 档强度 × 5 类群、825 生态区）乘全球灭绝概率（GEP，按类群和为 1）得 PDF·年（边际因子大于平均 2 倍以上，鸟类近 10 倍）。 | LIME1/2 依托日本红皮书维管植物灭绝率（50 年 25 种）与净初级生产力干吨计量。参见 [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[环境损害估值](/docs/book/lime-preferences-and-damage-weights/)。 |\n| 12. 矿产与金属资源 | CML 采非生物资源耗竭潜势（ADP，kg 锑当量；Van Oers 2002/2020 更新地壳最终储量，将自然铀保留在元素矿产中，7.8×10⁻³ kg 锑当量/kg）。ReCiPe 2016 中点采额外矿石潜势（SOP，kg 铜当量；I 采经济储量，H/E 采最终可采资源；将自然铀保留在矿产中，I=35.8、H/E=25.2）；终点乘固定系数（H/E 为 0.23、I 为 0.16 2013 年美元/kg 铜当量）。 | “矿产与金属资源消耗”中点沿用 CML v4.8 最终储量 ADP（kg 锑当量，EF 3.0 至 3.1 未变，排除自然铀，稳健度 0.6；JRC 2019 提示归一化高估并指向耗散模型转型）。无终点。 | LC-IMPACT 与 IMPACT World+ 均设资源保护领域终点（本书核心篇幅聚焦中点储量／矿石潜势与耗散边界对比）。 | 未列入 GLAM v1.1 的 8 项生态系统类别（资源问题单列轨道推进）。 | Berger 等（2020）临时推荐最终可采资源口径 SOP、反对对所有矿产套用统一铜成本换算，并临时提及 LIME2 用户成本指标。参见 [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/)。 |\n| 13. 化石资源（含热值与铀归属差异） | CML 2001 / ILCD 2011 早期曾将化石混入元素 ADP；Van Oers 2002 拆为能源载体。ReCiPe 2016 中点采化石燃料潜势（FFP，kg 原油当量，按高位热值比原油 45.8 MJ/kg，排除自然铀）；终点为分燃料额外费用潜势（SCP，2013 年美元，无恒定中点至终点换算比，褐煤与泥炭在 I/H 留空、E 借硬煤 0.034 2013 年美元/kg）。 | “化石资源消耗”中点采低位热值（净热值）1 MJ/MJ（EF 3.0 至 3.1 未变，覆盖褐煤、原油、硬煤、天然气、泥炭加自然铀［1 MJ/MJ］共 6 条流；稳健度 0.6）。无终点。 | LC-IMPACT 与 IMPACT World+ 将化石资源归入资源保护领域终点。 | 未列入 GLAM v1.1 的 8 项生态系统类别。 | ILCD 2011 拒绝自然环境累积㶲提取指标（CEENE）因其不反映资源稀缺性；跨方法对比核电与化石时须先核查自然铀究竟归入矿产还是化石类别。参见 [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)。 |\n\n## 主流方法仍缺共识的八类环境盲区 [#共识盲区清单]\n\n任何多指标影响评价结果都只能反映“模型已覆盖路径”的相对负荷；未进入表征因子表的环境退化在总分中恒等于零，却绝不意味着物理影响为零。下表集中登记本书各章逐一核实的八类主流 LCIA 共识盲区，供研究范围界定、评审核查与结论局限披露时直接对照。\n\n| 共识盲区或覆盖不足领域 | 主流影响评价方法现状 | 关键辨析与新兴进展 | 详述章节 |\n| --- | --- | --- | --- |\n| 1. 噪声（生态系统与环境人群噪声） | 陆地与海洋生态噪声及交通／环境噪声在 ReCiPe 2016、EF 3.1、LC-IMPACT v1.0 与 GLAM v1.1 中均缺失。 | GLAM 人体健康 2026（Fantke 等 2026）将职业噪声纳入 5 项工作环境人体健康子指标之一（DALY/美元），但这不等同于生态系统或社区环境噪声。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[社会表现与影响](/docs/book/social-assessment-objects-and-meaning/) |\n| 2. 海洋大型塑料与缠绕（及淡水／陆地微塑料） | 大型塑料物理缠绕、误食及淡水与陆地微塑料在 CML、ReCiPe 2016、EF 3.1、LC-IMPACT v1.0 及 GLAM v1.1 中均缺失。 | GLAM v1.1 仅新增海洋水体与沉积物微塑料（生命周期评价海洋影响框架［MarILCA］：11 种聚合物 × 3 种形态 × 5 种粒径）；塑料添加剂浸出另归入常规生态毒性核算。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n| 3. 海洋入侵物种 | ReCiPe 2016 原文明确列为缺失项，EF 3.1、LC-IMPACT v1.0 与 GLAM v1.1 亦无共识表征因子。 | 尚无跨国共识主流因子；压载水或海运生物转移风险须在局限说明中定性披露。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n| 4. 海洋酸化 | 在 ReCiPe 2016、EF 3.1、LC-IMPACT v1.0 及 GLAM v1.1 生态模块中均明确缺席。 | 二氧化碳溶海引发的钙化生物退化未被现有主流气候或陆地酸化因子涵盖。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n| 5. 渔业捕捞、生物资源采掘与底拖网 | ReCiPe 2016、EF 3.1 与 LC-IMPACT v1.0 均排除；GLAM v1.1 亦最终删除渔业类别。 | GLAM v1.1 说明因生物量／丰度采掘指标与 PDF 物种消失丰富度口径不相容及进度约束而被移出，水产品评估若忽略此盲区易产生系统性偏倚。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n| 6. 遗传、功能与种群丰度维度生物多样性 | 现有主流 PDF 与物种·年体系全部缺失。 | PDF 仅度量物种丰富度丧失，不捕捉基因多样性、生态系统功能多样性与种群数量早期衰退预警。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n| 7. 陆地无脊椎动物、传粉昆虫、真菌与土壤微生物 | ReCiPe 2016、LC-IMPACT v1.0（排除节肢动物、真菌与细菌）与 GLAM v1.1（缺陆地无脊椎动物与传粉者）普遍存在严重类群偏倚。 | 现有模型高度集中于约 2.7 万种维管植物（占已知约 30.8 万种的一小部分）与陆生脊椎动物；GLAM 淡水富营养化与耗水仅依赖淡水鱼，陆地酸化仅依赖维管植物。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n| 8. 土壤盐渍化、压实及单一方法内部分域缺口 | 土壤盐渍化与压实缺共识模型；GLAM v1.1 另明确列出水生酸化、海洋生态毒性、生态光化学臭氧、陆地富营养化与生态毒性沉积物区室五项未覆盖缺口。 | 同一体系内不同压力路径的参照基线亦不统一（如仅计原生种、计全部现存种或非空间实验室测试物种），合并总分前须核查口径。 | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |\n"
+    },
+    {
+      "path": "config/reader-numbering.json",
+      "op": "modify",
+      "fromSha256": "297e30ba1ef9af87c978a90c225fd1cd572aae030ccd6ebded80c1f70065dca3",
+      "toSha256": "f5f811786741edf58c409292d53655183f4252a19dfaeb14fd1e6d6dc1fa2ed8",
+      "previous": "{\n  \"version\": 1,\n  \"scope\": \"current-56-unit-42-chapter-book-and-56-unit-42-chapter-website-presentation\",\n  \"parts\": [\n    {\n      \"number\": 1,\n      \"title\": \"问题的来源\",\n      \"introduction\": \"比较一件产品的环境表现，为什么不能只盯住单个环节，而必须沿生产、使用与处置展开？本部先从《生命周期视角》界定比较的起点、系统简化、研究迭代与清洁生产中的预防应用边界，再经由《饮料容器研究》对照 1974 年容器账本与 1972 年全国政策报告，辨析能源核算、周转假设、替代消费与政府干预理由各自依赖的证据；随后通过《评价框架与分析步骤》梳理历史指南并对照 CML 2001/2002、国际参考生命周期数据系统（ILCD）2010、欧盟产品环境足迹（PEF）2021 与温室气体核算体系（GHG Protocol）产品标准（2011）在阶段迭代、决策情景与比较断言门槛、影响类别与加权以及审验鉴证上的共同核心与真实分歧；最后在《方法的标准化与制度化》中追查早期营销争议如何催生环境毒理学与化学学会（SETAC）准则、国际标准化组织（ISO）14040/14044 系列及其开放空间，并对照联合国环境规划署（UNEP）与 SETAC 生命周期倡议科学共识平台同欧盟 ILCD—PEF 制度管线的结构权衡，引出第二部的问题：研究须如何立题、界定研究目的与范围并固定功能参照与清单边界，才能建立可比账本。\"\n    },\n    {\n      \"number\": 2,\n      \"title\": \"服务与清单\",\n      \"introduction\": \"一项生命周期研究如何立题并闭合产品系统？本部先在《研究目的与范围》中界定研究目的、决策情景、十四项范围要素、前景与背景系统的两类视角以及系统边界与截断规则，再通过《功能参照》固定共同交付的服务与参考流，对照国际参考生命周期数据系统（ILCD）、欧盟产品环境足迹（PEF）、温室气体核算体系（GHG Protocol）与 ecoinvent 第三版在功能单位、声明单位与可比性门槛上的分工。确定产品需求之后，再通过线性过程网络求解各项供给活动，在软件与数据交换层面分清技术界面、环境界面、零值与缺因子，并在《混合清单》中辨明过程截断、资本品边界与经济投入产出闭合的防重复计算规则；厘清清单如何建立与闭合以后，第三部将进一步转向共产品分配与供给变化。\"\n    },\n    {\n      \"number\": 3,\n      \"title\": \"负担分配与供给变化\",\n      \"introduction\": \"当一次生产同时产出多种产品，或一项决定改变外部需求时，研究须先分清两类不同问题：如何将既有排放按物理或经济依据归属给各产品，以及一项决策在何种条件下会引发哪些供应者增产、减产或退出。本部先在《共同生产》开篇以《归属与系统响应》一节与跨四章对照表划清归属记账与系统响应的分界，继而依次沿共同生产、市场响应、供电系统与材料循环展开这两种判断：先辨析共产品份额、参照残余与规则边界；再对照国际参考生命周期数据系统（ILCD）、ecoinvent 第三版后果模型、欧盟产品环境足迹（PEF）与温室气体核算体系（GHG Protocol）在决策尺度、合同追踪与受约束供给上的条件与分歧；继而沿输配网段、电量账户与短长期边际响应检验电力尺度；最后在瓦楞纸回收链中辨明负担交接、质量折算与循环足迹公式（CFF）的外部替代边界。查清活动和排放怎样变化之后，下一部将进一步追查这些排放与资源开采会沿着怎样的环境路径转化为中点与终点指标。\"\n    },\n    {\n      \"number\": 4,\n      \"title\": \"环境后果\",\n      \"introduction\": \"清单给出了资源采掘、土地利用、取耗水和污染物排放等数量。要知道这些活动可能带来什么后果，还要沿着环境机制追查：本部先在《影响评价的结构》中辨明中点与终点截点、时间与空间设定、必选与可选步骤及六大方法体系谱系，再分章考察《气候当量》、《生物源碳、土地利用变化与碳移除》、《臭氧层与电离辐射》、《酸化与富营养化》、《颗粒物与光化学臭氧》、《耗水与缺水潜势》、《毒性路径》与《资源、土地与生物多样性》；跨体系对照 CML、ReCiPe 2016、欧盟环境足迹（EF 3.1）、LC-IMPACT、IMPACT World+、GLAM、IPCC AR6、WMO 2022、AWARE 与 USEtox 在空间背景、时间窗口、暴露路径与不确定性边界上的真实分歧，为第五部《尺度与取舍》讨论跨类别权衡打下基础。\"\n    },\n    {\n      \"number\": 5,\n      \"title\": \"尺度与取舍\",\n      \"introduction\": \"一种方案可能在某项环境指标上较低，在另一项上较高，且空间与时间尺度的设定会直接改变比较基准。本部依次检验尺度设定与跨类别取舍的七重边界：先比较法定政策目标距离同公众—专家重要性乘科学稳健度的中点加权及公开比较规则，再追查基本流空间粒度与归一化人均分母在同权重组合时的约消或放大，继而在《时间尺度与未来情景》中打通工艺放大、综合评估模型（IAM）超结构情景与动态时间边界并衔接气候排放日历与电力长期响应，随后对照保护领域终点主动截停与陈述偏好货币估值的次序反转，并在《地球边界与绝对可持续性》中进一步追问胜出方案是否仍落在地球生物物理安全运行空间之内（系统检视 PB-LCIA 强可持续性、过程级空间解析与聚合、化学承载力、时间维约束、共享配额原则及电力与航空跨边界实证）；最后将视野扩展到产品与组织参照下的社会风险量表、不可抵消的基本权利底线，以及三类生命周期成本主体账本、异质货币消重、多准则否决阈值与地球边界配额微算例。即使算式清晰，结论仍取决于底层资料能代表哪里的工厂、人群与时期；下一部《数据基础设施与证据》由此进入背景数据库演进与方法分歧、跨库映射红线、数据适用性、不确定性与质量评分边界。\"\n    },\n    {\n      \"number\": 6,\n      \"title\": \"数据基础设施与证据\",\n      \"introduction\": \"现代生命周期评价离不开上游背景数据库，但取得数据并不意味着它适合当前对象，也不意味着不同数据库之间可以无损通约。本部将背景数据基础设施与数据证据治理整合为一条连续链条：先梳理全球主流背景数据库的四代演进、范式定位与系统模型、聚合形态、地理残差及资本品截断四重底层分歧；再从基本流分类树与技术圈过程身份四元组两端剖析跨库映射限度与拼接陷阱，并在交换格式、公共映射基础设施与三级互操作红线上确立审计披露清单；继而依次考察背景数据适用性与多角色审查、五类误差层次与灵敏度／蒙特卡洛失效边界，以及谱系方差、序数数据质量评级（DQR）与定性披露的用法分叉。下一部《规则与声明》将进一步检验这些经过质量校准的数据如何嵌入产品足迹规则、行业环境产品声明、独立审验与强制性公共政策。\"\n    },\n    {\n      \"number\": 7,\n      \"title\": \"规则与声明\",\n      \"introduction\": \"经过模型闭合与数据校准的生命周期数值，能否直接用于公开比较、第三方声明或法定合规？本部将规则锁定、行业声明、独立审验与公共政策转化组织为四道连续防线：先从一升牛奶的类别规则出发，对照欧盟产品环境足迹、温室气体核算体系与欧盟电池法规、生态设计法规的法律门槛；再沿国际环境产品声明（EPD）体系、德国建筑与环境研究所（IBU）、ECO Platform 与建筑、电池、农食三类行业规则剖析项目运营方治理、模块边界、可比性实证与机器可读声明瓶颈；随后拆解关键性审查、第三方验证、有限与合理保证及公告机构合格评定的独立性防火墙、现场核查与数据集／预验证工具审验边界；最后进入《政策中的生命周期结果》，对照欧盟可持续产品生态设计法规（ESPR）数字产品护照、建筑能效指令（EPBD）建筑全生命周期碳披露与限值路线图、碳边境调节机制（CBAM）、现行赋能消费者反洗绿指令（ECGT）与拟撤回绿色声明提案及中国碳足迹管理体系，划清各类政策工具的适用红线。下一部《比较与判断》将把全书的数据、模型、规则与审验边界放回完整的产品方案比较与收束判断中。\"\n    },\n    {\n      \"number\": 8,\n      \"title\": \"比较与判断\",\n      \"introduction\": \"比较两个方案的环境负担，不能只看单一指标或单一场景。本部先通过墙面服务比较复算假想条件，辨明功能单位、参考流、系统边界与国际参考生命周期数据系统（ILCD）、欧盟产品环境足迹（PEF）及温室气体核算体系（GHG Protocol）对比较断言与成对不确定性的门槛；再借助英国环境署（2011）与丹麦环保署（2018）购物袋评估，对照 ILCD 与 PEF 的热点阈值、负信用重算及关键性审查体制；最后回到全书开篇的容器研究，结合墙面与购物袋案例收束七类修订路由，辨认哪些结论已有依据、哪些应随新证据定向修订。\"\n    }\n  ],\n  \"book\": [\n    {\n      \"key\": \"/docs\",\n      \"source\": \"/docs\",\n      \"kind\": \"front-matter\",\n      \"title\": \"前言\"\n    },\n    {\n      \"key\": \"/docs/book\",\n      \"source\": \"/docs/book\",\n      \"kind\": \"front-matter\",\n      \"title\": \"阅读导论\"\n    },\n    {\n      \"key\": \"/docs/book/integrative-ambitions\",\n      \"source\": \"/docs/book/integrative-ambitions\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"生命周期视角\"\n    },\n    {\n      \"key\": \"/docs/book/early-container-comparisons\",\n      \"source\": \"/docs/book/early-container-comparisons\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"饮料容器研究\"\n    },\n    {\n      \"key\": \"book-framework-responsibilities\",\n      \"source\": \"/docs/book/framework-responsibilities\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"评价框架与分析步骤\"\n    },\n    {\n      \"key\": \"/docs/book/standardization-and-institutionalization\",\n      \"source\": \"/docs/book/standardization-and-institutionalization\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"方法的标准化与制度化\"\n    },\n    {\n      \"key\": \"/docs/book/goal-and-scope\",\n      \"source\": \"/docs/book/goal-and-scope\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"研究目的与范围\"\n    },\n    {\n      \"key\": \"/docs/book/service-and-reference\",\n      \"source\": \"/docs/book/service-and-reference\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"功能参照\"\n    },\n    {\n      \"key\": \"/docs/book/inventory-calculation\",\n      \"source\": \"/docs/book/inventory-calculation\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"过程网络\"\n    },\n    {\n      \"key\": \"/docs/book/exchange-semantics-and-conversion\",\n      \"source\": \"/docs/book/exchange-semantics-and-conversion\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"流、交换与边界\"\n    },\n    {\n      \"key\": \"/docs/book/inventory-boundary-and-hybrid\",\n      \"source\": \"/docs/book/inventory-boundary-and-hybrid\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"混合清单\"\n    },\n    {\n      \"key\": \"book-joint-production\",\n      \"source\": \"/docs/book/joint-production\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"共同生产\"\n    },\n    {\n      \"key\": \"/docs/book/market-boundaries-and-response\",\n      \"source\": \"/docs/book/market-boundaries-and-response\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"市场响应\"\n    },\n    {\n      \"key\": \"/docs/book/electricity-service-and-response\",\n      \"source\": \"/docs/book/electricity-service-and-response\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"供电系统\"\n    },\n    {\n      \"key\": \"/docs/book/recycling-chains-and-accounting\",\n      \"source\": \"/docs/book/recycling-chains-and-accounting\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"材料循环\"\n    },\n    {\n      \"key\": \"/docs/book/midpoint-endpoint-value-choices\",\n      \"source\": \"/docs/book/midpoint-endpoint-value-choices\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"影响评价的结构\"\n    },\n    {\n      \"key\": \"book-climate-equivalence\",\n      \"source\": \"/docs/book/climate-equivalence\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"气候当量\"\n    },\n    {\n      \"key\": \"/docs/book/biogenic-carbon-luc-and-cdr\",\n      \"source\": \"/docs/book/biogenic-carbon-luc-and-cdr\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"生物源碳、土地利用变化与碳移除\"\n    },\n    {\n      \"key\": \"/docs/book/ozone-and-ionizing-radiation\",\n      \"source\": \"/docs/book/ozone-and-ionizing-radiation\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"臭氧层与电离辐射\"\n    },\n    {\n      \"key\": \"/docs/book/acidification-and-nutrient-pathways\",\n      \"source\": \"/docs/book/acidification-and-nutrient-pathways\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"酸化与富营养化\"\n    },\n    {\n      \"key\": \"/docs/book/particulate-emissions-and-health\",\n      \"source\": \"/docs/book/particulate-emissions-and-health\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"颗粒物与光化学臭氧\"\n    },\n    {\n      \"key\": \"/docs/book/water-scarcity-and-reference\",\n      \"source\": \"/docs/book/water-scarcity-and-reference\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"耗水与缺水潜势\"\n    },\n    {\n      \"key\": \"/docs/book/usetox-pathways-and-boundaries\",\n      \"source\": \"/docs/book/usetox-pathways-and-boundaries\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"毒性路径\"\n    },\n    {\n      \"key\": \"/docs/book/resources-land-and-biodiversity\",\n      \"source\": \"/docs/book/resources-land-and-biodiversity\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"资源、土地与生物多样性\"\n    },\n    {\n      \"key\": \"/docs/book/ecological-scarcity-and-targets\",\n      \"source\": \"/docs/book/ecological-scarcity-and-targets\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"生态稀缺赋权\"\n    },\n    {\n      \"key\": \"/docs/book/localization-evidence-and-denominators\",\n      \"source\": \"/docs/book/localization-evidence-and-denominators\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"影响评价本地化\"\n    },\n    {\n      \"key\": \"/docs/book/future-technology-and-context\",\n      \"source\": \"/docs/book/future-technology-and-context\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"时间尺度与未来情景\"\n    },\n    {\n      \"key\": \"/docs/book/lime-preferences-and-damage-weights\",\n      \"source\": \"/docs/book/lime-preferences-and-damage-weights\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"环境损害估值\"\n    },\n    {\n      \"key\": \"/docs/book/absolute-sustainability-and-sharing-principles\",\n      \"source\": \"/docs/book/absolute-sustainability-and-sharing-principles\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"地球边界与绝对可持续性\"\n    },\n    {\n      \"key\": \"/docs/book/social-assessment-objects-and-meaning\",\n      \"source\": \"/docs/book/social-assessment-objects-and-meaning\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"社会表现与影响\"\n    },\n    {\n      \"key\": \"/docs/book/cost-perspectives-and-sustainability-combination\",\n      \"source\": \"/docs/book/cost-perspectives-and-sustainability-combination\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"生命周期成本与综合评价\"\n    },\n    {\n      \"key\": \"/docs/book/lca-database-landscape-and-history\",\n      \"source\": \"/docs/book/lca-database-landscape-and-history\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"背景数据库的演变与方法差异\"\n    },\n    {\n      \"key\": \"/docs/book/elementary-flows-and-lcia-coupling\",\n      \"source\": \"/docs/book/elementary-flows-and-lcia-coupling\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"流与过程的跨库对应\"\n    },\n    {\n      \"key\": \"/docs/book/exchange-formats-and-interoperability-governance\",\n      \"source\": \"/docs/book/exchange-formats-and-interoperability-governance\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"数据格式、映射与转换披露\"\n    },\n    {\n      \"key\": \"book-data-applicability\",\n      \"source\": \"/docs/book/data-applicability\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"数据适用性\"\n    },\n    {\n      \"key\": \"/docs/book/uncertainty-and-variability\",\n      \"source\": \"/docs/book/uncertainty-and-variability\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"变异与不确定性\"\n    },\n    {\n      \"key\": \"/docs/book/data-quality-and-probability\",\n      \"source\": \"/docs/book/data-quality-and-probability\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"质量评分与概率\"\n    },\n    {\n      \"key\": \"/docs/book/product-footprint-rules-and-practice\",\n      \"source\": \"/docs/book/product-footprint-rules-and-practice\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"产品足迹规则\"\n    },\n    {\n      \"key\": \"/docs/book/epds-and-sector-rules\",\n      \"source\": \"/docs/book/epds-and-sector-rules\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"环境产品声明与行业规则\"\n    },\n    {\n      \"key\": \"/docs/book/review-verification-and-assurance\",\n      \"source\": \"/docs/book/review-verification-and-assurance\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"审查、验证与鉴证\"\n    },\n    {\n      \"key\": \"/docs/book/lca-results-in-policy\",\n      \"source\": \"/docs/book/lca-results-in-policy\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"政策中的生命周期结果\"\n    },\n    {\n      \"key\": \"/docs/book/wall-service-to-comparison\",\n      \"source\": \"/docs/book/wall-service-to-comparison\",\n      \"kind\": \"chapter\",\n      \"part\": 8,\n      \"title\": \"墙面服务比较\"\n    },\n    {\n      \"key\": \"/docs/book/interpretation-and-limits\",\n      \"source\": \"/docs/book/interpretation-and-limits\",\n      \"kind\": \"chapter\",\n      \"part\": 8,\n      \"title\": \"购物袋研究\"\n    },\n    {\n      \"key\": \"book-revisable-judgment\",\n      \"source\": \"/docs/book/revisable-judgment\",\n      \"kind\": \"chapter\",\n      \"part\": 8,\n      \"title\": \"可修订的判断\"\n    },\n    {\n      \"key\": \"/docs/history\",\n      \"source\": \"/docs/history\",\n      \"kind\": \"topic\",\n      \"title\": \"史料辨读\"\n    },\n    {\n      \"key\": \"/docs/allocation\",\n      \"source\": \"/docs/allocation\",\n      \"kind\": \"topic\",\n      \"title\": \"系统模型辨读\"\n    },\n    {\n      \"key\": \"/docs/appendices/container-energy-check\",\n      \"source\": \"/docs/appendices/container-energy-check\",\n      \"kind\": \"appendix\",\n      \"title\": \"容器能源复核\"\n    },\n    {\n      \"key\": \"/docs/appendices/cml-framework-calculations\",\n      \"source\": \"/docs/appendices/cml-framework-calculations\",\n      \"kind\": \"appendix\",\n      \"title\": \"指南算例复核\"\n    },\n    {\n      \"key\": \"/docs/appendices/climate-numerical-reconstruction\",\n      \"source\": \"/docs/appendices/climate-numerical-reconstruction\",\n      \"kind\": \"appendix\",\n      \"title\": \"气候数值的重建\"\n    },\n    {\n      \"key\": \"/docs/appendices/particulate-factor-calculations\",\n      \"source\": \"/docs/appendices/particulate-factor-calculations\",\n      \"kind\": \"appendix\",\n      \"title\": \"颗粒物因子的复算\"\n    },\n    {\n      \"key\": \"/docs/appendices/lca-timeline\",\n      \"source\": \"/docs/appendices/lca-timeline\",\n      \"kind\": \"appendix\",\n      \"title\": \"生命周期评价发展大事记\"\n    },\n    {\n      \"key\": \"/docs/appendices/concept-framework-matrix\",\n      \"source\": \"/docs/appendices/concept-framework-matrix\",\n      \"kind\": \"appendix\",\n      \"title\": \"概念 × 体系总表\"\n    },\n    {\n      \"key\": \"/docs/appendices/lcia-method-coverage\",\n      \"source\": \"/docs/appendices/lcia-method-coverage\",\n      \"kind\": \"appendix\",\n      \"title\": \"LCIA 方法 × 影响类别覆盖矩阵\"\n    },\n    {\n      \"key\": \"/docs/appendices/standards-and-methods-lineage\",\n      \"source\": \"/docs/appendices/standards-and-methods-lineage\",\n      \"kind\": \"appendix\",\n      \"title\": \"标准与方法版本谱系\"\n    },\n    {\n      \"key\": \"/docs/appendices/glossary-acronyms-and-symbols\",\n      \"source\": \"/docs/appendices/glossary-acronyms-and-symbols\",\n      \"kind\": \"appendix\",\n      \"title\": \"中英术语、缩略语与数学符号表\"\n    },\n    {\n      \"key\": \"/docs/appendices/iso-study-design-checklist\",\n      \"source\": \"/docs/appendices/iso-study-design-checklist\",\n      \"kind\": \"appendix\",\n      \"title\": \"按 ISO 四阶段组织的研究核对清单\"\n    }\n  ],\n  \"web\": [\n    {\n      \"key\": \"/docs\",\n      \"source\": \"/docs\",\n      \"kind\": \"front-matter\",\n      \"title\": \"前言\"\n    },\n    {\n      \"key\": \"/docs/book\",\n      \"source\": \"/docs/book\",\n      \"kind\": \"front-matter\",\n      \"title\": \"阅读导论\"\n    },\n    {\n      \"key\": \"/docs/book/integrative-ambitions\",\n      \"source\": \"/docs/book/integrative-ambitions\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"生命周期视角\"\n    },\n    {\n      \"key\": \"/docs/book/early-container-comparisons\",\n      \"source\": \"/docs/book/early-container-comparisons\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"饮料容器研究\"\n    },\n    {\n      \"key\": \"/docs/book/framework-responsibilities\",\n      \"source\": \"/docs/book/framework-responsibilities\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"评价框架与分析步骤\"\n    },\n    {\n      \"key\": \"/docs/book/standardization-and-institutionalization\",\n      \"source\": \"/docs/book/standardization-and-institutionalization\",\n      \"kind\": \"chapter\",\n      \"part\": 1,\n      \"title\": \"方法的标准化与制度化\"\n    },\n    {\n      \"key\": \"/docs/book/goal-and-scope\",\n      \"source\": \"/docs/book/goal-and-scope\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"研究目的与范围\"\n    },\n    {\n      \"key\": \"/docs/book/service-and-reference\",\n      \"source\": \"/docs/book/service-and-reference\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"功能参照\"\n    },\n    {\n      \"key\": \"/docs/book/inventory-calculation\",\n      \"source\": \"/docs/book/inventory-calculation\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"过程网络\"\n    },\n    {\n      \"key\": \"/docs/book/exchange-semantics-and-conversion\",\n      \"source\": \"/docs/book/exchange-semantics-and-conversion\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"流、交换与边界\"\n    },\n    {\n      \"key\": \"/docs/book/inventory-boundary-and-hybrid\",\n      \"source\": \"/docs/book/inventory-boundary-and-hybrid\",\n      \"kind\": \"chapter\",\n      \"part\": 2,\n      \"title\": \"混合清单\"\n    },\n    {\n      \"key\": \"/docs/book/joint-production\",\n      \"source\": \"/docs/book/joint-production\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"共同生产\"\n    },\n    {\n      \"key\": \"/docs/book/market-boundaries-and-response\",\n      \"source\": \"/docs/book/market-boundaries-and-response\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"市场响应\"\n    },\n    {\n      \"key\": \"/docs/book/electricity-service-and-response\",\n      \"source\": \"/docs/book/electricity-service-and-response\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"供电系统\"\n    },\n    {\n      \"key\": \"/docs/book/recycling-chains-and-accounting\",\n      \"source\": \"/docs/book/recycling-chains-and-accounting\",\n      \"kind\": \"chapter\",\n      \"part\": 3,\n      \"title\": \"材料循环\"\n    },\n    {\n      \"key\": \"/docs/book/midpoint-endpoint-value-choices\",\n      \"source\": \"/docs/book/midpoint-endpoint-value-choices\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"影响评价的结构\"\n    },\n    {\n      \"key\": \"/docs/book/climate-equivalence\",\n      \"source\": \"/docs/book/climate-equivalence\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"气候当量\"\n    },\n    {\n      \"key\": \"/docs/book/biogenic-carbon-luc-and-cdr\",\n      \"source\": \"/docs/book/biogenic-carbon-luc-and-cdr\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"生物源碳、土地利用变化与碳移除\"\n    },\n    {\n      \"key\": \"/docs/book/ozone-and-ionizing-radiation\",\n      \"source\": \"/docs/book/ozone-and-ionizing-radiation\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"臭氧层与电离辐射\"\n    },\n    {\n      \"key\": \"/docs/book/acidification-and-nutrient-pathways\",\n      \"source\": \"/docs/book/acidification-and-nutrient-pathways\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"酸化与富营养化\"\n    },\n    {\n      \"key\": \"/docs/book/particulate-emissions-and-health\",\n      \"source\": \"/docs/book/particulate-emissions-and-health\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"颗粒物与光化学臭氧\"\n    },\n    {\n      \"key\": \"/docs/book/water-scarcity-and-reference\",\n      \"source\": \"/docs/book/water-scarcity-and-reference\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"耗水与缺水潜势\"\n    },\n    {\n      \"key\": \"/docs/book/usetox-pathways-and-boundaries\",\n      \"source\": \"/docs/book/usetox-pathways-and-boundaries\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"毒性路径\"\n    },\n    {\n      \"key\": \"/docs/book/resources-land-and-biodiversity\",\n      \"source\": \"/docs/book/resources-land-and-biodiversity\",\n      \"kind\": \"chapter\",\n      \"part\": 4,\n      \"title\": \"资源、土地与生物多样性\"\n    },\n    {\n      \"key\": \"/docs/book/ecological-scarcity-and-targets\",\n      \"source\": \"/docs/book/ecological-scarcity-and-targets\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"生态稀缺赋权\"\n    },\n    {\n      \"key\": \"/docs/book/localization-evidence-and-denominators\",\n      \"source\": \"/docs/book/localization-evidence-and-denominators\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"影响评价本地化\"\n    },\n    {\n      \"key\": \"/docs/book/future-technology-and-context\",\n      \"source\": \"/docs/book/future-technology-and-context\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"时间尺度与未来情景\"\n    },\n    {\n      \"key\": \"/docs/book/lime-preferences-and-damage-weights\",\n      \"source\": \"/docs/book/lime-preferences-and-damage-weights\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"环境损害估值\"\n    },\n    {\n      \"key\": \"/docs/book/absolute-sustainability-and-sharing-principles\",\n      \"source\": \"/docs/book/absolute-sustainability-and-sharing-principles\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"地球边界与绝对可持续性\"\n    },\n    {\n      \"key\": \"/docs/book/social-assessment-objects-and-meaning\",\n      \"source\": \"/docs/book/social-assessment-objects-and-meaning\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"社会表现与影响\"\n    },\n    {\n      \"key\": \"/docs/book/cost-perspectives-and-sustainability-combination\",\n      \"source\": \"/docs/book/cost-perspectives-and-sustainability-combination\",\n      \"kind\": \"chapter\",\n      \"part\": 5,\n      \"title\": \"生命周期成本与综合评价\"\n    },\n    {\n      \"key\": \"/docs/book/lca-database-landscape-and-history\",\n      \"source\": \"/docs/book/lca-database-landscape-and-history\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"背景数据库的演变与方法差异\"\n    },\n    {\n      \"key\": \"/docs/book/elementary-flows-and-lcia-coupling\",\n      \"source\": \"/docs/book/elementary-flows-and-lcia-coupling\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"流与过程的跨库对应\"\n    },\n    {\n      \"key\": \"/docs/book/exchange-formats-and-interoperability-governance\",\n      \"source\": \"/docs/book/exchange-formats-and-interoperability-governance\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"数据格式、映射与转换披露\"\n    },\n    {\n      \"key\": \"/docs/book/data-applicability\",\n      \"source\": \"/docs/book/data-applicability\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"数据适用性\"\n    },\n    {\n      \"key\": \"/docs/book/uncertainty-and-variability\",\n      \"source\": \"/docs/book/uncertainty-and-variability\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"变异与不确定性\"\n    },\n    {\n      \"key\": \"/docs/book/data-quality-and-probability\",\n      \"source\": \"/docs/book/data-quality-and-probability\",\n      \"kind\": \"chapter\",\n      \"part\": 6,\n      \"title\": \"质量评分与概率\"\n    },\n    {\n      \"key\": \"/docs/book/product-footprint-rules-and-practice\",\n      \"source\": \"/docs/book/product-footprint-rules-and-practice\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"产品足迹规则\"\n    },\n    {\n      \"key\": \"/docs/book/epds-and-sector-rules\",\n      \"source\": \"/docs/book/epds-and-sector-rules\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"环境产品声明与行业规则\"\n    },\n    {\n      \"key\": \"/docs/book/review-verification-and-assurance\",\n      \"source\": \"/docs/book/review-verification-and-assurance\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"审查、验证与鉴证\"\n    },\n    {\n      \"key\": \"/docs/book/lca-results-in-policy\",\n      \"source\": \"/docs/book/lca-results-in-policy\",\n      \"kind\": \"chapter\",\n      \"part\": 7,\n      \"title\": \"政策中的生命周期结果\"\n    },\n    {\n      \"key\": \"/docs/book/wall-service-to-comparison\",\n      \"source\": \"/docs/book/wall-service-to-comparison\",\n      \"kind\": \"chapter\",\n      \"part\": 8,\n      \"title\": \"墙面服务比较\"\n    },\n    {\n      \"key\": \"/docs/book/interpretation-and-limits\",\n      \"source\": \"/docs/book/interpretation-and-limits\",\n      \"kind\": \"chapter\",\n      \"part\": 8,\n      \"title\": \"购物袋研究\"\n    },\n    {\n      \"key\": \"/docs/book/revisable-judgment\",\n      \"source\": \"/docs/book/revisable-judgment\",\n      \"kind\": \"chapter\",\n      \"part\": 8,\n      \"title\": \"可修订的判断\"\n    },\n    {\n      \"key\": \"/docs/history\",\n      \"source\": \"/docs/history\",\n      \"kind\": \"topic\",\n      \"title\": \"史料辨读\"\n    },\n    {\n      \"key\": \"/docs/allocation\",\n      \"source\": \"/docs/allocation\",\n      \"kind\": \"topic\",\n      \"title\": \"系统模型辨读\"\n    },\n    {\n      \"key\": \"/docs/appendices/container-energy-check\",\n      \"source\": \"/docs/appendices/container-energy-check\",\n      \"kind\": \"appendix\",\n      \"title\": \"容器能源复核\"\n    },\n    {\n      \"key\": \"/docs/appendices/cml-framework-calculations\",\n      \"source\": \"/docs/appendices/cml-framework-calculations\",\n      \"kind\": \"appendix\",\n      \"title\": \"指南算例复核\"\n    },\n    {\n      \"key\": \"/docs/appendices/climate-numerical-reconstruction\",\n      \"source\": \"/docs/appendices/climate-numerical-reconstruction\",\n      \"kind\": \"appendix\",\n      \"title\": \"气候数值的重建\"\n    },\n    {\n      \"key\": \"/docs/appendices/particulate-factor-calculations\",\n      \"source\": \"/docs/appendices/particulate-factor-calculations\",\n      \"kind\": \"appendix\",\n      \"title\": \"颗粒物因子的复算\"\n    },\n    {\n      \"key\": \"/docs/appendices/lca-timeline\",\n      \"source\": \"/docs/appendices/lca-timeline\",\n      \"kind\": \"appendix\",\n      \"title\": \"生命周期评价发展大事记\"\n    },\n    {\n      \"key\": \"/docs/appendices/concept-framework-matrix\",\n      \"source\": \"/docs/appendices/concept-framework-matrix\",\n      \"kind\": \"appendix\",\n      \"title\": \"概念 × 体系总表\"\n    },\n    {\n      \"key\": \"/docs/appendices/lcia-method-coverage\",\n      \"source\": \"/docs/appendices/lcia-method-coverage\",\n      \"kind\": \"appendix\",\n      \"title\": \"LCIA 方法 × 影响类别覆盖矩阵\"\n    },\n    {\n      \"key\": \"/docs/appendices/standards-and-methods-lineage\",\n      \"source\": \"/docs/appendices/standards-and-methods-lineage\",\n      \"kind\": \"appendix\",\n      \"title\": \"标准与方法版本谱系\"\n    },\n    {\n      \"key\": \"/docs/appendices/glossary-acronyms-and-symbols\",\n      \"source\": \"/docs/appendices/glossary-acronyms-and-symbols\",\n      \"kind\": \"appendix\",\n      \"title\": \"中英术语、缩略语与数学符号表\"\n    },\n    {\n      \"key\": \"/docs/appendices/iso-study-design-checklist\",\n      \"source\": \"/docs/appendices/iso-study-design-checklist\",\n      \"kind\": \"appendix\",\n      \"title\": \"按 ISO 四阶段组织的研究核对清单\"\n    }\n  ],\n  \"headings\": {\n    \"/docs\": [],\n    \"/docs/book\": [],\n    \"/docs/book/integrative-ambitions\": [\n      {\n        \"key\": \"把问题沿系统展开\",\n        \"id\": \"把问题沿系统展开\",\n        \"title\": \"比较的起点\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"早期源流与欧美双线起源\",\n        \"id\": \"早期源流与欧美双线起源\",\n        \"title\": \"早期源流：从质量守恒到欧美生态平衡\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"综合范围怎样遇到遗漏和简化\",\n        \"id\": \"综合范围怎样遇到遗漏和简化\",\n        \"title\": \"系统范围与模型简化\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"从影响结果到可支持的判断\",\n        \"id\": \"从影响结果到可支持的判断\",\n        \"title\": \"决策依据与研究迭代\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"清洁生产中的预防与应用边界\",\n        \"id\": \"清洁生产中的预防与应用边界\",\n        \"title\": \"清洁生产中的预防与应用边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/early-container-comparisons\": [\n      {\n        \"key\": \"从产品名称到可比任务\",\n        \"id\": \"从产品名称到可比任务\",\n        \"title\": \"饮料供应与比较基准\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"灌装新瓶与返回各自计数\",\n        \"id\": \"灌装新瓶与返回各自计数\",\n        \"title\": \"周转次数与过程核算\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"从百万次灌装到一千升\",\n        \"id\": \"从百万次灌装到一千升\",\n        \"title\": \"能源汇总与换算\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"明细表能否重新组装总量\",\n        \"id\": \"明细表能否重新组装总量\",\n        \"title\": \"系统重建的限度\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"政策干预与替代消费\",\n        \"id\": \"政策干预与替代消费\",\n        \"title\": \"政策干预与替代消费\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"能源危机与研究重点\",\n        \"id\": \"能源危机与研究重点\",\n        \"title\": \"能源危机与研究重点\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/framework-responsibilities\": [\n      {\n        \"key\": \"史料与职责\",\n        \"id\": \"史料与职责\",\n        \"title\": \"史料与分析任务\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"清单计算\",\n        \"id\": \"清单计算\",\n        \"title\": \"清单计算\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"评价取舍\",\n        \"id\": \"评价取舍\",\n        \"title\": \"评价取舍\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"改进与解释\",\n        \"id\": \"改进与解释\",\n        \"title\": \"改进与解释\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"外部采用\",\n        \"id\": \"外部采用\",\n        \"title\": \"指南的实际采用\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/service-and-reference\": [\n      {\n        \"key\": \"服务要求\",\n        \"id\": \"服务要求\",\n        \"title\": \"服务要求\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"参考对象\",\n        \"id\": \"参考对象\",\n        \"title\": \"参考对象\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"比较条件\",\n        \"id\": \"比较条件\",\n        \"title\": \"比较条件\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"耐用性多维性能与特殊产品的功能单位\",\n        \"id\": \"耐用性多维性能与特殊产品的功能单位\",\n        \"title\": \"耐用性、多维性能与特殊产品的功能单位\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/inventory-calculation\": [\n      {\n        \"key\": \"数量坐标\",\n        \"id\": \"数量坐标\",\n        \"title\": \"数量坐标\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"需求平衡\",\n        \"id\": \"需求平衡\",\n        \"title\": \"需求平衡\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"反馈边界\",\n        \"id\": \"反馈边界\",\n        \"title\": \"反馈边界、截断误差与矩阵可解性\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"结果分解扰动与关键议题\",\n        \"id\": \"结果分解扰动与关键议题\",\n        \"title\": \"结果分解、扰动与关键议题\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/exchange-semantics-and-conversion\": [\n      {\n        \"key\": \"对象与交换\",\n        \"id\": \"对象与交换\",\n        \"title\": \"系统边界与流的身份\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"填埋与农地的不同分界\",\n        \"id\": \"填埋与农地的不同分界\",\n        \"title\": \"填埋与农地的不同分界\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"对象定义与过程记录\",\n        \"id\": \"对象定义与过程记录\",\n        \"title\": \"对象定义与过程记录\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"计算活动\",\n        \"id\": \"计算活动\",\n        \"title\": \"物质方向与处理活动\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"同一处理的两种记法\",\n        \"id\": \"同一处理的两种记法\",\n        \"title\": \"处理活动的不同表示\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"活动清单与类别结果\",\n        \"id\": \"活动清单与类别结果\",\n        \"title\": \"活动、清单与类别结果\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"连接保存以后仍可能漏算\",\n        \"id\": \"连接保存以后仍可能漏算\",\n        \"title\": \"连接保存以后仍可能漏算\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"转换边界\",\n        \"id\": \"转换边界\",\n        \"title\": \"模型转换与参照\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"表征状态\",\n        \"id\": \"表征状态\",\n        \"title\": \"清单表征与零值\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"环境迁移由哪一侧计算\",\n        \"id\": \"环境迁移由哪一侧计算\",\n        \"title\": \"环境迁移由哪一侧计算\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"数值为零以后还要辨明什么\",\n        \"id\": \"数值为零以后还要辨明什么\",\n        \"title\": \"数值为零以后还要辨明什么\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/inventory-boundary-and-hybrid\": [\n      {\n        \"key\": \"过程经济边界\",\n        \"id\": \"过程经济边界\",\n        \"title\": \"过程清单与经济数据\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"双向账户\",\n        \"id\": \"双向账户\",\n        \"title\": \"双向账户\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"误差来源\",\n        \"id\": \"误差来源\",\n        \"title\": \"误差来源\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/joint-production\": [\n      {\n        \"key\": \"归属与系统响应\",\n        \"id\": \"归属与系统响应\",\n        \"title\": \"归属与系统响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"信息目的\",\n        \"id\": \"信息目的\",\n        \"title\": \"信息目的\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"负担份额\",\n        \"id\": \"负担份额\",\n        \"title\": \"负担份额\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"参照供给\",\n        \"id\": \"参照供给\",\n        \"title\": \"参照供给\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"@case:joint:title\",\n        \"title\": \"同一批共产品：份额、路线与比较残余\",\n        \"depth\": 3,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"@case:joint:partition\",\n        \"title\": \"问题一：怎样把既有一批的清单分派给产品标签？\",\n        \"depth\": 4,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"@case:joint:routes\",\n        \"title\": \"问题二：保持两项服务，改变供给路线会怎样？\",\n        \"depth\": 4,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"规则边界\",\n        \"id\": \"规则边界\",\n        \"title\": \"规则边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/market-boundaries-and-response\": [\n      {\n        \"key\": \"从能相减到确实会改变\",\n        \"id\": \"从能相减到确实会改变\",\n        \"title\": \"响应对象\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"批评改变了哪一道边界\",\n        \"id\": \"批评改变了哪一道边界\",\n        \"title\": \"市场边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"平均供电也需要一个模型\",\n        \"id\": \"平均供电也需要一个模型\",\n        \"title\": \"平均组合\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"同一次新增需求两种电力响应\",\n        \"id\": \"同一次新增需求两种电力响应\",\n        \"title\": \"条件供给\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/electricity-service-and-response\": [\n      {\n        \"key\": \"同一度电先问在哪里交付\",\n        \"id\": \"同一度电先问在哪里交付\",\n        \"title\": \"交付链条\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"年度发电账包含什么\",\n        \"id\": \"年度发电账包含什么\",\n        \"title\": \"电量账户\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"平均与响应为何不是同一个估计\",\n        \"id\": \"平均与响应为何不是同一个估计\",\n        \"title\": \"运行响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"未来需求还会改变哪些资产\",\n        \"id\": \"未来需求还会改变哪些资产\",\n        \"title\": \"容量与长期响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"把响应接回生命周期问题\",\n        \"id\": \"把响应接回生命周期问题\",\n        \"title\": \"生命周期连接\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/recycling-chains-and-accounting\": [\n      {\n        \"key\": \"从处理一千克纸开始\",\n        \"id\": \"从处理一千克纸开始\",\n        \"title\": \"纸料去向\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"同一条链不同的负担分担\",\n        \"id\": \"同一条链不同的负担分担\",\n        \"title\": \"负担交接\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"质量折算发生在哪里\",\n        \"id\": \"质量折算发生在哪里\",\n        \"title\": \"质量折算\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"替代能源时热和电分别相等\",\n        \"id\": \"替代能源时热和电分别相等\",\n        \"title\": \"外部替代\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"循环度指标与生命周期评价的边界\",\n        \"id\": \"循环度指标与生命周期评价的边界\",\n        \"title\": \"循环度指标与生命周期评价的边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"材料循环小结\",\n        \"id\": \"材料循环小结\",\n        \"title\": \"回到这批纸与后续转折\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/midpoint-endpoint-value-choices\": [\n      {\n        \"key\": \"指标停在因果路径的哪里\",\n        \"id\": \"指标停在因果路径的哪里\",\n        \"title\": \"指标的位置\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"时间证据和地点怎样进入结果\",\n        \"id\": \"时间证据和地点怎样进入结果\",\n        \"title\": \"情景与地点\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"模型输入数据与因子发行包\",\n        \"id\": \"模型输入数据与因子发行包\",\n        \"title\": \"模型与资料\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"方法体系与归一化\",\n        \"id\": \"方法体系与归一化\",\n        \"title\": \"必选步骤、归一化与方法谱系\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/climate-equivalence\": [\n      {\n        \"key\": \"响应与指标\",\n        \"id\": \"响应与指标\",\n        \"title\": \"响应与指标\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"气体与碳收支\",\n        \"id\": \"气体与碳收支\",\n        \"title\": \"气体与碳收支\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"清单比较\",\n        \"id\": \"清单比较\",\n        \"title\": \"清单比较\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"排放日历\",\n        \"id\": \"排放日历\",\n        \"title\": \"排放日历\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"历史与用途\",\n        \"id\": \"历史与用途\",\n        \"title\": \"历史与用途\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/acidification-and-nutrient-pathways\": [\n      {\n        \"key\": \"从排放找到接收系统\",\n        \"id\": \"从排放找到接收系统\",\n        \"title\": \"酸输入与土壤\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"营养进入淡水与近岸海洋\",\n        \"id\": \"营养进入淡水与近岸海洋\",\n        \"title\": \"营养与接收环境\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"响应曲线回答哪一种变化\",\n        \"id\": \"响应曲线回答哪一种变化\",\n        \"title\": \"背景与响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"从施用量走到净排放和指标\",\n        \"id\": \"从施用量走到净排放和指标\",\n        \"title\": \"清单与类别指标\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/particulate-emissions-and-health\": [\n      {\n        \"key\": \"排放与健康量\",\n        \"id\": \"排放与健康量\",\n        \"title\": \"排放与健康量\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"暴露与证据\",\n        \"id\": \"暴露与证据\",\n        \"title\": \"暴露与证据\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"参照与响应\",\n        \"id\": \"参照与响应\",\n        \"title\": \"参照与响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"因子与比较\",\n        \"id\": \"因子与比较\",\n        \"title\": \"因子与比较\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"光化学臭氧形成\",\n        \"id\": \"光化学臭氧形成\",\n        \"title\": \"光化学臭氧形成\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/water-scarcity-and-reference\": [\n      {\n        \"key\": \"体积记录了什么\",\n        \"id\": \"体积记录了什么\",\n        \"title\": \"水量与剩余量\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"月份参照与背景\",\n        \"id\": \"月份参照与背景\",\n        \"title\": \"时空与参照\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"把两处耗水接到同一产品\",\n        \"id\": \"把两处耗水接到同一产品\",\n        \"title\": \"两处耗水的比较\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"更换情境与更换运算次序\",\n        \"id\": \"更换情境与更换运算次序\",\n        \"title\": \"情境与加总\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/usetox-pathways-and-boundaries\": [\n      {\n        \"key\": \"排放与受体\",\n        \"id\": \"排放与受体\",\n        \"title\": \"排放与受体\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"模型与范围\",\n        \"id\": \"模型与范围\",\n        \"title\": \"模型与范围\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"近场农田与难降解物边界\",\n        \"id\": \"近场农田与难降解物边界\",\n        \"title\": \"近场暴露、农田飘移与难降解物边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"比较的依据\",\n        \"id\": \"比较的依据\",\n        \"title\": \"比较的依据\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/ecological-scarcity-and-targets\": [\n      {\n        \"key\": \"排放目标与计分\",\n        \"id\": \"排放目标与计分\",\n        \"title\": \"排放目标与计分\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"因子来源与版本\",\n        \"id\": \"因子来源与版本\",\n        \"title\": \"因子来源与版本\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"服务比较与分界\",\n        \"id\": \"服务比较与分界\",\n        \"title\": \"服务比较与分界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"归一化口径与使用底线\",\n        \"id\": \"归一化口径与使用底线\",\n        \"title\": \"归一化口径、常见陷阱与使用底线\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"赋权的地域参照\",\n        \"id\": \"赋权的地域参照\",\n        \"title\": \"赋权的地域参照\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/localization-evidence-and-denominators\": [\n      {\n        \"key\": \"类别与人均参照\",\n        \"id\": \"类别与人均参照\",\n        \"title\": \"类别与人均参照\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"权重与资源耗竭\",\n        \"id\": \"权重与资源耗竭\",\n        \"title\": \"权重与资源耗竭\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"政策参照与采用\",\n        \"id\": \"政策参照与采用\",\n        \"title\": \"政策参照与采用\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"制度与统计覆盖\",\n        \"id\": \"制度与统计覆盖\",\n        \"title\": \"制度与统计覆盖\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/lime-preferences-and-damage-weights\": [\n      {\n        \"key\": \"问卷与损害参照\",\n        \"id\": \"问卷与损害参照\",\n        \"title\": \"问卷与损害参照\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"选择与权重换算\",\n        \"id\": \"选择与权重换算\",\n        \"title\": \"选择与权重换算\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"发表表值与排序\",\n        \"id\": \"发表表值与排序\",\n        \"title\": \"发表表值与排序\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"行为效度与迁移\",\n        \"id\": \"行为效度与迁移\",\n        \"title\": \"行为效度与迁移\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/social-assessment-objects-and-meaning\": [\n      {\n        \"key\": \"社会评价对象\",\n        \"id\": \"社会评价对象\",\n        \"title\": \"社会评价对象\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"社会评价证据\",\n        \"id\": \"社会评价证据\",\n        \"title\": \"活动与社会表现\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"社会量表解释\",\n        \"id\": \"社会量表解释\",\n        \"title\": \"量表与抵消\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/cost-perspectives-and-sustainability-combination\": [\n      {\n        \"key\": \"成本主体\",\n        \"id\": \"成本主体\",\n        \"title\": \"成本主体与范围\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"三类结果\",\n        \"id\": \"三类结果\",\n        \"title\": \"三类结果与重叠\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"取舍呈现\",\n        \"id\": \"取舍呈现\",\n        \"title\": \"权重与结果呈现\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/data-applicability\": [\n      {\n        \"key\": \"表示对象\",\n        \"id\": \"表示对象\",\n        \"title\": \"数据所代表的过程\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"质量信息\",\n        \"id\": \"质量信息\",\n        \"title\": \"数据的质量信息\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"审查范围\",\n        \"id\": \"审查范围\",\n        \"title\": \"数据的审查范围\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"版本变化\",\n        \"id\": \"版本变化\",\n        \"title\": \"数据换版与补缺\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/uncertainty-and-variability\": [\n      {\n        \"key\": \"估计对象\",\n        \"id\": \"估计对象\",\n        \"title\": \"分布与估计对象\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"不确定性来源\",\n        \"id\": \"不确定性来源\",\n        \"title\": \"参数与模型选择\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"数值可靠性\",\n        \"id\": \"数值可靠性\",\n        \"title\": \"求解的数值稳定性\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/data-quality-and-probability\": [\n      {\n        \"key\": \"杯重调查与估计\",\n        \"id\": \"杯重调查与估计\",\n        \"title\": \"杯重调查与估计\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"散布与估计精度\",\n        \"id\": \"散布与估计精度\",\n        \"title\": \"散布与估计精度\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"完整性评分的校准\",\n        \"id\": \"完整性评分的校准\",\n        \"title\": \"完整性评分的校准\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"概率模型与参数\",\n        \"id\": \"概率模型与参数\",\n        \"title\": \"概率模型与参数\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"评分的检验与适用\",\n        \"id\": \"评分的检验与适用\",\n        \"title\": \"评分检验与使用条件\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/product-footprint-rules-and-practice\": [\n      {\n        \"key\": \"规则与规定服务\",\n        \"id\": \"规则与规定服务\",\n        \"title\": \"类别规则与默认服务\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"活动量与报表\",\n        \"id\": \"活动量与报表\",\n        \"title\": \"使用阶段的活动与结果\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"模型与审查范围\",\n        \"id\": \"模型与审查范围\",\n        \"title\": \"模型与审查范围\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"算法响应与比较\",\n        \"id\": \"算法响应与比较\",\n        \"title\": \"甲烷算法与比较条件\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"企业范围三核算与组织生命周期评价\",\n        \"id\": \"企业范围三核算与组织生命周期评价\",\n        \"title\": \"企业范围三核算与组织生命周期评价\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/wall-service-to-comparison\": [\n      {\n        \"key\": \"功能实现\",\n        \"id\": \"功能实现\",\n        \"title\": \"功能实现\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"清单形成\",\n        \"id\": \"清单形成\",\n        \"title\": \"清单形成\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"指标含义\",\n        \"id\": \"指标含义\",\n        \"title\": \"指标含义\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"配对判断\",\n        \"id\": \"配对判断\",\n        \"title\": \"配对判断\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"@case:wall:title\",\n        \"title\": \"计算表与参数\",\n        \"depth\": 3,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"@case:wall:current\",\n        \"title\": \"计算示例：平整基底 smooth · θ=0.3\",\n        \"depth\": 4,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"@case:wall:paintA\",\n        \"title\": \"涂料 A：f → s → g → I\",\n        \"depth\": 4,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"@case:wall:paintB\",\n        \"title\": \"涂料 B：f → s → g → I\",\n        \"depth\": 4,\n        \"type\": \"case\"\n      },\n      {\n        \"key\": \"@case:wall:baseline\",\n        \"title\": \"固定结果与全域判断\",\n        \"depth\": 4,\n        \"type\": \"case\"\n      }\n    ],\n    \"/docs/book/interpretation-and-limits\": [\n      {\n        \"key\": \"购物运输服务\",\n        \"id\": \"购物运输服务\",\n        \"title\": \"购物运输服务\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"替代与复用门槛\",\n        \"id\": \"替代与复用门槛\",\n        \"title\": \"替代与复用门槛\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"多指标与研究边界\",\n        \"id\": \"多指标与研究边界\",\n        \"title\": \"多指标与研究边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"审查与实际建议\",\n        \"id\": \"审查与实际建议\",\n        \"title\": \"审查与实际建议\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/future-technology-and-context\": [\n      {\n        \"key\": \"技术规模与功能\",\n        \"id\": \"技术规模与功能\",\n        \"title\": \"工艺放大与比较对象\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"情景与供给背景\",\n        \"id\": \"情景与供给背景\",\n        \"title\": \"情景与供给背景\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"前瞻判断条件\",\n        \"id\": \"前瞻判断条件\",\n        \"title\": \"前瞻比较的适用条件\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/revisable-judgment\": [\n      {\n        \"key\": \"对象连接\",\n        \"id\": \"对象连接\",\n        \"title\": \"服务与系统\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"覆盖状态\",\n        \"id\": \"覆盖状态\",\n        \"title\": \"模型与证据覆盖\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"判断理由\",\n        \"id\": \"判断理由\",\n        \"title\": \"取舍与结论强度\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"历史与修订\",\n        \"id\": \"历史与修订\",\n        \"title\": \"结论修订的依据\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/history\": [\n      {\n        \"key\": \"容器比较与政策问题\",\n        \"id\": \"容器比较与政策问题\",\n        \"title\": \"报告与出版日期\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"框架中的组件与研究活动\",\n        \"id\": \"框架中的组件与研究活动\",\n        \"title\": \"会议与框架活动\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"指南承担怎样的任务\",\n        \"id\": \"指南承担怎样的任务\",\n        \"title\": \"指南与实际采用\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"软件和数据库的版本节点\",\n        \"id\": \"软件和数据库的版本节点\",\n        \"title\": \"软件与数据库版本\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"时间线不能代替因果\",\n        \"id\": \"时间线不能代替因果\",\n        \"title\": \"先后与因果\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/allocation\": [\n      {\n        \"key\": \"系统模型规定了什么\",\n        \"id\": \"系统模型规定了什么\",\n        \"title\": \"系统模型的选择\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"回收链的负担如何解释\",\n        \"id\": \"回收链的负担如何解释\",\n        \"title\": \"回收链与负担\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"名称与版本\",\n        \"id\": \"名称与版本\",\n        \"title\": \"名称与版本\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"把格式连接与方法放在一起比较\",\n        \"id\": \"把格式连接与方法放在一起比较\",\n        \"title\": \"格式与方法\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/container-energy-check\": [\n      {\n        \"key\": \"工序输入\",\n        \"id\": \"工序输入\",\n        \"title\": \"工序输入\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"玻璃支路\",\n        \"id\": \"玻璃支路\",\n        \"title\": \"玻璃制造与原料供应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"舍入界限\",\n        \"id\": \"舍入界限\",\n        \"title\": \"显示舍入的误差界限\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/cml-framework-calculations\": [\n      {\n        \"key\": \"方程与原表\",\n        \"id\": \"方程与原表\",\n        \"title\": \"方程与原表\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"参数响应\",\n        \"id\": \"参数响应\",\n        \"title\": \"参数响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"来源范围与分档\",\n        \"id\": \"来源范围与分档\",\n        \"title\": \"因子范围与评分档位\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/climate-numerical-reconstruction\": [\n      {\n        \"key\": \"参考响应\",\n        \"id\": \"参考响应\",\n        \"title\": \"参考响应\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"显示精度\",\n        \"id\": \"显示精度\",\n        \"title\": \"显示精度\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"历史程序\",\n        \"id\": \"历史程序\",\n        \"title\": \"历史程序\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/particulate-factor-calculations\": [\n      {\n        \"key\": \"排放原型与加权\",\n        \"id\": \"排放原型与加权\",\n        \"title\": \"排放原型与加权\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"区室与活动时间\",\n        \"id\": \"区室与活动时间\",\n        \"title\": \"区室与活动时间\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"参照与模型核验\",\n        \"id\": \"参照与模型核验\",\n        \"title\": \"参照与模型核验\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"发行范围与因子表\",\n        \"id\": \"发行范围与因子表\",\n        \"title\": \"发行范围与因子表\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/lca-timeline\": [\n      {\n        \"key\": \"演进脉络\",\n        \"id\": \"演进脉络\",\n        \"title\": \"演进脉络与核验说明\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"大事记总览\",\n        \"id\": \"大事记总览\",\n        \"title\": \"1969–2026 年发展大事记\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/lca-database-landscape-and-history\": [\n      {\n        \"key\": \"从手工清单表到解耦链接\",\n        \"id\": \"从手工清单表到解耦链接\",\n        \"title\": \"从手工清单表到解耦链接\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"主要数据库范式与许可边界\",\n        \"id\": \"主要数据库范式与许可边界\",\n        \"title\": \"主要数据库范式与许可边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"系统模型与聚合形态\",\n        \"id\": \"系统模型与聚合形态\",\n        \"title\": \"系统模型与聚合形态\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"地理残差市场与资本品边界\",\n        \"id\": \"地理残差市场与资本品边界\",\n        \"title\": \"地理残差、市场与资本品边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/elementary-flows-and-lcia-coupling\": [\n      {\n        \"key\": \"基本流分类与高频失配\",\n        \"id\": \"基本流分类与高频失配\",\n        \"title\": \"基本流分类与高频失配\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"坍缩双计与静默归零\",\n        \"id\": \"坍缩双计与静默归零\",\n        \"title\": \"坍缩、双计与静默归零\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"过程分类与身份四元组\",\n        \"id\": \"过程分类与身份四元组\",\n        \"title\": \"过程分类与身份四元组\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"跨库拼接陷阱与自动匹配边界\",\n        \"id\": \"跨库拼接陷阱与自动匹配边界\",\n        \"title\": \"跨库拼接陷阱与自动匹配边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/exchange-formats-and-interoperability-governance\": [\n      {\n        \"key\": \"交换格式与有损转换\",\n        \"id\": \"交换格式与有损转换\",\n        \"title\": \"交换格式与有损转换\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"公共映射与声明式迁移\",\n        \"id\": \"公共映射与声明式迁移\",\n        \"title\": \"公共映射与声明式迁移\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"互操作红线与审计披露\",\n        \"id\": \"互操作红线与审计披露\",\n        \"title\": \"互操作红线与审计披露\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"软件实现差异与复现审计\",\n        \"id\": \"软件实现差异与复现审计\",\n        \"title\": \"软件实现差异与复现审计\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"机器学习与大语言模型实证基准\",\n        \"id\": \"机器学习与大语言模型实证基准\",\n        \"title\": \"机器学习与大语言模型辅助的实证基准与护栏\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"可验证元数据与证据衔接\",\n        \"id\": \"可验证元数据与证据衔接\",\n        \"title\": \"可验证元数据与证据衔接\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/ozone-and-ionizing-radiation\": [\n      {\n        \"key\": \"平流层臭氧耗竭\",\n        \"id\": \"平流层臭氧耗竭\",\n        \"title\": \"平流层臭氧耗竭\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"电离辐射\",\n        \"id\": \"电离辐射\",\n        \"title\": \"电离辐射\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"终点选择与因子包差异\",\n        \"id\": \"终点选择与因子包差异\",\n        \"title\": \"终点选择与因子包差异\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/resources-land-and-biodiversity\": [\n      {\n        \"key\": \"土地利用与恢复\",\n        \"id\": \"土地利用与恢复\",\n        \"title\": \"土地利用与生物多样性恢复\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"灭绝风险与栖息地破碎化\",\n        \"id\": \"灭绝风险与栖息地破碎化\",\n        \"title\": \"全球灭绝风险、土地强度与栖息地破碎化\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"多压力整合与生物多样性盲区\",\n        \"id\": \"多压力整合与生物多样性盲区\",\n        \"title\": \"多压力生态系统质量整合与结构性盲区\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"矿产稀缺与费用代理\",\n        \"id\": \"矿产稀缺与费用代理\",\n        \"title\": \"矿产稀缺与费用代理\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"化石能源边界与表值核对\",\n        \"id\": \"化石能源边界与表值核对\",\n        \"title\": \"化石能源边界与表值核对\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/goal-and-scope\": [\n      {\n        \"key\": \"研究目的与决策情景\",\n        \"id\": \"研究目的与决策情景\",\n        \"title\": \"研究目的与决策情景\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"范围要素与迭代细化\",\n        \"id\": \"范围要素与迭代细化\",\n        \"title\": \"范围要素与迭代细化\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"前景系统与背景系统\",\n        \"id\": \"前景系统与背景系统\",\n        \"title\": \"前景系统与背景系统\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"系统边界与截断规则\",\n        \"id\": \"系统边界与截断规则\",\n        \"title\": \"系统边界、截断规则与核查起点\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/epds-and-sector-rules\": [\n      {\n        \"key\": \"运营方与规则层级\",\n        \"id\": \"运营方与规则层级\",\n        \"title\": \"项目运营方与规则层级\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"建筑模块与跨运营方协调\",\n        \"id\": \"建筑模块与跨运营方协调\",\n        \"title\": \"建筑产品的模块边界与跨运营方协调\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"跨行业规则分叉\",\n        \"id\": \"跨行业规则分叉\",\n        \"title\": \"建筑、电池与食品的跨行业规则分叉\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"可比性实证与规则漂移\",\n        \"id\": \"可比性实证与规则漂移\",\n        \"title\": \"同产品为何得分不同：可比性实证与规则漂移\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"数字化瓶颈与标准边界\",\n        \"id\": \"数字化瓶颈与标准边界\",\n        \"title\": \"机器可读声明、数字化瓶颈与未检视标准边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/review-verification-and-assurance\": [\n      {\n        \"key\": \"四类审验体制\",\n        \"id\": \"四类审验体制\",\n        \"title\": \"关键性审查、验证、鉴证与法定合格评定\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"独立性资质与现场核查\",\n        \"id\": \"独立性资质与现场核查\",\n        \"title\": \"独立性防火墙、资质门槛与现场核查边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"数据集与预验证工具\",\n        \"id\": \"数据集与预验证工具\",\n        \"title\": \"超越单份报告：数据集审查、预验证工具与过程认证\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"审验所能与所不能\",\n        \"id\": \"审验所能与所不能\",\n        \"title\": \"审验能查出什么、查不出什么与文本边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/lca-results-in-policy\": [\n      {\n        \"key\": \"市场准入与产品政策\",\n        \"id\": \"市场准入与产品政策\",\n        \"title\": \"市场准入、生态设计与建筑全生命周期碳披露\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"边境碳调节与边界分叉\",\n        \"id\": \"边境碳调节与边界分叉\",\n        \"title\": \"边境碳调节与全生命周期边界的分叉\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"反洗绿执法与立法分水岭\",\n        \"id\": \"反洗绿执法与立法分水岭\",\n        \"title\": \"反洗绿执法、自愿声明与立法撤回的现实分水岭\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"中国碳足迹体系与边界\",\n        \"id\": \"中国碳足迹体系与边界\",\n        \"title\": \"中国产品碳足迹管理体系、跨境互认与文本核验边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/standardization-and-institutionalization\": [\n      {\n        \"key\": \"早期争议与学会共识\",\n        \"id\": \"早期争议与学会共识\",\n        \"title\": \"从争议到共识：早期研究与学会框架\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"iso成型与开放空间\",\n        \"id\": \"iso成型与开放空间\",\n        \"title\": \"ISO 14040 系列的成型与开放空间\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"国际共识与欧盟制度管线\",\n        \"id\": \"国际共识与欧盟制度管线\",\n        \"title\": \"两条填补路径：国际科学共识与欧盟制度化管线\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"制度权衡与核验边界\",\n        \"id\": \"制度权衡与核验边界\",\n        \"title\": \"制度化的结构权衡与文本核验边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/concept-framework-matrix\": [\n      {\n        \"key\": \"阅读与覆盖说明\",\n        \"id\": \"阅读与覆盖说明\",\n        \"title\": \"阅读说明与体系覆盖范围\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"目标边界与分配\",\n        \"id\": \"目标边界与分配\",\n        \"title\": \"概念一至三：功能参照、多功能处理与截断边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"模型路径与赋权\",\n        \"id\": \"模型路径与赋权\",\n        \"title\": \"概念四至六：系统模型、影响类别与归一化加权\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"质量审验与声明\",\n        \"id\": \"质量审验与声明\",\n        \"title\": \"概念七至九：数据质量、独立审验与公开比较声明\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"核验边界\",\n        \"id\": \"核验边界\",\n        \"title\": \"原文核验边界与未检阅付费标准说明\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/lcia-method-coverage\": [\n      {\n        \"key\": \"方法体系总览\",\n        \"id\": \"方法体系总览\",\n        \"title\": \"十大主流影响评价方法与模型总览\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"气候至富营养化\",\n        \"id\": \"气候至富营养化\",\n        \"title\": \"影响类别一至七：气候、臭氧、辐射、颗粒物、酸化与富营养化\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"毒性水土与资源\",\n        \"id\": \"毒性水土与资源\",\n        \"title\": \"影响类别八至十三：毒性、耗水、土地生物多样性与矿产化石资源\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"共识盲区清单\",\n        \"id\": \"共识盲区清单\",\n        \"title\": \"主流方法仍缺共识的八类环境盲区\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/standards-and-methods-lineage\": [\n      {\n        \"key\": \"核验与阅读说明\",\n        \"id\": \"核验与阅读说明\",\n        \"title\": \"阅读说明与访问核验边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"核心标准谱系\",\n        \"id\": \"核心标准谱系\",\n        \"title\": \"主线一：核心生命周期评价、碳足迹与环境产品声明标准\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"指南与政策谱系\",\n        \"id\": \"指南与政策谱系\",\n        \"title\": \"主线二：操作指南、行业通则与公共政策法规\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"影响评价方法谱系\",\n        \"id\": \"影响评价方法谱系\",\n        \"title\": \"主线三：生命周期影响评价方法演进\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"数据库与格式谱系\",\n        \"id\": \"数据库与格式谱系\",\n        \"title\": \"主线四：背景数据库、交换格式与公共映射基础设施\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/glossary-acronyms-and-symbols\": [\n      {\n        \"key\": \"检索与消歧说明\",\n        \"id\": \"检索与消歧说明\",\n        \"title\": \"检索入口与跨章同名符号消歧\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"核心数学符号\",\n        \"id\": \"核心数学符号\",\n        \"title\": \"全书核心数学符号与关键方程\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"高频缩略语表\",\n        \"id\": \"高频缩略语表\",\n        \"title\": \"全书高频中英缩略语分类表\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"缩略语基础与清单\",\n        \"id\": \"缩略语基础与清单\",\n        \"title\": \"基础框架、标准、清单与分配（第一至第三部、第七部）\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"缩略语影响评价\",\n        \"id\": \"缩略语影响评价\",\n        \"title\": \"影响评价方法、环境路径与指标（第四部）\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"缩略语数据库与政策\",\n        \"id\": \"缩略语数据库与政策\",\n        \"title\": \"权衡、前瞻、社会成本、数据库、不确定性与政策（第五至第八部）\",\n        \"depth\": 3,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"核心概念双语对照\",\n        \"id\": \"核心概念双语对照\",\n        \"title\": \"跨章核心术语中英对照选编\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/appendices/iso-study-design-checklist\": [\n      {\n        \"key\": \"核验与阅读说明\",\n        \"id\": \"核验与阅读说明\",\n        \"title\": \"阅读说明与访问核验边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"阶段一目的与范围\",\n        \"id\": \"阶段一目的与范围\",\n        \"title\": \"阶段一：目的与范围界定（P1.1–P1.8）\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"阶段二清单分析\",\n        \"id\": \"阶段二清单分析\",\n        \"title\": \"阶段二：生命周期清单分析（P2.1–P2.7）\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"阶段三影响评价\",\n        \"id\": \"阶段三影响评价\",\n        \"title\": \"阶段三：生命周期影响评价（P3.1–P3.7）\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"阶段四解释与审查\",\n        \"id\": \"阶段四解释与审查\",\n        \"title\": \"阶段四：生命周期解释、报告与审查（P4.1–P4.8）\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"七类定向修订路由\",\n        \"id\": \"七类定向修订路由\",\n        \"title\": \"新证据到来时的七类定向修订速查\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/biogenic-carbon-luc-and-cdr\": [\n      {\n        \"key\": \"生物源碳循环与动态脉冲\",\n        \"id\": \"生物源碳循环与动态脉冲\",\n        \"title\": \"生物源碳循环、轮伐碳债与动态脉冲积分\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"土地利用变化与生物能源\",\n        \"id\": \"土地利用变化与生物能源\",\n        \"title\": \"土地利用变化与生物能源政策悖论\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"ccu系统扩展与负值边界\",\n        \"id\": \"ccu系统扩展与负值边界\",\n        \"title\": \"碳捕集与利用（CCU）的双重信用悖论与系统扩展\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"cdr持久性与跨类别权衡\",\n        \"id\": \"cdr持久性与跨类别权衡\",\n        \"title\": \"碳移除（CDR）路径、封存持久性与跨类别权衡\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ],\n    \"/docs/book/absolute-sustainability-and-sharing-principles\": [\n      {\n        \"key\": \"pb-lcia与强可持续性\",\n        \"id\": \"pb-lcia与强可持续性\",\n        \"title\": \"从“相对更轻”到“安全运行空间”：PB-LCIA 与强可持续性\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"过程级空间解析与化学承载力\",\n        \"id\": \"过程级空间解析与化学承载力\",\n        \"title\": \"过程级空间解析与化学污染承载力边界\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"时间约束与共享配额相对性\",\n        \"id\": \"时间约束与共享配额相对性\",\n        \"title\": \"绝对可持续性为何仍是“相对的”：时间维度约束与共享配额原则\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      },\n      {\n        \"key\": \"部门级跨边界实证检验\",\n        \"id\": \"部门级跨边界实证检验\",\n        \"title\": \"部门级跨边界实证检验：美国电力脱碳与全球航空路线图\",\n        \"depth\": 2,\n        \"type\": \"mdx\"\n      }\n    ]\n  }\n}\n",
+      "toDigest": "afaa58929c15f41bbfbaebb47c4266ff39fb4260e1da5561af992c159386ff61"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/docs/book/resources-land-and-biodiversity",
+      "route": "/docs/book/resources-land-and-biodiversity",
+      "sha256": "0e4d21c00f301208b4e83928ebc98b3db31d09a6c7925611df1dbfdf54b55872"
+    },
+    {
+      "path": "/print",
+      "route": "/docs/book/resources-land-and-biodiversity",
+      "sha256": "dafe29fc22f20d8cea084a1da5dcc6ebdfd17538c41bd512570c0279baee42d0"
+    },
+    {
+      "path": "/docs/appendices/lcia-method-coverage",
+      "route": "/docs/appendices/lcia-method-coverage",
+      "sha256": "ffbc40fbb4f04aa87948019567135a3bd181fbc3bdae18fc0e12de0682ec96d3"
+    },
+    {
+      "path": "/print",
+      "route": "/docs/appendices/lcia-method-coverage",
+      "sha256": "07e8931bff7529f8b203914f3ade9ba6a85b9bad9329f72c250e3bc6cb3199c4"
+    }
+  ],
+  "publicArtifacts": [
+    {
+      "path": "claims/index.html",
+      "sha256": "edd44a66782ae74ecfafdcc1f62d118b635ad7ce69df7777be4bd889cdd81f85"
+    },
+    {
+      "path": "sources/index.html",
+      "sha256": "54af136d62c8ebd48fd6bf4059043bf1e81af6607c638ed6a75032d9480de085"
+    },
+    {
+      "path": "concepts/index.html",
+      "sha256": "d3592042478693eac2b329f6fef0d86ecd7ca75285b3253bc2e93b4e483c01ca"
+    },
+    {
+      "path": "coverage/index.html",
+      "sha256": "45c8de8d2eb206ad5f1576ee6b7d121202e2a7dbad2a32b61cf8f7c4554cc07e"
+    },
+    {
+      "path": "research/index.html",
+      "sha256": "162b47d87354a094d4384095c810f33c2a20b736eba8abcb5d586c3e733fc03b"
+    },
+    {
+      "path": "downloads/catalog.json",
+      "sha256": "c9457ea4e7128bdd068ea69e02aed355f3403d89976c51c3d27a0b93e834a0ca"
+    },
+    {
+      "path": "downloads/dependencies.json",
+      "sha256": "5b451c3f4d541bfca1d87d8a38ece61cd4f09b0c0cf6eb0a98a016356bd72e12"
+    },
+    {
+      "path": "downloads/bibliography.json",
+      "sha256": "256c8963ff620b89f6876c19a5f2bcb8103bfa39aeca76e618218f6efc37f315"
+    },
+    {
+      "path": "downloads/research.json",
+      "sha256": "256c8963ff620b89f6876c19a5f2bcb8103bfa39aeca76e618218f6efc37f315"
+    }
+  ]
+}

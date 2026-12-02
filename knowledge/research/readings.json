@@ -40182,6 +40182,237 @@
       "sourceKeys": [
         "Pais-2026-AviationPB"
       ]
+    },
+    {
+      "id": "rd-w2-2-3-askham-2023-mnp-lcia-data",
+      "workId": "work-w2-2-3-askham-2023-mnp-lcia-data",
+      "title": "Generating environmental sampling and testing data for micro- and nanoplastics for use in life cycle impact assessment",
+      "version": "Sci Total Environ 859:160038 (2023), PMCID PMC9760571",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9760571/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "为何既有微塑料与纳米塑料环境观测与实验室毒理数据难以直接进入 LCIA，需要怎样的标准化报告分层？",
+      "argumentSummary": "Askham 等（2023）区分环境监测“受体视角”与 LCA“排放端视角”的结构错位，在表 1 中针对微塑料（>1 μm 至 ≤5 mm）与纳米塑料（≤1 μm）提出三档报告要求：1 级含聚合物、形状、尺寸分类（含纳米）、环境区室与颗粒总质量；2 级补齐生物污损、添加剂、细分粒径档、分粒径质量、长径比及实验室毒理／气排／失重项；3 级要求逐粒尺寸、单颗粒质量、单体占比、比表面积与降解速率（密度与老化状态另于正文讨论），为 MarILCA 建模提供统一数据接口。",
+      "artifacts": [
+        {
+          "id": "art-w2-2-3-askham-2023-xml",
+          "mediaType": "application/xml",
+          "sha256": "86a962de7b3695c2181b07af7a73f0852472ccf5e2bee05d170513fff20a38fa",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC9760571&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-2-3-askham-2023-mnp-lcia-data",
+          "artifactId": "art-w2-2-3-askham-2023-xml",
+          "locator": "Abstract; Introduction; MarILCA Framework; Microplastics & Nanoplastics; Data requirements; Table 1; Recommendations/outlook (PMC9760571)",
+          "topics": [
+            "受体对比排放端视角",
+            "MarILCA 数据接口",
+            "微塑料与纳米塑料",
+            "表 1 三级报告要求"
+          ],
+          "limits": [
+            "属数据标准化接口研究，未直接发布新表征因子数值；全部参考文献未逐篇回查。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 选节核读与 SHA-256 校验。",
+        "methodologicalScope": "汇集 13 位跨环境分析与 LCIA 共识学者建立微纳塑料采样—建模数据桥接规范。",
+        "independence": "NORSUS、CIRAIG、DTU、NTNU、莱顿大学等机构合作同行评审开放获取论文。",
+        "limitations": [
+          "纳米塑料（≤1 μm）相关分析与毒理标准仍在快速演进中。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "文中全部参考文献逐条回查。"
+      ],
+      "sourceKeys": [
+        "Askham-2023-MNPLCIAData"
+      ]
+    },
+    {
+      "id": "rd-w2-2-3-pellengahr-2025-biodegradable-mp",
+      "workId": "work-w2-2-3-pellengahr-2025-biodegradable-mp",
+      "title": "Modeling marine microplastic emissions in Life Cycle Assessment: characterization factors for biodegradable polymers and their application in a textile case study",
+      "version": "Front Toxicol 7:1494220 (2025), PMCID PMC11962433",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11962433/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "可降解聚合物在真实海水条件下的降解率与 MarILCA 微塑料因子差异多大，在纺织品案例中占生态损害多大比重？",
+      "argumentSummary": "Pellengahr 等（2025）用 ASTM D 6691-09 CO₂ 释放法测得 20 °C 北海海水 6 个月降解率：PCL 粉末 56%—58%、PCL 颗粒 26%（纯表面式 4 反推 SSDR 反高约 5 倍）、4 °C PCL 粉末骤降至 3%（SSDR 降约 96%），PLA 仅约 1%（0.87 μm/年）、PBSA 仅 3%；表 6 因子跨 3—4 个数量级（粒径主导，1 μm PLA 纤维约 PCL 77 倍）；160 g 运动衫基准下海洋微塑料仅占总生态损害 0.06%（改 PCL 降 71%），失控露天倾倒情景暴涨 3 个数量级（整衣流失且 100% 碎裂可达 31%）。",
+      "artifacts": [
+        {
+          "id": "art-w2-2-3-pellengahr-2025-xml",
+          "mediaType": "application/xml",
+          "sha256": "cf32eb90e7817a7a673a8dce310343615a5befe2acb9eda1ab7938b45dd07b08",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC11962433&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-2-3-pellengahr-2025-biodegradable-mp",
+          "artifactId": "art-w2-2-3-pellengahr-2025-xml",
+          "locator": "Abstract; Sections 2.3.2, 2.4, 2.6, 2.7.1, 3.1–3.4, 4; Tables 5–6; Figs. 2–4, 7 (PMC11962433)",
+          "topics": [
+            "可降解聚合物海水实测",
+            "PCL/PLA/PBSA",
+            "MarILCA 表 6 因子",
+            "160 g 运动衫情景",
+            "失控废弃主导"
+          ],
+          "limits": [
+            "仅含海洋微塑料物理效应，不含淡水／陆地与添加剂毒理；补充注释 S1–S5 未单列复核。"
+          ],
+          "section": "Sections 2.3.1–2.3.2, 2.4, 2.6, 2.7.1, 2.7.4, 3.1–3.4, 4; Tables 4–6; Figs. 2–4, 7"
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 选节核读与 SHA-256 校验。",
+        "methodologicalScope": "将实验室海洋生物降解 CO₂ 测定与 MarILCA 因子建模及纺织品全周期案例打通。",
+        "independence": "马斯特里赫特大学、蒙特利尔理工学院 CIRAIG 与根特大学合作同行评审论文。",
+        "limitations": [
+          "实验采用北海海水，热带海域或深海条件外推须审慎；运动衫质量借自涤纶文献近似。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "Supplementary Notes S1–S5 完整原始曲线与分阶段细表。"
+      ],
+      "sourceKeys": [
+        "Pellengahr-2025-BiodegradableMP"
+      ]
+    },
+    {
+      "id": "rd-w2-2-3-saadi-2026-pebble-marilca",
+      "workId": "work-w2-2-3-saadi-2026-pebble-marilca",
+      "title": "MarILCA characterization factors for microplastics, tire particles and cellulosic fibers in life cycle assessment: the PEBBLE method for regionalized physical impacts in marine, freshwater and terrestrial ecosystems",
+      "version": "Resour Conserv Recycl 237 (2027) 109193 (online 10 Oct 2026), 16-page Leiden Repository CC BY-NC 4.0 PDF",
+      "url": "https://hdl.handle.net/1887/5007061",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "MarILCA PEBBLE 方法如何将微塑料物理效应扩展至多介质与区域化尺度，与主流背景库衔接的最大瓶颈何在？",
+      "argumentSummary": "Saadi 等（2026，卷期 237［2027］109193）构建覆盖 10 种常规、6 种可降解、6 种纤维素材料及轮胎磨损颗粒（TRWP）的跨空土淡海区域化 PEBBLE 表征因子，揭示海洋生物污损使低密度聚合物沉降提速 1—5 个数量级、沉积物浓度高水体 3—5 个数量级，并给出兼容 IMPACT World+、ReCiPe 与 GLAM（GEP）的因子对照（表 1）及 ecoinvent 等背景库仍缺塑料排放流的清单瓶颈（第 3.6.1 节）。",
+      "artifacts": [
+        {
+          "id": "art-w2-2-3-saadi-2026-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "7a9aa4de2b22c98faad40eee187489f4d0eecb1105dbc4a8b41d5d724fad9cb1",
+          "resolvedUrl": "https://scholarlypublications.universiteitleiden.nl/download/1887/5007061/1?col=81522199720002711",
+          "pageCount": 16
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-2-3-saadi-2026-pebble-marilca",
+          "artifactId": "art-w2-2-3-saadi-2026-pdf",
+          "locator": "Abstract; Sections 1–4; Table 1; Figs. 2–4 (pp. 1–12)",
+          "pdfIndices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "topics": [
+            "MarILCA PEBBLE",
+            "多介质区域化",
+            "TRWP 轮胎磨损颗粒",
+            "海洋生物污损沉降",
+            "ecoinvent 清单缺口"
+          ],
+          "limits": [
+            "选页核读正文第 1—12 页；补充材料 SI A–D 因子表与第 13—15 页参考文献表未逐条复算。"
+          ],
+          "section": "Sections 2.1–2.6, 3.1–3.6, 4; Table 1; Figs. 2–5"
+        }
+      ],
+      "appraisal": {
+        "basis": "16 页莱顿大学知识库出版商版本 PDF 选页核读与 SHA-256 校验。",
+        "methodologicalScope": "代表 MarILCA 工作组截至 2026 年最完备的多介质区域化微塑料物理效应表征框架。",
+        "independence": "CIRAIG、RIVM、DTU、NTNU、LSCE 与莱顿大学 CML 联合同行评审开放获取论文。",
+        "limitations": [
+          "淡水未计生物污损，空间分辨率止步于 USEtox 大洲尺度，不含大型塑料与添加剂化学毒性。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY-NC 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "知识库封面页、正文后第 13—15 页参考文献表及补充材料 SI A–D 电子附表。"
+      ],
+      "sourceKeys": [
+        "Saadi-2026-PEBBLE"
+      ]
+    },
+    {
+      "id": "rd-w2-2-3-guillard-2026-ppf",
+      "workId": "work-w2-2-3-guillard-2026-ppf",
+      "title": "A pioneering plastic particle footprint concept for addressing the challenges posed by plastic pollution",
+      "version": "Sci Adv 12(20):eaec1418 (2026), PMCID PMC13170644",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13170644/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "在微纳塑料终点 LCIA 共识成熟之前，作为基本流并列报告的塑料颗粒足迹（PPF）如何改变碳足迹相近产品的材料决策？",
+      "argumentSummary": "援引 OECD 全球年消费 4.6 亿吨塑料流量（23% 在用、约 3.5 亿吨废弃物；按总消费量计 17% 失控/乱丢、7%［3,300 万吨］宣称回收、38% 填埋），构建预防性基本流指标塑料颗粒足迹（PPF）并在四类日用品案例中检验其与碳足迹的权衡与翻转。",
+      "artifacts": [
+        {
+          "id": "art-w2-2-3-guillard-2026-xml",
+          "mediaType": "application/xml",
+          "sha256": "b0928b4f229e5051b6bc999d26063bd798de57006ee8baa1f28253b49d0c8fdc",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC13170644&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-2-3-guillard-2026-ppf",
+          "artifactId": "art-w2-2-3-guillard-2026-xml",
+          "locator": "Abstract; Introduction; Results; Fig. 2; Discussion (PMC13170644)",
+          "topics": [
+            "塑料颗粒足迹 PPF",
+            "OECD 塑料废弃基线",
+            "四类日用品权衡",
+            "省碳 280 g 对增塑 21 g"
+          ],
+          "limits": [
+            "补充计算表（doi:10.57745/XJYAMA）未单列复算；PPF 为清单基本流潜势而非终点生态损害。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 选节核读与 SHA-256 校验。",
+        "methodologicalScope": "提供在 LCIA 终点共识空白期即可并行报告的保守基本流塑料污染决策指标与四组对比案例。",
+        "independence": "法国蒙彼利埃大学、INRAE 与丹麦奥尔堡大学合作同行评审开放获取论文。",
+        "limitations": [
+          "依赖原碳足迹文献报废假设且未计上游塑料用量；未接通终点生态与健康模型。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY-NC 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "外部补充 Excel 原始算表（doi:10.57745/XJYAMA）与方法附录公式细目。"
+      ],
+      "sourceKeys": [
+        "Guillard-2026-PPF"
+      ]
     }
   ],
   "gaps": [
