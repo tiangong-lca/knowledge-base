@@ -14,7 +14,7 @@ checkPaths:
   - "knowledge/**"
   - "releases/**"
 lastReviewedAt: 2026-12-02
-lastReviewedCommit: 10deffce875667b4109cc95dfeaf339d91560761
+lastReviewedCommit: 8f64c1af1264b5320e91eacd5a0a74369c803907
 ---
 
 # Editorial and living review protocol
