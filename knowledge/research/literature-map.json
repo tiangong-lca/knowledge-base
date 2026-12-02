@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-02",
   "protocol": {
     "id": "community-classics-wave-2026-11-04",
     "questions": [
@@ -5038,6 +5038,12 @@
         "query": "Rigamonti & Mancini 2021 circularity indicators vs LCA; Sazdovski 2024 MCI PCI; Barner 2025 ISO 59020; ISO 59020:2024 metadata; Langhorst 2025 ML-LCA; Donaldson 2025 arXiv:2510.19886 LLM LCA benchmark; Rao 2026 arXiv:2608.27716 PCFBench",
         "channel": "Open-access journal articles (Springer, Europe PMC), ISO public catalog metadata, and arXiv preprints",
         "date": "2026-11-28"
+      },
+      {
+        "id": "q-w2-1-1-origins-metabolism-20261202",
+        "query": "Ayres 1989 IIASA RR-89-11 Industrial Metabolism materials-balance principles; CML 1992 Backgrounds BUS 1984 critical volumes Boustead; BAFU 2021 Swiss ecological scarcity lineage; Suh 2004 1970s energy analysis",
+        "channel": "IIASA PURE open-access institutional repository plus directly re-verified open-access PDFs already archived in catalog (CML 1992, UNEP 1996, CML 2001, Suh 2004, BAFU 2021)",
+        "date": "2026-12-02"
       }
     ],
     "limitations": [
@@ -25780,6 +25786,67 @@
       ],
       "catalogSourceIds": [
         "src-ai51-rao-2026-pcfbench"
+      ]
+    },
+    {
+      "id": "work-w2-1-1-ayres-1989-iiasa",
+      "title": "Industrial Metabolism, the Environment, and Application of Materials-Balance Principles for Selected Chemicals",
+      "contributors": "Robert U. Ayres, Vicky Norberg-Bohm, Jackie Prince, William M. Stigliani, Janet Yanowitz",
+      "year": "1989",
+      "kind": "report",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://pure.iiasa.ac.at/id/eprint/3221/",
+          "role": "Canonical institutional repository landing page (IIASA PURE)"
+        },
+        {
+          "url": "https://pure.iiasa.ac.at/id/eprint/3221/1/RR-89-011.pdf",
+          "role": "Verified public full-text artifact (application/pdf)"
+        }
+      ],
+      "identifiers": {
+        "isbn": "3-7045-0097-6",
+        "reportNumber": "IIASA RR-89-11"
+      },
+      "volumes": [
+        "V1"
+      ],
+      "topics": [
+        "industrial metabolism",
+        "materials balance",
+        "early LCA origins"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "United States",
+        "Europe"
+      ],
+      "traditions": [
+        "industrial ecology",
+        "materials balance"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-1-origins-metabolism-20261202"
+        ],
+        "reason": "Open-access IIASA research report directly establishing industrial metabolism and mass-balance principles as physical foundations of life cycle thinking in Part I.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "IIASA PURE 官方公开研究报告 PDF；本仓仅发布原创中文／英文释义、定位与分析，不重分发原文件。",
+      "limitations": [
+        "Focused close reading covers Chapter 1 (industrial metabolism and materials-balance principles); Chapters 2–5 chemical case chapters (Br, Cl, S, N) are not exhaustively audited."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-1-ayres-1989-iiasa"
       ]
     }
   ],

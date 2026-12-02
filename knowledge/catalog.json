@@ -8253,6 +8253,24 @@
       },
       "reviewStatus": "reviewed",
       "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "src-w2-1-1-ayres-1989-iiasa",
+      "title": "Industrial Metabolism, the Environment, and Application of Materials-Balance Principles for Selected Chemicals",
+      "publisher": "International Institute for Applied Systems Analysis (IIASA)",
+      "version": "IIASA Research Report RR-89-11, October 1989 (Ayres, Norberg-Bohm, Prince, Stigliani & Yanowitz; ISBN 3-7045-0097-6)",
+      "url": "https://pure.iiasa.ac.at/id/eprint/3221/1/RR-89-011.pdf",
+      "accessedAt": "2026-12-02",
+      "accessStatus": "public-full-text-inspected",
+      "rights": "国际应用系统分析研究所（IIASA）官方仓储（PURE）公开研究报告全文 PDF；本仓仅刊载原创释义、书目定位与章节核对记录，不重分发原文件。",
+      "preservation": "已获取并校验 IIASA PURE 官方研究报告 PDF 全文文件（124 页，SHA-256: 17c297f87f330fe24d7a931332e64da1b3e6b0c72d67980cc09d6fa5c72d4f1c），重点精读第 1 章工业代谢与质量守恒应用（§§1.1–1.2、1.4–1.5，印刷 pp. 1–2、8–10）。",
+      "artifact": {
+        "mediaType": "application/pdf",
+        "sha256": "17c297f87f330fe24d7a931332e64da1b3e6b0c72d67980cc09d6fa5c72d4f1c",
+        "resolvedUrl": "https://pure.iiasa.ac.at/id/eprint/3221/1/RR-89-011.pdf"
+      },
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
     }
   ],
   "evidence": [
@@ -45821,6 +45839,66 @@
       "locator": "Rao 等（2026，arXiv:2608.27716v1 预印本）摘要、§1、§3—§6（表 2—表 3、图 1、图 3）、附录 B、F、H、J、K（表 5—表 11、图 11—图 13，第 1—46 页）",
       "summary": "该商业机构作者团队发布的预印本（尚未完成期刊同行评议）构建了 614 条专家标注诊断基准（含 175 份经第三方验证的 ISO 14025 环境产品声明、2,574 项 ecoinvent v3.11 候选活动清单与 36 篇开放获取技术 PDF 的 89 条参数论述），将摇篮到大门产品碳足迹拆解为 6 项大语言模型评测任务（原基准将确定性算术加总编为第 6 步而不评测，故模型评测项为任务 1—5 与任务 7），并评测 8 个前沿模型及专有映射基线 Parakeet。核心实证发现包括：（1）总值幻觉与组合塌缩：基于名称与描述直接估算时，落在真实值 0.5—2 倍区间内的比例为 60.0%—77.1%（补全成分与地区后最高升至 83.4%，但中位绝对相对误差仍逾 25%）；一旦转为可审计的分步组合管线（拆解→分诊→映射→参数估计→确定性 ecoinvent 因子求和），同一输入下的 2 倍区间命中率骤降至 37%—58%（降幅 10—27 个百分点）；（2）语法合规但物理失守：尽管结构化分诊与抽取任务的格式合规率高达 98%—100% 且组合拆解满足语法结构，仍有 25%—55% 的组合估算违反质量守恒（总投入低于 1 或超过 3 倍参考质量），47%—86% 包含零质量“幽灵组分”；（3）分阶段瓶颈：物料清单拆解（任务 1，n=94）精确率 0.846—0.916 但召回率仅 0.641—0.754（普遍遗漏长尾添加剂）；映射分诊（任务 2，n=200）智能体准确率仅 0.620—0.725 且严重过度自信（期望校准误差 ECE=0.258，约 95% 置信档实际准确率仅约 63%）；背景库映射（任务 3，n=109）智能体精确匹配达 0.679—0.927（ECE=0.086，优于 Parakeet 基线 0.759），但在高模糊项仍存在词面陷阱（将微量铑／钴氢甲酰化催化剂错配至纯铑可引发约 10,000 倍高估）；技术文献参数抽取（任务 4—5，36 篇 PDF）得分最低，物料与能源抽取 F1 分数仅 0.271—0.512 与 0.286—0.531，精确率仅 0.164—0.476（52.4%—83.6% 属越界或错误口径抽取，如把 10 年累计石灰用量误作年用量）。基准作者并在附录 J.5 与 K 明确警示不得把榜单分数当作欧盟 CSRD、美国加州 SB-253 或经审计／验证的 LCA／EPD 合规背书，同时承认范围限定于摇篮到大门、英文文献、去区域化候选表且未排除公开 EPD 预训练污染。",
       "paraphrase": "Rao 等（2026 预印本）的 PCFBench 诊断拆解揭示，前沿大语言模型虽能在高结构化背景映射中取得较高命中率，却在组合核算中暴露严重的物理质量不守恒（25%—55%）、文献越界抽取（52%—84% 误抽）与分诊过度自信（ECE=0.258）。",
+      "relation": "supports",
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "ev-w2-1-1-ayres1989-metabolism-balance",
+      "sourceId": "src-w2-1-1-ayres-1989-iiasa",
+      "locator": "第 1 章《Industrial Metabolism》§§1.1—1.2、1.4—1.5（印刷 pp. 1–2、8–10）",
+      "summary": "Robert U. Ayres（1989）在第 1.1—1.2 节以生物学新陈代谢类比工业物质能量流：当代基于燃烧与碳热还原的工业经济更接近光合作用出现前的线性发酵系统，依赖化石能源库存并大规模排出残余物，而非生物界的闭合碳氮循环；据表 1.1（1960—1975 年统计），美国经济每年人均从本土采掘逾 10 吨活性物质（不含大气氧与淡水），第 1.4 节指出其中绝大多数在数月至数年内即转化为废弃残余物，且许多化工与金属用途天生具有耗散性。在第 1.5 节，Ayres 以质量守恒原理（热力学第一定律）核查美国炼铝业氟排放：援引 Ayres（1978）对 1973 年的分析，每生产 100 千克铝消耗 2.1 千克冰晶石与 3 千克氟化铝，当年炼铝业氟消费约占氢氟酸已知产量的 40%；在缺乏氟回收设施的条件下，输入氟必然最终排入环境，由此算出的氟化物排放量约为美国环保署当时基于少数冶炼厂现场直测所公布估算值的两倍，直接说明系统级质量平衡能揭露末端现场监测漏计的逸散负担。",
+      "paraphrase": "Ayres（1989，IIASA RR-89-11 第 1 章）以工业代谢与质量守恒表明，工业采掘物质大多在短期内沦为耗散残余物；按 1973 年每生产 100 千克铝消耗 2.1 千克冰晶石与 3 千克氟化铝（行业氟消费约占当年氢氟酸已知产量 40%）估算，美国炼铝业氟化物排放约为当时环保署现场实测值的两倍。",
+      "relation": "supports",
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "ev-w2-1-1-unep1996-shifting-and-cooker",
+      "sourceId": "src-book-unep-1996",
+      "locator": "印刷 pp. 3–5、7–9、37–38",
+      "summary": "UNEP（1996）回顾称，1970 年代能源危机与《增长的极限》激发了面向单个产品制造能耗的精细分析体系，LCA 与之并行演进并将视野扩展到非能源资源耗竭、排放与废弃物（pp. 4–5）；同时以一台燃气灶生态设计为例指出，企业最初直觉怀疑搪瓷表面是主要环境负担，但初步 LCA 显示燃气喷嘴的燃料效率改进才是核心杠杆，且改造附带减少了材料用量（p. 4）；第 7–9 页把“问题转移”归纳为阶段、地域与环境问题类别三个维度，而第 3 页与第 5 章（pp. 37–38）界定了环境影响评价（EIA，面向新建装置选址与局地扰动）、风险评价（RA，面向特定装置的局地浓度与受体风险）与产品／功能生命周期评价（LCA）之间的互补边界。",
+      "paraphrase": "UNEP（1996）说明 1970 年代能源分析如何拓展为多要素产品评估，以燃气灶改造与三类问题转移阐明局部直觉盲区，并划清 LCA 与 EIA、RA 的对象分工。",
+      "relation": "supports",
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "ev-w2-1-1-cml2001-shifting-and-toolbox",
+      "sourceId": "src-book-cml-2001-part1",
+      "locator": "Part 1 §§2.1、2.5、3（印刷 pp. 4、7–8）",
+      "summary": "CML 2001 Part 1（§2.1，p. 4）以铝制汽车替代钢制汽车为例说明跨阶段问题转移：车身轻量化虽降低使用阶段汽油消耗，却推高上游原铝冶炼能耗，只有贯通从摇篮到坟墓的链条才能判断净环境表现是否改善；§2.5（p. 7）界定 LCA 在环境管理工具箱中的互补分工，明确提及面向特定核心过程局地影响的风险评价（RA）、聚焦镉电池或含磷洗涤剂等单一主导物质并可纳入市场机制的物质流分析（SFA），以及生命周期成本（LCC）与社会经济评价；§3（p. 8）指出 LCA 历史可追溯至 1970 年代初，早期在不同语境下分别被称为资源与环境剖面分析（REPA）、能量分析（Energy Analysis）或产品生态平衡（Product Ecobalance）。",
+      "paraphrase": "CML 2001 Part 1 以铝钢汽车轻量化阐明跨阶段权衡，界定 LCA 与 RA、SFA、LCC 等互补工具的分工，并记录 LCA 早期并行使用的 REPA、能量分析与产品生态平衡三种名称。",
+      "relation": "supports",
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "ev-w2-1-1-suh2004-energy-and-hybrid-roots",
+      "sourceId": "src-lcc143-suh-2004-dissertation",
+      "locator": "第 I 章第 1 节（印刷 pp. 4–7）与第 II 章第 4 节（印刷 p. 24）",
+      "summary": "Suh（2004）在第 I 章第 1 节（pp. 4–7）与第 II 章第 4 节（p. 24）梳理网络流分析的量化源流：1969 年 Ayres 与 Kneese 率先将物理质量守恒嵌入投入产出结构，被视为首次尝试以物理流刻画经济体的代谢结构（p. 6）；1970 年代石油危机继而催生产品能耗研究热潮（如 Berry 与 Fels 1973、Chapman 1974 的过程能量分析，以及 Wright 1974、Bullard 与 Herendeen 1975 的投入产出能量分析）；随后 Bullard 与 Pilati（1976）及 Bullard 等（1978）将过程分析与投入产出分析合并，创立混合能量分析以兼顾前景工艺精细度与背景边界完整性（p. 7、p. 24）。",
+      "paraphrase": "Suh（2004）追溯 1969 年 Ayres—Kneese 物理质量平衡及 1970 年代石油危机后过程能量分析、投入产出能量分析与 Bullard 等混合能量分析的形成脉络。",
+      "relation": "supports",
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "ev-w2-1-1-cml1992-european-lineage-and-cv",
+      "sourceId": "src-book-cml-1992-backgrounds",
+      "locator": "Ch. 0 pp. 2–3（Fig. 0.1）与 p. 8、Ch. 1 §1.2 p. 15、Ch. 2 pp. 25 与 28、Ch. 3 pp. 57–59、Appendix B pp. 125–129",
+      "summary": "CML 1992《背景》卷记录了欧洲早期 LCA 实践与方法分化：第 0 章（pp. 2–3，图 0.1）指出 LCA 起步于 1970 年代能量分析，早期产品研究往往被限定在单一环境效应或单一生命周期阶段（如仅看使用阶段），随后逐步扩至全生命周期与多类环境问题；同时列举针对同一牛奶包装完成的五项欧洲研究——瑞士 BUS（1984，Schriftenreihe Umweltschutz 第 24 号）、德国 Franke（1984）、瑞典 Lundholm 与 Sundström（1985）、荷兰 Mekel 等（1990）及 Tillman 等（1991）——指出它们因瑞典与德国电力数据等过程设定差异及隐含方法选择不同而得出相互冲突的“最优方案”；第 0 章（p. 8 脚注）与第 2 章（p. 28 脚注）引述 Boustead（1990）关于回收在特定拐点发生能耗效率反转的演示，第 1 章 §1.2（p. 15）将 Boustead 早期商业清单程序与数据库同 SimaPro 1.0、IIASA 的 IDEA 并列，第 2 章（p. 25）记述 Boustead 与 Hancock（1989）列举的面积、件数等非质量分配基准；第 3 章（pp. 57–59）剖析“临界体积法”（将大气排放除以工作场所最高容许浓度 MAC、水体排放除以饮用水源地表水标准 OVD 以折算受污染空气与水体积），并与瑞士 Ahbe、Braunschweig 与 Müller-Wenk（1990，BUWAL）生态点数及瑞典环境优先策略指数（EPS，Ryding 1991，涵盖六项评价维度）对照，指出三者均把经验性环境分类与社会政治评价合并为一步，因而 CML 1992 基于两类任务所需专业分工不同，主张将分类表征与价值评价分离。",
+      "paraphrase": "CML 1992《背景》卷系统记录了 1970 年代能量分析向全生命周期拓展、Boustead 早期数据库与回收拐点分析、BUS（1984）等五项欧洲牛奶包装研究的分歧，以及临界体积法与分类—评价分离之争。",
+      "relation": "supports",
+      "reviewStatus": "reviewed",
+      "reviewKind": "agent-source-check"
+    },
+    {
+      "id": "ev-w2-1-1-bafu2021-swiss-lineage",
+      "sourceId": "src-es-swiss-2021",
+      "locator": "§3.2 原始公式与历史沿革及参考文献（印刷 pp. 55–56、234、237、243）",
+      "summary": "瑞士联邦环境署（BAFU，2021，§3.2）明确追溯瑞士生态平衡与生态稀缺法的演进链条：由 Müller-Wenk（1978）提出生态会计雏形，经 Braunschweig（1982）首次发展，再围绕瑞士联邦环保局 1984 年发布的包装材料生态平衡（Ökobilanzen für Packstoffe）开展第二次方法推进，最终由 Ahbe、Braunschweig 与 Müller-Wenk（1990，BUWAL 第 133 号报告）把逻辑斯蒂函数替换为正比于当前流与临界流之比的生态因子公式。",
+      "paraphrase": "BAFU（2021）官方技术报告确认了从 Müller-Wenk（1978）、Braunschweig（1982）与 1984 年瑞士包装生态平衡到 Ahbe 等（1990，BUWAL 133）生态稀缺因子的连续谱系。",
       "relation": "supports",
       "reviewStatus": "reviewed",
       "reviewKind": "agent-source-check"
@@ -92097,6 +92175,263 @@
         "基础算例与配套跨部扩展均属作者假想教学模型，分别服务于概念辨析与算式复核，不构成对现实涂料产品的经验比较或科学批准。"
       ],
       "reasoning": "统合基础墙面比较算例、混合清单消重例与分布于第二至第七部的十项跨部检验及六项定量扩展模块，明确版本分离原则与各维度翻转条件。"
+    },
+    {
+      "id": "cl-w2-1-1-end-of-pipe-to-burden-shifting",
+      "kind": "interpretation",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "单看一座工厂的烟囱、一台设备的耗电量，或者一项末端治理设施，往往无法回答“这次改动是否真的更环保”。莱顿大学环境科学中心（CML）1992 年《背景》卷在开篇图 0.1 中把早期产品环境研究的盲区概括为两个维度：有的研究只盯着单一环境问题，有的研究只盯着使用阶段等单一环节。CML 2001 年指南（Part 1 §2.1）用汽车轻量化加以说明：把钢制车身换成铝制车身，确能降低行驶阶段的汽油消耗，但上游原铝冶炼的能耗远高于炼钢，若不把开采、冶炼、制造与使用放进同一张账本，便无从判断净表现是否改善。联合国环境规划署（UNEP）1996 年指南也给出过一个反直觉案例：一家厨具制造商起初凭经验认定燃气灶的搪瓷涂装是主要环境负担，但初步生命周期分析表明，真正左右全周期影响的杠杆是燃气喷嘴的燃料效率，而非外观涂层，改进喷嘴还顺带减少了材料用量。",
+      "scope": "结合 CML 1992、CML 2001 与 UNEP 1996，说明单阶段与末端视角为何难以辨识跨阶段权衡与真实环境热点（三维问题转移分类交由下文系统范围一节展开）。",
+      "caveats": [
+        "铝钢汽车与燃气灶示例说明的是系统边界对热点识别的作用，不构成对特定车型或厨具的通用优劣定论。"
+      ],
+      "evidenceIds": [
+        "ev-w2-1-1-unep1996-shifting-and-cooker",
+        "ev-w2-1-1-cml2001-shifting-and-toolbox",
+        "ev-w2-1-1-cml1992-european-lineage-and-cv"
+      ],
+      "premiseIds": [
+        "cl-book-integrative-question"
+      ],
+      "conceptIds": [],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-w2-1-1-unep1996-shifting-and-cooker",
+          "relation": "supports",
+          "rationale": "直接依据 UNEP 1996 第 4、7—9 页关于三类问题转移与燃气灶改造案例的叙述。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-cml2001-shifting-and-toolbox",
+          "relation": "supports",
+          "rationale": "直接依据 CML 2001 Part 1 §2.1 关于铝制与钢制汽车跨阶段权衡的案例。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-cml1992-european-lineage-and-cv",
+          "relation": "context",
+          "rationale": "引用 CML 1992 图 0.1 对单效应与单阶段局限的二维刻画作为视角框架。"
+        }
+      ]
+    },
+    {
+      "id": "cl-w2-1-1-industrial-metabolism-and-mass-balance",
+      "kind": "source-statement",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "把产品放回完整链条去核算，并非管理口号，而是植根于物理学质量守恒与工业代谢的系统认识。早在 1969 年，Ayres 与 Kneese 便将物理质量平衡引入经济投入产出框架，被视为首次尝试以实物通量刻画经济体的代谢结构（Suh，2004）。二十年后，Robert U. Ayres 在国际应用系统分析研究所（IIASA）1989 年研究报告 RR-89-11 第 1 章中系统提出“工业代谢”类比：不同于地球演化出光合作用与有氧呼吸后形成的闭合碳氮循环，当代以燃烧和碳热还原为主体的工业系统，更像光合作用出现之前依赖原始库存并不断堆积废物的线性发酵体系。该报告据 1960—1975 年统计指出，美国经济每年人均从本土采掘的活性物质（不含大气氧与淡水）超过 10 吨，绝大多数在数月至数年内即转化为废弃残余物，且大量化学品与金属用途天生属于耗散性消耗。更重要的是，质量守恒还是检验厂界监测是否漏账的硬工具：Ayres 援引其 1978 年对 1973 年数据的分析指出，每生产 100 千克铝需消耗 2.1 千克冰晶石与 3 千克氟化铝，当年美国炼铝业的氟消费约占氢氟酸已知产量的 40%；在缺乏氟回收设施的条件下，输入氟必然最终排入环境，由此按质量守恒算出的氟化物排放量约为当时美国环保署基于少数冶炼厂现场直测公布估算值的两倍。这一对比清楚揭示了为何必须用全链条物料平衡补足末端现场监测的盲区。",
+      "scope": "以 Suh（2004）与 Ayres 等（1989，IIASA RR-89-11 第 1 章）为依据，阐明质量守恒与工业代谢如何构成生命周期核算的物理底座。",
+      "caveats": [
+        "Ayres（1989）引用的美国人均活性物质采掘量（1960—1975 年统计）与炼铝业氟排放核算（1973 年数据）反映的是 1960—1970 年代美国工业语境，用于说明质量平衡方法原理，不代表当代冶炼厂排放水平。"
+      ],
+      "evidenceIds": [
+        "ev-w2-1-1-ayres1989-metabolism-balance",
+        "ev-w2-1-1-suh2004-energy-and-hybrid-roots"
+      ],
+      "premiseIds": [
+        "cl-w2-1-1-end-of-pipe-to-burden-shifting"
+      ],
+      "conceptIds": [],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-w2-1-1-ayres1989-metabolism-balance",
+          "relation": "supports",
+          "rationale": "直接依据 IIASA RR-89-11 第 1 章关于工业代谢、人均 10 吨活性物质通量与美国炼铝业氟化物质量平衡估算的原文。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-suh2004-energy-and-hybrid-roots",
+          "relation": "supports",
+          "rationale": "依据 Suh（2004）对 Ayres 与 Kneese（1969）将质量守恒引入投入产出网络的历史梳理。"
+        }
+      ]
+    },
+    {
+      "id": "cl-w2-1-1-energy-analysis-to-multi-impact",
+      "kind": "source-statement",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "在质量守恒的思想之外，直接催生产品级链条核算工具的另一股推力，是 1970 年代石油危机与《增长的极限》引发的“能量分析”热潮。UNEP（1996）与 CML（1992）均指出，现代生命周期评价的最初步伐正是迈在 1970 年代产品累计能耗核算之中。Suh（2004）回顾这一时期迅速分化出的两条技术路线：一条是以 Berry 与 Fels（1973）、Chapman（1974）为代表的过程能量分析，自产品制造向上游逐级追溯单元工艺；另一条是以 Wright（1974）、Bullard 与 Herendeen（1975）为代表的投入产出能量分析，借国民经济部门矩阵捕捉更广的上游间接能耗；而 Bullard 与 Pilati（1976）以及 Bullard 等（1978）随即把两条路线合并，提出“混合能量分析”，为数十年后第二部讨论的混合生命周期清单埋下先声。然而，随着环境议题扩展，研究者很快发现仅靠累计能耗一项指标无法覆盖全貌：非能源矿产耗竭、有毒化学品释放、酸化、富营养化与固体废弃物并不会与能源消耗成正比。于是，能量账本逐步向多类资源消耗与多介质环境排放扩展，完成了从单指标能量分析向综合环境剖面的跃迁。",
+      "scope": "结合 UNEP 1996、CML 1992 与 Suh 2004，梳理 1970 年代过程能量分析、投入产出能量分析与混合能量分析的兴起，以及向多影响环境剖面扩展的动因。",
+      "caveats": [
+        "1970 年代早期能量分析原著（如 Berry 与 Fels 1973、Chapman 1974、Bullard 等 1976/1978）此处据已核验的公开博士论文 Suh（2004）与 UNEP（1996）、CML（1992）追溯，未逐一核读 1970 年代原始纸本期刊全文。"
+      ],
+      "evidenceIds": [
+        "ev-w2-1-1-suh2004-energy-and-hybrid-roots",
+        "ev-w2-1-1-unep1996-shifting-and-cooker",
+        "ev-w2-1-1-cml1992-european-lineage-and-cv"
+      ],
+      "premiseIds": [
+        "cl-w2-1-1-industrial-metabolism-and-mass-balance"
+      ],
+      "conceptIds": [],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-w2-1-1-suh2004-energy-and-hybrid-roots",
+          "relation": "supports",
+          "rationale": "直接依据 Suh（2004）对 1970 年代过程能量分析、投入产出能量分析及 Bullard 混合能量分析的系统梳理。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-unep1996-shifting-and-cooker",
+          "relation": "supports",
+          "rationale": "直接依据 UNEP 1996 第 4—5 页关于 1970 年代能源危机、能量分析向非能源资源与排放拓展的叙述。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-cml1992-european-lineage-and-cv",
+          "relation": "supports",
+          "rationale": "直接依据 CML 1992 第 2 页关于 LCA 起步于 1970 年代能量分析并向环境卫生与多问题拓展的回顾。"
+        }
+      ]
+    },
+    {
+      "id": "cl-w2-1-1-transatlantic-repa-and-ecobalance",
+      "kind": "source-statement",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "在“生命周期评价（LCA）”这一名称于 1990 年前后通行之前，大西洋两岸并行生长出多条早期实践线索，也因此留下了多种称呼：美国多称“资源与环境剖面分析（REPA）”，英国与能源研究界常称“能量分析（Energy Analysis）”，欧洲大陆则普遍使用“产品生态平衡（Product Ecobalance／Ökobilanz）”（CML 2001 Part 1 §3；US EPA 1993）。北美脉络常以 1963 年世界能源大会上 Harold Smith 对化工累计能耗的报告为先导，经 1969 年可口可乐公司委托中西部研究所（MRI）开展的饮料容器研究、1972 年三角研究所（RTI）政策分析与 1974 年美国环保署 SW-91c 公开报告定型，在 1970—1975 年间完成约 15 项 REPA，随后放缓至每年约 2 项直至 1988 年固废议题重新引爆热潮（US EPA 1993）。同一时期的欧洲则由多股本土实践共同推进：在英国，Ian Boustead 从工业能量分析切入包装与材料清单，逐步构建出早期商业清单程序与数据库（CML 1992 第 1 章将之与 SimaPro 1.0、IIASA 的 IDEA 并列，并在第 0、2 章引述 Boustead 与 Hancock 1989 对面积、件数等非质量分配基准的讨论，以及 Boustead 1990 对回收在特定阈值发生能耗效率反转的演示）；在欧洲大陆与北欧，瑞士联邦环保局于 1984 年发布《包装材料生态平衡》（BUS 1984，环境系列第 24 号），德国、瑞典与荷兰也陆续开展包装生态平衡实践，欧洲经济共同体则于 1985 年出台 85/339/EEC 指令（据 US EPA 1993 记述，旨在要求成员国监测供人类消费液体容器的能耗、原料与固废）。",
+      "scope": "综合 US EPA 1993、CML 1992 与 CML 2001，并置 1960—1980 年代北美 REPA 与欧洲能量分析／生态平衡的双线早期起源与命名差异。",
+      "caveats": [
+        "1969 年 MRI 内部报告、Boustead 1970—1980 年代纸本原著、1984 年瑞士 BUS 第 24 号德文原报告及 85/339/EEC 指令全文均未以公开全文入藏本仓，此处据已直接核读的 US EPA（1993）、CML（1992）与 CML（2001）公开方法指南转述并标明核验边界。"
+      ],
+      "evidenceIds": [
+        "ev-std34-epa1993-history-crisis",
+        "ev-w2-1-1-cml1992-european-lineage-and-cv",
+        "ev-w2-1-1-cml2001-shifting-and-toolbox"
+      ],
+      "premiseIds": [
+        "cl-w2-1-1-energy-analysis-to-multi-impact"
+      ],
+      "conceptIds": [],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-std34-epa1993-history-crisis",
+          "relation": "supports",
+          "rationale": "依据 US EPA 1993 对 1963 年 Harold Smith、1969 年 MRI、1970—1975 年约 15 项 REPA 及 1985 年欧共体 85/339/EEC 指令的记述。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-cml1992-european-lineage-and-cv",
+          "relation": "supports",
+          "rationale": "依据 CML 1992 对 Boustead 数据库与回收拐点及 BUS 1984、Franke 1984、Lundholm & Sundström 1985、Mekel 等 1990、Tillman 等 1991 五项欧洲包装研究的原始记录。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-cml2001-shifting-and-toolbox",
+          "relation": "supports",
+          "rationale": "依据 CML 2001 Part 1 §3 对 REPA、能量分析与产品生态平衡三种早期名称并存的记述。"
+        }
+      ]
+    },
+    {
+      "id": "cl-w2-1-1-swiss-critical-volumes-to-impact-split",
+      "kind": "source-statement",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "欧美双线起源的差异，不仅体现在命名与研究机构，更直接塑造了早期影响评价如何走出冗长的排放清单表。1970 年代美国 REPA 侧重分项列出能耗、原料与排放，而 1980 年代欧洲（尤其是瑞士与瑞典）率先尝试把数十种排放汇总成可比较的综合尺度。CML 1992《背景》卷第 3 章剖析了当时盛行的“临界体积法”：将向大气排放的各物质质量除以工作场所最高容许浓度（MAC），将向水体排放的质量除以饮用水源地表水标准（OVD），从而把异质排放统一折算为“受污染空气体积”与“受污染水体体积”并按介质加总。瑞士联邦环境署（BAFU，2021 §3.2）追溯了瑞士本土路线的演进连续性（BUS、BUWAL 与 BAFU 为瑞士联邦环境主管部门的先后名称）：经 Müller-Wenk（1978）提出生态会计、Braunschweig（1982）首次发展，再围绕 1984 年瑞士包装生态平衡的评价需求，Ahbe、Braunschweig 与 Müller-Wenk（1990，BUWAL 第 133 号报告）最终推导出以“当前流／临界流”为基础的生态稀缺法生态点数公式；同期瑞典也发展出涵盖六项评价维度的环境优先策略指数（EPS，Ryding 1991）。然而，CML 1992 明确指出，临界体积法、早期瑞士生态点数与瑞典 EPS 均把经验性的环境机制分类与含社会政治判断的价值评价压缩进同一计算步，而两类任务需要不同专业背景，因此提出将科学分类表征与价值评价分离。这些早期传统分别留下了质量平衡约束、系统边界与跨阶段视角、以及清单分项与综合汇总的张力——下文先展开系统范围与工具边界，而欧洲多国包装研究分歧如何与美国营销争议汇入国际标准，则留待本部末章《方法的标准化与制度化》集中剖析。",
+      "scope": "结合 CML 1992 与 BAFU 2021，解析欧洲临界体积法、瑞士 BUS→BUWAL→BAFU 生态稀缺法谱系、瑞典 EPS 与 CML 分类—评价分离逻辑，并自然承接下文系统范围一节与末章标准化讨论。",
+      "caveats": [
+        "临界体积法的公式表述与局限判断依据 CML 1992 第 3 章对当时主流变体（MAC／OVD）的剖析，不同早期报告采用的环境限值标准集可能存在局部差异；生态稀缺法的完整数学形式与后续更新见第五部《生态稀缺赋权》。"
+      ],
+      "evidenceIds": [
+        "ev-w2-1-1-cml1992-european-lineage-and-cv",
+        "ev-w2-1-1-bafu2021-swiss-lineage"
+      ],
+      "premiseIds": [
+        "cl-w2-1-1-transatlantic-repa-and-ecobalance"
+      ],
+      "conceptIds": [],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-w2-1-1-cml1992-european-lineage-and-cv",
+          "relation": "supports",
+          "rationale": "直接依据 CML 1992 第 3 章对临界体积法（MAC/OVD）、瑞士生态点数与瑞典 EPS 合并分类评价的剖析，以及第 0 章对五项欧洲牛奶包装研究结论冲突的记录。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-bafu2021-swiss-lineage",
+          "relation": "supports",
+          "rationale": "直接依据 BAFU 2021 §3.2 对 Müller-Wenk（1978）、Braunschweig（1982）、1984 包装生态平衡至 Ahbe 等（1990）生态稀缺法谱系的官方追溯。"
+        }
+      ]
+    },
+    {
+      "id": "cl-w2-1-1-complementary-environmental-toolbox",
+      "kind": "interpretation",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "承认生命周期视角能捕捉跨阶段负担转移，并不意味着它应当取代所有其他环境评估工具。恰恰相反，正因为生命周期评价为覆盖整条供应链而不得不压缩时间和空间细节，它在环境管理工具箱中必须与其他工具各司其职。UNEP（1996，第 3 页与第 5 章）与 CML 2001 Part 1（§2.5）清晰划出了工具边界：若决策关注的是某座新建装置在具体选址上的周边生态与社区扰动，核心工具是环境影响评价（EIA，见 UNEP 1996）；若关注的是特定排放源在厂址级局地浓度与受体暴露下是否触及健康或生态安全阈值，须依托风险评价（RA，见 UNEP 1996 与 CML 2001）；若某种产品争议高度集中于单一主导物质（例如充电电池中的镉或洗涤剂中的磷酸盐）并需兼顾市场流通机制，物质流分析（SFA，见 CML 2001）往往比产品级 LCA 更能直击要害，而经济与社会维度则须结合生命周期成本（LCC）等工具补充。生命周期评价的不可替代之处，在于把分散在不同地点与环节的排放重新系回“同一项社会服务”之上；把它当成万能许可工具，或用单厂达标来否定全链条权衡，都会错用工具。",
+      "scope": "结合 UNEP 1996 与 CML 2001 Part 1 §2.5，严格区分各自原始出处，界定 LCA 与 EIA、RA、SFA、LCC 等互补环境分析工具的适用分工。",
+      "caveats": [
+        "空间精细化 LCIA 与动态 LCA 已部分缩小早期指南所述的时空简化差距，但常规产品 LCA 仍不等同于厂址级安全许可评估或单物质市场流追踪。"
+      ],
+      "evidenceIds": [
+        "ev-w2-1-1-cml2001-shifting-and-toolbox",
+        "ev-book-cml2001-limits",
+        "ev-book-unep1996-intro",
+        "ev-w2-1-1-unep1996-shifting-and-cooker"
+      ],
+      "premiseIds": [
+        "cl-book-integrative-abstraction"
+      ],
+      "conceptIds": [],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-w2-1-1-cml2001-shifting-and-toolbox",
+          "relation": "supports",
+          "rationale": "直接依据 CML 2001 Part 1 §2.5 关于 LCA 与风险评价（RA）及单一主导物质流分析（SFA，镉电池与含磷洗涤剂例）互补关系的论述。"
+        },
+        {
+          "evidenceId": "ev-book-unep1996-intro",
+          "relation": "supports",
+          "rationale": "依据 UNEP 1996 第 3 页对 EIA（新建装置）、RA（特定装置污染物影响）与 LCA（产品或功能全周期）对象分工的界定。"
+        },
+        {
+          "evidenceId": "ev-book-cml2001-limits",
+          "relation": "context",
+          "rationale": "衔接 CML 2001 §§2.4–2.5 关于综合广度伴随简化及潜在影响定位的前提。"
+        },
+        {
+          "evidenceId": "ev-w2-1-1-unep1996-shifting-and-cooker",
+          "relation": "supports",
+          "rationale": "依据 UNEP 1996 第 3 页与第 5 章（pp. 37–38）关于 EIA 与 RA 针对新建装置与局地浓度／受体评估的分工界定。"
+        }
+      ]
+    },
+    {
+      "id": "cl-w2-1-1-std-european-divergence-bridge",
+      "kind": "source-statement",
+      "status": "reviewed",
+      "reviewKind": "agent-source-check",
+      "reviewedAt": "2026-12-02",
+      "text": "推动 1990 年代标准化的可比性危机并非美国独有，而是大西洋两岸同步共振的结果。1980 年代欧洲围绕包装开展了大量生态平衡研究，CML 1992《背景》卷第 0 章对照针对同一牛奶包装完成的五项欧洲研究（瑞士 BUS 1984、德国 Franke 1984、瑞典 Lundholm 与 Sundström 1985、荷兰 Mekel 等 1990 及 Tillman 等 1991）后指出，由于各国电力生产数据（例如瑞典与德国电力结构）及大量未明言的方法选择各异，不同研究竟然各自推举出不同的“最优包装”。这一跨国包装研究撞车凸显了方法协调的紧迫性，并与 CML 1992 基于专业分工提出的“超越临界体积法与早期生态点数、分离科学分类与价值评价”的革新一道，同上文所述的美国市场声明争议跨洋汇合，共同把方法统一推上 SETAC 与 ISO 的国际舞台。",
+      "scope": "由本章独占“欧洲五项牛奶包装研究分歧→方法协调”的完整论证，严格依据 CML 1992 第 0 章与第 3 章衔接上段美国营销危机与下文 SETAC/ISO 标准化进程。",
+      "caveats": [
+        "五项早期欧洲牛奶包装研究此处依据 CML 1992《背景》卷第 0 章的综合对照记述，原报告全文未逐册入藏本仓。"
+      ],
+      "evidenceIds": [
+        "ev-w2-1-1-cml1992-european-lineage-and-cv",
+        "ev-std34-epa1993-history-crisis"
+      ],
+      "premiseIds": [
+        "cl-std34-crisis-and-early-push",
+        "cl-w2-1-1-swiss-critical-volumes-to-impact-split"
+      ],
+      "conceptIds": [
+        "cn-lca-institutionalization"
+      ],
+      "evidenceLinks": [
+        {
+          "evidenceId": "ev-w2-1-1-cml1992-european-lineage-and-cv",
+          "relation": "supports",
+          "rationale": "依据 CML 1992 第 0 章对五项欧洲牛奶包装研究结论冲突及隐含假设差异的原始记录。"
+        },
+        {
+          "evidenceId": "ev-std34-epa1993-history-crisis",
+          "relation": "context",
+          "rationale": "衔接美国 REPA 营销争议与欧共体 85/339/EEC 指令的跨洋并行背景。"
+        }
+      ]
     }
   ],
   "concepts": [
