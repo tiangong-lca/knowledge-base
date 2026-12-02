@@ -13,8 +13,8 @@ checkPaths:
   - "content/**"
   - "knowledge/**"
   - "releases/**"
-lastReviewedAt: 2026-12-02
-lastReviewedCommit: 8f64c1af1264b5320e91eacd5a0a74369c803907
+lastReviewedAt: 2026-12-03
+lastReviewedCommit: 76657e4bcc764f22fdec7f9dd4e59409a2150bae
 ---
 
 # Editorial and living review protocol
