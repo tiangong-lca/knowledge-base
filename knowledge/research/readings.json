@@ -39025,6 +39025,370 @@
       "sourceKeys": [
         "brightway2-calc-4.2.0"
       ]
+    },
+    {
+      "id": "rd-w2-1-3-fantke-2021-usetox-nearfield",
+      "workId": "work-w2-1-3-fantke-2021-usetox-nearfield",
+      "title": "Exposure and Toxicity Characterization of Chemical Emissions and Chemicals in Products: Global Recommendations and Implementation in USEtox",
+      "version": "Int J Life Cycle Assess 26(5):899–915 (2021), PMCID PMC8208704",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8208704/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "消费品使用阶段的近场暴露如何与经典远场排放并入同一 USEtox 矩阵，以及其定量规模能否主导全生命周期人体毒性？",
+      "argumentSummary": "Fantke 等（2021）在 CF = SF · DRF · TF(cum) 中统一排放摄入分数 iF 与产品摄入分数 PiF，对非致癌终点采用 WHO 概率 ED10 剂量—反应框架并在严重度加权中区分致癌、发育／生殖非致癌与其他非致癌三类；1 kg 熟白米（CN、IN、US/CH）算例显示包装化学物近场暴露健康影响得分达 2×10⁻⁶（IN）至 3×10⁻⁵ DALY（CN），在印度情景约为摇篮到大门排放得分（5×10⁻⁸–2×10⁻⁷ DALY）的 10 倍，最大差异（中国情景）超过 100 倍（逾两个数量级）。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-3-fantke-2021-xml",
+          "mediaType": "application/xml",
+          "sha256": "270b82c9d41541c0021db8388e9b0aabe2acb6e31cd5570c88c24c257f784f6c",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8208704&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-3-fantke-2021-matrix-and-rice",
+          "artifactId": "art-w2-1-3-fantke-2021-xml",
+          "locator": "Integrated near-field and far-field fate and exposure assessment (Eq. 1); Human toxicity dose-response framework (Eqs. 24–28); Human health effect severity; Case study on rice production and consumption; Conclusions and next steps",
+          "topics": [
+            "USEtox",
+            "近场暴露",
+            "产品摄入分数 PiF",
+            "概率剂量—反应",
+            "熟白米包装算例"
+          ],
+          "limits": [
+            "电子补充材料表 S9–S10 未单独核查；案例为示范性 6 种包装化学物与 115 种排放有机物。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 全文核读与 SHA-256 校验。",
+        "methodologicalScope": "联合国环境署生命周期倡议工作组共识推荐与 USEtox 实施文献。",
+        "independence": "跨学界、监管与公共卫生机构专家共识文件。",
+        "limitations": [
+          "依赖产品化学组分前景数据，低剂量与路径外推仍伴高不确定度。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "PubMed Central 公开作者手稿（文本挖掘与合理使用评述）；本仓仅保留原创释义与定位。",
+      "unread": [
+        "电子补充材料 ESM Figures S5–S7 与 Tables S9–S10。"
+      ],
+      "sourceKeys": [
+        "Fantke-2021-USEtox"
+      ]
+    },
+    {
+      "id": "rd-w2-1-3-nemecek-2022-olca-pest",
+      "workId": "work-w2-1-3-nemecek-2022-olca-pest",
+      "title": "Operationalising emission and toxicity modelling of pesticides in LCA: the OLCA-Pest project contribution",
+      "version": "Int J Life Cycle Assess 27:527–542 (2022), 16-page OA PDF",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11367-022-02048-7.pdf",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "农田农药在清单与影响评价之间如何分工才既能反映施药飘移与作物残留又不与 USEtox 重复扣减长期降解？",
+      "argumentSummary": "OLCA-Pest 以 PestLCI Consensus 算质量守恒初始分配（含新增 13 项作物表面子区室）、dynamiCROP 算食用作物采收时残留人体毒性、下游食品供应链单元过程清单记账加工／储存／清洗削减、USEtox 专司环境多介质归趋与降解，替代 100% 计入农业土壤与固定 90%/9%/1% 简化，并明确列出混合交互、代谢物、助剂、捕食性鸟类、传粉昆虫与无机农药二次排放／生物防治等未解盲区。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-3-nemecek-2022-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "654afa8310260ca0c1ede8cb0372705fef5e6e4ca52ac2d53baf626137d84eb3",
+          "resolvedUrl": "https://link.springer.com/content/pdf/10.1007/s11367-022-02048-7.pdf",
+          "pageCount": 16
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-3-nemecek-2022-interface-and-gaps",
+          "artifactId": "art-w2-1-3-nemecek-2022-pdf",
+          "locator": "pp. 528–530, 532–540 (Fig. 1, Tables 1–2 & 4, Figs. 4–7 & 9, §§5.2, 6.1–6.2)",
+          "pdfIndices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "topics": [
+            "OLCA-Pest",
+            "PestLCI Consensus",
+            "dynamiCROP",
+            "缓冲带灵敏度",
+            "混合毒性与代谢物缺口"
+          ],
+          "limits": [
+            "Online Resource ESM_1.pdf 与 ESM_2.xlsx 完整默认参数表未单独核读。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "16 页 Springer 开放获取 PDF 逐页核读与 SHA-256 校验。",
+        "methodologicalScope": "农食 LCA 农药排放与毒性接口共识方案。",
+        "independence": "多国农业与 LCA 研究机构联合项目报告。",
+        "limitations": [
+          "二次排放、作物表面生态毒性因子及多种非靶标生物尚未在主流软件中常规化落地。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "ESM_1.pdf 与 ESM_2.xlsx 完整情景参数矩阵。"
+      ],
+      "sourceKeys": [
+        "Nemecek-2022-OLCA-Pest"
+      ]
+    },
+    {
+      "id": "rd-w2-1-3-holmquist-2020-pfas-lcia",
+      "workId": "work-w2-1-3-holmquist-2020-pfas-lcia",
+      "title": "An (Eco)Toxicity Life Cycle Impact Assessment Framework for Per- And Polyfluoroalkyl Substances",
+      "version": "Environ Sci Technol 54(10):6224–6234 (2020), PMCID PMC7304862, PMID 32364377",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7304862/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "PFAS 的前体转化链、两亲／阴离子特性、缺失地下水区室与流行病学毒理阈值如何冲击经典 USEtox 架构？",
+      "argumentSummary": "Holmquist 等（2020）通过两步前体转化表（非聚合物 60% 摩尔产率，侧链聚合物降解率 0–100%、基准 50% 再乘 60% 末端转化率对应 0–60% 总摩尔产率）和去 Kow 改造的 USEtox 2.1（Koc、实测 LCF、海洋生态毒性）表征 PFOA、PFHxA 与 PFBS，揭示 USEtox 缺失地下水区室并把土壤淋溶视为消失会使近 50% 的 PFOA 排放因土壤淋溶而移出评价边界，且基于“等内暴露浓度下毒效相当”假设由 PFOA 流行病学数据外推的非致癌效应因子（高出中位数 4 个数量级）可使含氟手术巾非致癌影响翻转为覆膜对照品的逾 800 倍。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-3-holmquist-2020-xml",
+          "mediaType": "application/xml",
+          "sha256": "d7bf11526c2895bdb6ac6edc745924ca9812988936e3513ae1a9ef2982d4a3fb",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7304862&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-3-holmquist-2020-pfas-framework",
+          "artifactId": "art-w2-1-3-holmquist-2020-xml",
+          "locator": "Introduction; Methods (§§2.1–2.4, Table 1); Results and Discussion (§§3.1–3.4)",
+          "topics": [
+            "PFAS",
+            "前体转化分数",
+            "去 Kow 改造",
+            "海洋生态毒性",
+            "地下水缺口与流行病学效应因子"
+          ],
+          "limits": [
+            "Supporting Information PDF（Table S14 等完整数值表）未单独核读。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 全文核读与 SHA-256 校验。",
+        "methodologicalScope": "同行评审 ES&T 高持久两亲化学品 LCIA 适配框架。",
+        "independence": "瑞典、丹麦与瑞士多机构联合方法研究。",
+        "limitations": [
+          "仅对三种代表末端 PFAA 给出完整因子，且参数加模型合计不确定度至少 4 个数量级。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "ACS AuthorChoice CC BY；本仓仅保留原创释义与定位。",
+      "unread": [
+        "Supporting Information Sections S3–S12 与 Table S14 完整因子表。"
+      ],
+      "sourceKeys": [
+        "Holmquist-2020-PFAS"
+      ]
+    },
+    {
+      "id": "rd-w2-1-3-vandergiesen-2020-exante-lca",
+      "workId": "work-w2-1-3-vandergiesen-2020-exante-lca",
+      "title": "A critical view on the current application of LCA for new technologies and recommendations for improved practice",
+      "version": "J Clean Prod 259:120904 (2020), 12-page OA PDF",
+      "url": "https://scholarlypublications.universiteitleiden.nl/download/1887/123106/1?col=81522199420002711",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "事前 LCA 面临哪些超越常规放大计算的成熟度滞后、LCIA 缺口与深层不确定度挑战？",
+      "argumentSummary": "van der Giesen 等（2020）论证新技术从专利到上市可长达 25 年，须以制造就绪度 MRL 弥补 TRL 不足并正视千瓦到吉瓦级非线性缩放；现有化工放大启发式依赖既有技术经验，LCIA 对纳米材料等新物质存在表征滞后；在后常态“未知之未知”下，作者主张事前 LCA 应由实证主义裁决转向建构主义跨学科研发对话。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-3-vandergiesen-2020-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "a4e508cc944e6dc2d91ac9156e9cb77f4bac201c73ef153b3bd19047eb972675",
+          "resolvedUrl": "https://scholarlypublications.universiteitleiden.nl/download/1887/123106/1?col=81522199420002711",
+          "pageCount": 12
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-3-vandergiesen-2020-mrl-uncertainty",
+          "artifactId": "art-w2-1-3-vandergiesen-2020-pdf",
+          "locator": "pp. 1–10 (§§1–5, Table 1, Fig. 1, §3.4, §4.2, §4.4, §5)",
+          "pdfIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "topics": [
+            "事前 LCA",
+            "MRL 与 TRL",
+            "非线性放大",
+            "新兴材料 LCIA 缺口",
+            "后常态科学与建构主义"
+          ],
+          "limits": [
+            "属方法论评述与建议框架，不含新建定量案例数据库。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "12 页莱顿大学机构库公开 PDF 逐页核读与 SHA-256 校验。",
+        "methodologicalScope": "CML 莱顿学派关于新兴技术事前 LCA 的代表性批判综述。",
+        "independence": "高校学术综述，独立于特定新兴技术利益方。",
+        "limitations": [
+          "未覆盖 2020 年以后 premise 等 IAM 耦合软件的最新生态进展。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY-NC-ND 4.0 开放获取；本仓仅保留原创分析释义与定位。",
+      "unread": [
+        "参考文献中引用的部分早期案例原文。"
+      ],
+      "sourceKeys": [
+        "vanDerGiesen-2020-ExAnte"
+      ]
+    },
+    {
+      "id": "rd-w2-1-3-vanderhulst-2025-learning-curves",
+      "workId": "work-w2-1-3-vanderhulst-2025-learning-curves",
+      "title": "Learning Curves in Prospective Life Cycle Assessment",
+      "version": "Environ Sci Technol 59(31):16501–16512 (2025), PMCID PMC12355957 (2026 correction PMC12825153 verified)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12355957/",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "如何把前景过程级赖特定律学习曲线与背景 IAM 脱碳情景耦合在同一技术矩阵中，其杠杆分配与适用边界如何？",
+      "argumentSummary": "van der Hulst 等（2025）分块构建 A(t)，在中国单晶硅 PERC 光伏算例中得出 1,000 次蒙特卡洛均值由 2020 年 0.474 降至 2050 年 SSP2-base 0.314（均值降约 34%）与 SSP2-RCP1.9 0.093 kg CO₂e/Wp，独立确定性 OAT 灵敏度呈现非加和反转（SSP2-base 前景 28%／全背景 12%／联合 36%，SSP2-RCP1.9 前景 35%／全背景 75%／联合 80%），并指出非致癌毒性中铜采矿未来变化静态缺口、33.7% 物理极限、2034 年新型硅电池替代、A(t,fb) 双轨叙事不一致与前沿叠层电池缺历史数据的限制。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-3-vanderhulst-2025-xml",
+          "mediaType": "application/xml",
+          "sha256": "2ec9e368acde808b7b2a8cecfbb2a6e17e92492a60b5563cbbe77c5a09a287cd",
+          "resolvedUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12355957&retmode=xml"
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-3-vanderhulst-2025-pv-learning",
+          "artifactId": "art-w2-1-3-vanderhulst-2025-xml",
+          "locator": "Methods; Results (Phases I–IV); Discussion (Uncertainties, Challenges and Limitations); plus PMC12825153 URL correction",
+          "topics": [
+            "过程级学习曲线",
+            "赖特定律",
+            "分块时间解析矩阵",
+            "光伏 OAT 分解",
+            "肖克利—奎伊瑟极限"
+          ],
+          "limits": [
+            "Supporting Information 全部 11 条学习曲线回归参数表与非气候图件未单独核读。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "PubMed Central JATS XML 全文核读、SHA-256 校验，并核验 2026 年更正（PMC12825153）。",
+        "methodologicalScope": "首个系统将前景过程级环境学习曲线与 premise/IMAGE 背景情景结合的前瞻 LCA 方法与实证。",
+        "independence": "Radboud 大学团队同行评审开放获取研究。",
+        "limitations": [
+          "不含 BOS（约占 25% 温室气体足迹），单因素学习曲线未拆分规模经济与研发投入。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "Supporting Information Sections 1–2 与 Figshare 完整代码包。"
+      ],
+      "sourceKeys": [
+        "vanDerHulst-2025-LearningCurves"
+      ]
+    },
+    {
+      "id": "rd-w2-1-3-vandermeide-2026-premise-analysis",
+      "workId": "work-w2-1-3-vandermeide-2026-premise-analysis",
+      "title": "An analysis of the effects of changes in Premise databases on the environmental impacts of key products",
+      "version": "Int J Life Cycle Assess 31:144 (2026), 13-page OA PDF",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11367-026-02712-2.pdf",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "Premise 生成的 IAM 耦合背景数据库在主要工业产品和 16 项影响类别上究竟带来多大变动，以及会触发哪些跨类别负担转移？",
+      "argumentSummary": "van der Meide 等（2026）基于 Premise v2.2.9 + ecoinvent v3.10.1 + IMAGE 检验 9 项全球工业产品与 16 项 EF 3.1 类别，揭示 2050 Base 气候降幅至多 15%、热力蒸汽几乎不变、生物源碳吸收负值与 CCS 使 RCP2.6 电力气候影响由 2020 年的约 15% 压至约 1%，而电力金属矿产资源上升 62%／185%、跨全部 9 类产品的电离辐射极值分化为 Base 最多降 56% 至 RCP2.6 最多升 151%，淡水生态毒性等四类平均变幅最小（3%–19%）。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-3-vandermeide-2026-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "c00ceda26ca9980b3606fbf8fbdfa0fa300f3a7e7f00ba5fbc8443eca0fbc1ab",
+          "resolvedUrl": "https://link.springer.com/content/pdf/10.1007/s11367-026-02712-2.pdf",
+          "pageCount": 13
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-3-vandermeide-2026-premise-audit",
+          "artifactId": "art-w2-1-3-vandermeide-2026-pdf",
+          "locator": "pp. 3–6 (§§2.1–2.6, Table 1, Fig. 2), pp. 6–9 (§§3.1–3.4, Figs. 2–4), pp. 10–11 (§§4.1–4.2)",
+          "pdfIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "topics": [
+            "Premise",
+            "ecoinvent 3.10.1",
+            "IMAGE 情景",
+            "生物碳与 CCS",
+            "非气候负担转移"
+          ],
+          "limits": [
+            "SI 1.1–1.2 全部数值矩阵未单独核读；未涵盖农产品功能单位。"
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "13 页 Springer 开放获取 PDF 逐页核读与 SHA-256 校验。",
+        "methodologicalScope": "针对主流前瞻背景工具 Premise 的系统实证透明度审计。",
+        "independence": "莱顿大学团队独立评估 Premise 2.2.9 数据库输出行为。",
+        "limitations": [
+          "结论绑定 Premise v2.2.9、IMAGE 与 ecoinvent v3.10.1 截断模型快照。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "CC BY 4.0 开放获取；本仓仅保留原创释义与定位。",
+      "unread": [
+        "SI 1.1–1.2 附表与作者代码仓库。"
+      ],
+      "sourceKeys": [
+        "vanDerMeide-2026-Premise"
+      ]
     }
   ],
   "gaps": [

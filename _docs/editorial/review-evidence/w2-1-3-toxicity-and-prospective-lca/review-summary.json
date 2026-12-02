@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "unitId": "w2-1-3-toxicity-and-prospective-lca",
+  "task": "#384",
+  "date": "2026-12-02",
+  "baseCommit": "da52b9c2fda719cd52048fad16d68791f8205057",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "summary": "Wave 2 Stage 1 Package 3 (W2-1.3): Deepened /docs/book/usetox-pathways-and-boundaries (new section 3 and Table 4) and /docs/book/future-technology-and-context (integrated into sections 1-2 with new Table 1 and renumbered Table 2) in both ZH and EN using 6 verified open-access primary sources (Fantke et al. 2021 PMC8208704, Nemecek et al. 2022 OLCA-Pest, Holmquist et al. 2020 PMC7304862, van der Giesen et al. 2020 J. Cleaner Prod. 259:120904, van der Hulst et al. 2025 PMC12355957 with 2026 correction PMC12825153 verified, and van der Meide et al. 2026 Int J LCA 31:144), 6 verified evidence records, and 6 reviewed bilingual claims with matched EN caveats, synchronized numbering, alignment, research registers, and reversible revision manifest.",
+  "independentReviews": [
+    {
+      "reviewer": "Internal Primary-Source Auditor (read-only research subagent 1894ed52)",
+      "date": "2026-12-02",
+      "verdict": "NEEDS REVISION -> RESOLVED (0 Blocking, 4 Major, 4 Minor)",
+      "disposition": "Accepted and resolved all 8 findings: added omitted PDF page 6 (pdfIdx 5: Fig. 2, §2.6.2, §3.1 start) in van der Meide et al. (2026) and omitted PDF page 3 (pdfIdx 2: Table 1, §3.2) in van der Giesen et al. (2020); restored scenario-specific upper-bound framing in ZH Fantke rice-packaging comparison; eliminated the forward premise from cl-w2-1-3-pfas-transformation-and-blindspots to cl-usetox-missing-data-model-zero (replaced with earlier cl-tox123-speciation-and-proxies); disambiguated Holmquist polymer degradation (0-100%) vs. overall molar PFAA yield (0-60%), attributed >95th percentile specifically to epidemiological CFs, removed sign-verb redundancy, restored premise_gwp spelling, updated Fantke Eqs. 24-28 locator, and included Nemecek p. 538 (pdfIdx 11)."
+    }
+  ],
+  "thirdPartyReviews": [
+    {
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "accessMode": "完全权限 (read-only discipline verified by SHA-256 manifest)",
+      "date": "2026-12-02",
+      "sessionIsolated": true,
+      "round1ManifestSha256": "586bea1e3b179acbb10562c69a7841e10486e9bc118a174ace286eea58315f2b",
+      "round1ManifestMatched": true,
+      "remediationManifestSha256": "ae2612f338dcf91b1e9f8071a9bc9702b32dcc2b2dee3a88a99f2e66697e751c",
+      "remediationManifestMatched": true,
+      "initialVerdict": "NEEDS REVISION (3 Blocking, 8 Major, 10 Minor)",
+      "remediationVerdict": "PASS WITH MINOR (9/9 objective criteria PASS in verified fresh blank session, 0 new Blocking defects)",
+      "disposition": "Accepted and resolved all 3 Blocking, 8 Major, and 10 Minor findings: (B1) reconciled Fantke rice-packaging comparison (~10-fold in India vs. >100-fold in China) and removed self-contradictory EN 'by up to over'; (B2) explicitly separated van der Hulst 1,000-draw Monte Carlo means (0.474 -> 0.314, ~34% cut) from separate deterministic OAT runs (28%/12%/36% and 35%/75%/80%); (B3) added complete meaning-aligned caveats to all 6 new EN claims in knowledge/editions/en/claims.json; revised Table 4 header to 'classical far-field setup (USEtox and legacy inventories)', clarified PFAS soil-leaching removal and unambiguous '升至近 4 倍', attributed ionizing-radiation extrema to Base vs. RCP2.6 across all 9 products, replaced '极小' with '最小平均变幅 (3%-19%)', qualified non-food CF=0 as a boundary convention, added '捕食性鸟类' to ZH, added section-3 and Table-1 narrative bridges, added CF=SF·DRF·TF(cum) symbol legend, and resolved all ZH wording and residual minor notes."
+    },
+    {
+      "app": "ChatGPT.app (Codex mode)",
+      "model": "GPT-6.2 Astra High",
+      "accessMode": "Full access on local computer (read-only discipline verified by SHA-256 manifest)",
+      "date": "2026-12-02",
+      "sessionIsolated": true,
+      "round1ManifestSha256": "586bea1e3b179acbb10562c69a7841e10486e9bc118a174ace286eea58315f2b",
+      "round1ManifestMatched": true,
+      "remediationManifestSha256": "ae2612f338dcf91b1e9f8071a9bc9702b32dcc2b2dee3a88a99f2e66697e751c",
+      "remediationManifestMatched": true,
+      "initialVerdict": "NEEDS REVISION (4 Blocking, 4 Major, 2 Minor)",
+      "remediationVerdict": "Template D verified 0 new Blocking findings (with 4 residual micro-polish notes subsequently applied and re-verified via full test/build suite)",
+      "disposition": "Accepted and resolved all 4 Blocking, 4 Major, 2 Minor, and all 4 Template D micro-polish items: fixed rice-packaging DALY human-health impact score framing and split WHO non-cancer ED10 slope from three-class severity weighting; separated two-step PFAS polymer degradation (0-100%, 50% basic) from 60% precursor conversion (0-60% molar yield), restored PFOA-to-PFHxA equal-internal-concentration potency assumption and uncertainty-overlap phrasing, and clarified nearly 50% of a PFOA emission removed via soil leaching; replaced 'unmodeled copper mining' with copper mining included while future copper emissions are held constant, and attributed the 75% OAT reduction to updating the full background system (with electricity decarbonization largest driver); restricted dynamiCROP to harvested-crop residues with downstream storage/washing/processing losses in food-chain unit-process inventories, and narrowed the inorganic-pesticide gap to secondary emissions and environmental reaction kinetics; aligned ex-ante scale+time wording and prospective IAM phrasing in Table 2; clarified ionizing-radiation extrema across all 9 products; and replaced 'flattering novel routes on paper' with neutral understatement phrasing while attributing constructivist framing directly to van der Giesen et al."
+    }
+  ],
+  "verification": {
+    "typecheck": "pass",
+    "buildAndExport": "pass (134/134 static routes, 1276 claims, byte-identical asset:reader-css)",
+    "checkpointHistory": "pass (checkpoint-2026-11-21, gitVerified=true)",
+    "bilingualParity": "pass (0 errors, 0 parity exceptions)",
+    "unitAndIntegrationTests": "pass (842/842)"
+  }
+}
