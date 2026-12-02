@@ -16,8 +16,8 @@ checkPaths:
   - "scripts/**"
   - "package.json"
   - ".github/**"
-lastReviewedAt: 2026-11-29
-lastReviewedCommit: 91735122ebb7ac564de517d6e232e0cde3dff65e
+lastReviewedAt: 2026-12-02
+lastReviewedCommit: fe1cabb55b3bbde0da8748abe7de88768227473d
 ---
 
 # Publication architecture

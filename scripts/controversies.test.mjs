@@ -8,6 +8,9 @@ import { validateReaderText } from './reader-surface.mjs';
 const controversies = JSON.parse(
   readFileSync(new URL('../config/editions/controversies.json', import.meta.url), 'utf8'),
 );
+const catalog = JSON.parse(
+  readFileSync(new URL('../knowledge/catalog.json', import.meta.url), 'utf8'),
+);
 
 test('config/editions/controversies.json maintains bilingual parity and Clean Public Delivery prose', () => {
   assert.equal(controversies.schemaVersion, 1);
@@ -68,9 +71,16 @@ test('rendered /zh/controversies/ and /en/controversies/ surfaces, switcher path
     assert.ok(html.includes('/zh/controversies/'), `missing /zh/controversies/ in publishedPaths/HTML on /${lang}/controversies/`);
     assert.ok(html.includes('/en/controversies/'), `missing /en/controversies/ in publishedPaths/HTML on /${lang}/controversies/`);
 
-    // Verify exact rendered list item counts across all parts + companion (135 qualified + 745 caveated = 880 list items)
+    // Verify exact rendered list item counts across all parts + companion match live catalog reviewed qualifies + caveated totals
+    const reviewedClaims = catalog.claims.filter((c) => c.status === 'reviewed');
+    const expectedQualifies = reviewedClaims.filter((c) =>
+      (c.evidenceLinks ?? []).some((link) => link.relation === 'qualifies'),
+    ).length;
+    const expectedCaveats = reviewedClaims.filter((c) => (c.caveats ?? []).length > 0).length;
+    const expectedTotal = expectedQualifies + expectedCaveats;
+    assert.ok(expectedTotal >= 880, `expected at least 880 bounded claim items, got ${expectedTotal}`);
     const noteItems = doc.querySelectorAll('#part-boundaries details ul li');
-    assert.equal(noteItems.length, 880, `expected 880 total qualified+caveated items on /${lang}/controversies/, got ${noteItems.length}`);
+    assert.equal(noteItems.length, expectedTotal, `expected ${expectedTotal} total qualified+caveated items on /${lang}/controversies/, got ${noteItems.length}`);
   }
 
   // Legacy redirect, sitemap, llms.txt, and search indices

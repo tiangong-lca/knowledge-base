@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-12-02",
   "readings": [
     {
       "id": "rd-cml-2001-part1",
@@ -38715,6 +38715,68 @@
         }
       ],
       "rights": "国家标准公开元数据页；页面明文声明该标准采标涉及 ISO/IEC 版权保护、暂不提供在线阅读服务，本书仅记录公开元数据而未检阅标准正文。"
+    },
+    {
+      "id": "rd-w2-1-1-ayres-1989-iiasa",
+      "workId": "work-w2-1-1-ayres-1989-iiasa",
+      "title": "Industrial Metabolism, the Environment, and Application of Materials-Balance Principles for Selected Chemicals",
+      "version": "IIASA Research Report RR-89-11, October 1989 (124-page PDF)",
+      "url": "https://pure.iiasa.ac.at/id/eprint/3221/1/RR-89-011.pdf",
+      "accessedAt": "2026-12-02",
+      "readAt": "2026-12-02",
+      "readingStatus": "selected-passages",
+      "question": "工业代谢与物理质量守恒如何为全链条环境核算提供物理底座，并揭示厂界末端监测的漏账问题？",
+      "argumentSummary": "Ayres 在第 1 章（§§1.1–1.2、1.4–1.5）用生物代谢演化类比工业燃烧与碳热还原的线性排废结构，据 1960—1975 年统计指出美国经济人均年采掘活性物质逾 10 吨且多在短期内成为耗散残余物，并以 1973 年每生产 100 千克铝消耗 2.1 千克冰晶石与 3 千克氟化铝（炼铝业氟消费约占当年氢氟酸已知产量 40%）的质量平衡表明，系统输入推算的氟排放约为当时美国环保署现场实测估算值的两倍。",
+      "artifacts": [
+        {
+          "id": "art-w2-1-1-ayres-1989-pdf",
+          "mediaType": "application/pdf",
+          "sha256": "17c297f87f330fe24d7a931332e64da1b3e6b0c72d67980cc09d6fa5c72d4f1c",
+          "resolvedUrl": "https://pure.iiasa.ac.at/id/eprint/3221/1/RR-89-011.pdf",
+          "pageCount": 124
+        }
+      ],
+      "passages": [
+        {
+          "id": "psg-w2-1-1-ayres-1989-ch1-metabolism",
+          "artifactId": "art-w2-1-1-ayres-1989-pdf",
+          "locator": "Chapter 1 §§1.1–1.2, 1.4–1.5",
+          "printedPages": "1–2, 8–10",
+          "topics": [
+            "工业代谢",
+            "质量守恒",
+            "耗散用途",
+            "炼铝业氟平衡"
+          ],
+          "limits": [
+            "第 2—5 章（溴、氯、硫、氮分元素案例）未逐页精读；炼铝业氟平衡属 1970—1980 年代美国历史统计例证。"
+          ],
+          "pdfIndices": [
+            6,
+            7,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "appraisal": {
+        "basis": "IIASA PURE 官方仓储公开研究报告 RR-89-11 原版 PDF 文本核读与 SHA-256 校验。",
+        "methodologicalScope": "工业生态学与物质流质量平衡的奠基性报告，用于阐明全链条核算的物理约束而非当代工艺基准。",
+        "independence": "独立于后续 LCA 指南（CML/UNEP/EPA），从热力学质量守恒与工业生态视角提供源流旁证。",
+        "limitations": [
+          "仅核读前言、目录与第 1 章工业代谢方法论，未审计第 2—5 章具体化学元素流量表。"
+        ],
+        "reviewKind": "agent-source-check",
+        "checkedAt": "2026-12-02"
+      },
+      "rights": "国际应用系统分析研究所（IIASA）研究报告保留原作版权；本仓仅记录原创中文／英文分析、定位索引与校验摘要。",
+      "unread": [
+        "第 2—5 章（溴、氯、硫、氮分元素流量核算）与第 6 章政策展望全文。"
+      ],
+      "sourceKeys": [
+        "IIASA-RR-89-11"
+      ]
     }
   ],
   "gaps": [
