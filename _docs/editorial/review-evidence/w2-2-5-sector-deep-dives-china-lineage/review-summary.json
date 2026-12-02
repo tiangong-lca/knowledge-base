@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "packageId": "W2-2.5",
+  "issue": "tiangong-lca/knowledge-base#394",
+  "targetRoute": "/docs/book/high-stakes-sector-deep-dives",
+  "reviewedAt": "2026-12-03",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "contextIsolation": {
+    "enforced": true,
+    "round1PrePostSha256Identical": true,
+    "round1ManifestSha256": "d4332b555c9584e51c9c213f7f00899e298faf26fa9608ded2ab0f13a309ad08",
+    "round2TemplateDPrePostSha256Identical": true,
+    "round2ManifestSha256": "4f0b2c8209533e9d850427adf4f48314a5774618c67cfb85ba98fa6a4ea94f40"
+  },
+  "channels": [
+    {
+      "channel": "internal-primary-source-auditor",
+      "agentConversationId": "893ce40c-101c-4ff8-813c-f2b5b73f910d",
+      "scope": "Direct verification of all 8 downloaded primary PDFs/XMLs (Husmann et al. 2024 HAL PDF, EU DG GROW D2.1 2023 PDF, de Vries-Gao 2025 PMC12827721 JATS XML, Schneider et al. 2025 arXiv:2502.01671v1 PDF, Zhou et al. 2024 Frontiers PDF, China MEE Announcement No. 3 of 2025 Attachments 1 & 2 PDFs, China 7-Ministry Notice No. 468 of 2025 PDF), SHA-256 digests, PDF page counts, 0-based pdfIndices, equations, disclosures, readingId/passageId bindings, rendered static HTML, and asset:reader-css integrity.",
+      "round1Verdict": "NEEDS REVISION (1 Blocking, 4 Major, 5 Minor)",
+      "resolution": "Resolved all 1 Blocking (10x Chinese AI water magnitude error 312.5-764.6 亿升 -> 3,125-7,646 亿升), 4 Major (EU D2.1 pdfIndices +9,21,41,57 & pp. 1-53 / PDF pp. 6-58; Husmann/Schneider/Zhou starting pdfIndices; de Vries-Gao 3.40 L/kWh 3-company U.S.-site weighted average vs. LBNL 4.52 L/kWh; 国家强制统筹 -> 国家统筹), and 5 Minor findings (timeline actor split, Google 2024 Environmental Report covering 2023 emissions, nuclear 5-stage fuel cycle in EN evidence, Ninth-Tenth Five-Year Plan span, 联系人/机构 8th module name, Patterns journal in Table 1) in Round 2."
+    },
+    {
+      "channel": "third-party-desktop-app-deepseek-harness",
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (3 Blocking, 4 Major, 7 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (6/6 items PASS; New Blocking findings: None; 2 minor archival-locator/internal-rationale notes deferred to Stage 4 W2-4.1; zero files modified)",
+      "keyContributions": [
+        "Independently caught the 10x Chinese AI water translation error (312.5-764.6 亿升 -> 3,125-7,646 亿升) and verified zero obsolete strings across the repository and rendered HTML.",
+        "Flagged missing historical evidence and premise bindings on cl-w2-2-5-china-east-asia-lineage-and-2025-rollout (remediated with 11 evidence links, 9 premiseIds, and Xie et al.'s 186/243 denominator) plus the 2025 timeline actor conflation between January's 3 issuers and December's 7 issuers.",
+        "Tightened EU DG GROW D2.1 precision (60 total vs. 24 new-building archetypes for 852.83/1,056.76; combined ~50-200 kg CO2e/m2 for B2/B4 + C1-C4; overall vs. individual upfront net-emitter balance; B1 storage-only mapping; removed legal-permanence and JRC-IDEES field-measurement overstatements) and corrected China No. 468 EN bilingual metadata from mandating to supporting."
+      ]
+    },
+    {
+      "channel": "third-party-desktop-app-chatgpt-codex",
+      "app": "ChatGPT.app (Codex mode, Location: This computer)",
+      "model": "GPT-6.2 Astra High",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (2 Blocking, 4 Major, 4 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (New Blocking findings: None; 826/826 internal links & 340/340 anchors resolved, zero ](, zero visible internal IDs; 4 secondary bibliography/issuing-office wording polish notes deferred to Stage 4 W2-4.1; zero files modified)",
+      "keyContributions": [
+        "Independently caught the 10x Chinese AI water translation error and identified that EU D2.1 per-m2 vs. per-capita comparison widens SFH's existing lead (>100% with near-zero overlap) rather than reversing typology rankings.",
+        "Clarified Schneider et al. TPU v6e causality (operational dominance persists at ~90% LB / 82% hourly / 75% MB; flipping to ~40% requires the hypothetical 90% local hourly 24/7 CFE clean-grid scenario) and Google's 2024 report covering 2023 corporate emissions vs. market-based ISO amortization.",
+        "Distinguished Zhou et al.'s proposed abatement-project eligibility criteria (1-to-1 scrubbers, DRE > 90%/60%) from general fab inventory accounting, separated LIME (late 1990s-2000s) from IDEA's 2010 launch, fixed 'three rulebooks' / '49 篇研究文献', and added clickable Chapter 40 -> Chapter 43 cross-links."
+      ]
+    }
+  ],
+  "deferredMinorPolishForStage4": [
+    "Align secondary English source-note phrasing in knowledge/editions/en/bibliography.json for EU D2.1 ('reversals' -> 'disparity widening'), Schneider (clean-grid scenario causality), and Zhou ('at most 27%').",
+    "Refine December 2025 No. 468 signatory phrasing in timeline summaries to specify the seven issuing ministry offices (办公厅/综合司) and align internal revision-file rationale wording.",
+    "Optionally add dedicated primary date locators for AIST IDEA's 2010 initial release and early LIME development."
+  ]
+}
