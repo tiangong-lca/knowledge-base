@@ -1,0 +1,32 @@
+---
+title: High-Stakes Sectors Where LCA Models Diverge
+description: When functional units, system boundaries, allocation, time horizons, electricity rules, and background datasets collide simultaneously, why do studies in the same industry diverge by multiples? This chapter dissects EV batteries and second life, whole-life building carbon under EN 15978, AI data centers and semiconductor fabs, and China and East Asia’s LCA institutional lineage through 2025 national electricity factors and factor-database guidelines.
+---
+
+## EV Batteries and Second Life: Fast-Growth Asymmetry, Multi-Life Allocation, and Resource Dissipation [#ev-batteries-and-second-life]
+
+<Prose ids="cl-w2-2-5-ev-battery-circularity-divergence" />
+
+## Whole-Life Building Carbon and Reference Study Periods: Structural Tensions Across EN 15978 Modules A–D [#whole-life-building-carbon]
+
+<Prose ids="cl-w2-2-5-buildings-whole-life-carbon-tensions" />
+
+## AI Compute, Accelerator Hardware, and Semiconductor Fabs: Operational Power and Water, Embodied Silicon, and F-Gases [#ai-compute-and-semiconductors]
+
+<Prose ids="cl-w2-2-5-ai-compute-hardware-and-fab-fgas" />
+
+## China and East-Asia LCA Institutional Lineage: From Standard Adoption to National Factor Databases and Mutual Recognition [#china-and-east-asia-lineage]
+
+<Prose ids="cl-w2-2-5-china-east-asia-lineage-and-2025-rollout cl-w2-2-5-sector-synthesis-bridge" />
+
+Table 1 summarizes the structural levers, verified quantitative swings, and disclosure blind spots driving LCA divergence across today’s highest-stakes sectors and East Asian data infrastructure.
+
+| Sector or Infrastructure Domain | Representative Primary Sources | Core Modeling Divergence Levers | Verified Magnitude or Reversal | Critical Boundaries & Blind Spots |
+| --- | --- | --- | --- | --- |
+| EV batteries & circular economy | Husmann et al. (2024; 49 studies + GBA/CFB-EV/PEFCR) | 30× production-to-EoL asymmetry under cut-off vs. CFF/avoided burdens; second-life allocation; dissipative resource metrics | Market grows 10×/decade; cut-off yields much higher impacts than avoided burdens; PEFCR/CFB-EV default A = 0.2 (metals), R1 = 0; CTI-LCIA flips sign across EoL cases | Second-life, V2G, and swapping lack rulebook consensus and battery-perspective LCAs; undocumented quality-ratio defaults; GBA/CFB-EV climate-only |
+| Whole-life building carbon | EU DG GROW D2.1 (Röck et al. 2023; 60 archetypes / 24 new, 50-yr RSP) | EN 15978 Modules A–D upfront lock-in; per-m² vs. per-capita FU; static −1/+1 biogenic; stock calibration | 24 new archetypes: 50-yr embodied mean 852.83 vs. operational 1,056.76 kg CO₂e/m²; per-capita SFH (~46 t) widens to >100% above MFH/OFF (~22 t) with little overlap; calibration shifts 1,612 to 576 Mt CO₂e | Static 50-yr grid/industry and no residential cooling; static −1/+1 omits long-term permanence risk; JRC-IDEES calibration excludes indirect power/heat |
+| AI accelerators & data centers | Schneider et al. (2025, Google 5 TPU gens); de Vries-Gao (2025, Patterns, PMC12827721) | Consumer-hardware proxies & TDP bias; location/hourly/market Scope 2 & 90% 24/7 CFE clean-grid scenario; indirect water scope | Proxies understate manufacturing 1.5×–4×; TDP overstates power 2×–6×; v6e operational share is ~90%/82%/75% across accounting rules and flips to ~40% in a hypothetical 90% 24/7 CFE grid; 2025 AI 32.6–79.7 Mt CO₂ & 312.5–764.6B L water; U.S. indirect water spans 0.68–11.98 L/kWh (17.6×) | 0 of 11 major AI buyers report AI-specific energy, carbon, or water; some disclosures omit indirect water; corporate Year-1 expensing diverges from ISO amortization |
+| Semiconductor fab process gases | Zhou, Li & Ong (2024, Frontiers in Energy Research) | Unverified destruction removal efficiency (DRE) & secondary CF₄ formation; IPCC 2019 Tier 2c & proposed 1-to-1 scrubber eligibility | Early 800 °C burn boxes hit ≤27% PFC destruction and formed CF₄; proposed abatement protocol sets DRE > 90% (FCs/NF₃) and > 60% (N₂O) eligibility with FTIR verification & SCADA/CIM | Restricted to fab process-gas abatement; explicitly excludes upstream chemicals, photomasks, packaging/testing, fab equipment, and wafer-fab electricity |
+| China & East-Asia background data governance | China MEE Announcement No. 3 (2025); 7-Ministry No. 468 (2025); Japan LIME/IDEA | Stage symmetry & CHP allocation in national grid factors; 8-module bilingual national factor database & mutual recognition | 2023 national electricity average 0.6205 kg CO₂e/kWh (coal 0.9440 to nuclear 0.0065; T&D excl. line losses 0.0036); 2027 preliminary / 2030 basic national database | Excludes cross-border power trade & non-fossil CHP heat; coal formula omits construction/decommissioning; No. 468 is a guideline awaiting unified coding standards |
+
+Core definitions and cross-references appear under <ConceptRef id="cn-epd-pcr" /> and <ConceptRef id="cn-policy-lca-instruments" />, connecting directly with [Standardization and Institutionalization](/en/docs/book/standardization-and-institutionalization/), [Environmental Damage Valuation](/en/docs/book/lime-preferences-and-damage-weights/), [Impact Assessment Localization](/en/docs/book/localization-evidence-and-denominators/), [Background Databases: Evolution and Methodological Differences](/en/docs/book/lca-database-landscape-and-history/), and [Life Cycle Results in Policy](/en/docs/book/lca-results-in-policy/). Continue to the closing chapter: [Revisable Judgment](/en/docs/book/revisable-judgment/).
