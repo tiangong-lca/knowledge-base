@@ -13,8 +13,8 @@ checkPaths:
   - "AGENTS.md"
   - ".docpact/config.yaml"
   - "_docs/**"
-lastReviewedAt: 2026-12-02
-lastReviewedCommit: b0d1766567f2942588518e6577161377cadf69cb
+lastReviewedAt: 2026-12-03
+lastReviewedCommit: 51b4548a905fab855d6113bbcfdcdf90c37ab422
 ---
 
 # Knowledge Base contributor contract
