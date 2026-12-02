@@ -1,6 +1,6 @@
 ---
 title: Functional Reference
-description: Define the service to be delivered first, then determine how much product each alternative requires and what basis process records are scaled against.
+description: Define the service to be delivered first, determine how much product each alternative requires and what basis process records scale against, and examine how durability, nutrition, and digital services tighten the coupling between functional units and system boundaries.
 ---
 
 ## Service Requirements [#service-requirements]
@@ -31,6 +31,18 @@ Detailed field definitions appear in the *Quantitative reference* section of <So
 | ecoinvent v3 Data Quality Guideline (2013, Ch. 3, §4.1.2, §§14.1–14.3) | Unit-process activity-level determining reference product (waste-treatment services recorded as negative reference products) | Intermediate products link by default to local markets via unit-process reference products | Does not prescribe study-level service-life rounding or positioning properties; leaves these to downstream studies | Provides activity-level data linkage only; does not by itself establish service equivalence |
 
 <Prose ids="cl-fr173-epistemic-limits" />
+
+## Durability, Multi-Dimensional Performance, and Non-Standard Functional Units [#durability-multi-dimensional-performance-and-non-standard-functional-units]
+
+<Prose ids="cl-w2-1-2-durability-repairability-reference cl-w2-1-2-nutritional-fu-inversions-and-breakdown cl-w2-1-2-ict-digital-fu-and-rebound" />
+
+**Table: Functional-Unit Distortion Mechanisms and Modeling Safeguards Across Three Non-Standard Product Domains**
+
+| Product Domain & Open-Access Source | Common Simplification Pitfall | Typical Distortion or Rank-Inversion Mechanism | Recommended Modeling Safeguards & Scope Boundaries |
+| --- | --- | --- | --- |
+| Durable & electromechanical goods (EC JRC114337, 2019) | Dividing the study horizon by a nominal warranty or design life | Misses reliability-versus-reparability trade-offs, low-cost failure bottlenecks, software obsolescence, and replacement once total repair cost exceeds 30%–40% of purchase price (above 30% for electronics) | Anchor replacement flows to priority failure parts (≥3% / ≥10% failure share) and empirical repair scenarios while testing embodied-versus-use-phase energy trade-offs |
+| Food & dietary items (FAO nLCA report, 2021) | Comparing solely per 100 g or per kg mass, or dividing unconditionally by a net-subtracted NRF score | Fresh mass, serving size, dry weight, energy, protein, and NRF variants flip rankings sharply; subtracting saturated fat, sodium, and sugar yields zero or negative scores (NA or spurious negative footprints) | Present multi-dimensional metrics in dietary context, track nutrients to limit in parallel or via health LCIA, and reserve floored caps strictly for hotspot screening rather than cross-category equivalence claims |
+| Digital services & ICT (Freitag et al., 2021) | Linear per-GB intensity scaling, or extrapolating unit efficiency without rebound and substitution tests | Peak-capacity provisioning decouples marginal traffic from instantaneous energy; ~50% of user-device footprint (especially short-lived smartphones) is embodied; process truncation (1.8%–2.8% vs. 2.1%–3.9% EEIO-adjusted) and rebound offset unit gains | State device, network, data-center, and emerging-compute boundaries explicitly; distinguish user-time from peak-capacity drivers; verify true substitution over carbon-intensive activities |
 
 Formal definitions and primary sources for the two core terms appear under <ConceptRef id="cn-fu" /> and <ConceptRef id="cn-reference-flow" />.
 

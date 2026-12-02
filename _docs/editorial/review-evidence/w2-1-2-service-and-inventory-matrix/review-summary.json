@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "unitId": "w2-1-2-service-and-inventory-matrix",
+  "task": "#382",
+  "date": "2026-12-02",
+  "baseCommit": "aec050cd3426a7a924657a4afb1111c7cb7af889",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "summary": "Wave 2 Stage 1 Package 2 (W2-1.2): Deepened Chapter 5 (service-and-reference) and Chapter 6 (inventory-calculation) in ZH and EN with 4 new verified open-access primary sources (EC JRC114337 Cordella et al. 2019, FAO 2021 McLaren et al. nLCA report, Freitag et al. 2021 Patterns PMC8441580 with 2022 correction PMC9403341 verified, and pinned brightway2-calc v4.2.0 src/bw2calc/lca_base.py), 6 verified evidence records, and 6 reviewed bilingual claims (plus relocating cl-inv-example-meaning's section bridge cleanly to the end of section 3), synchronized reader numbering, alignment, research registers, and reversible revision manifest.",
+  "independentReviews": [
+    {
+      "reviewer": "Internal Primary-Source Auditor (read-only research subagent eff32910)",
+      "date": "2026-12-02",
+      "verdict": "HOLD -> RESOLVED (2 Blocking, 4 Major, 4 Minor)",
+      "disposition": "Accepted and resolved all 10 findings: fixed EN table inequality inversion ('under 30%' -> 'above 30% for electronics'); corrected Masanet et al. (2020) window to 2010-2018 while explicitly recording Freitag et al.'s internal 2020-vs-2018 date slip; expanded FAO 2021 locators to pp. 50-62 (pp. 50-60 for rankings, 0-based pdfIndices 66..78 covering Box 9 and Table 10); attributed Suh (2004) 1-5 year IO publication lag to Chapter V section 2.3 (p. 96); added brightway2-calc lines 89-126 for the four-solver dispatch (PARDISO, UMFPACK, KLU, SuperLU); attributed salted herring's NRF9.3-to-NRF11.0 drop (1.34 to 0.06) to both adding vitamin B12/zinc and removing all three restricted nutrients including sodium; distinguished unadjusted process-LCA embodied shares (~23% overall, ~50% user devices) from EEIO-adjusted shares (~30%/70%); aligned NonsquareTechnosphere error phrasing, Suh p. 90 condition scope, EN 'installed products', UMFPACK/SuperLU A^T=LU scope, and CO2e subscript notation."
+    }
+  ],
+  "thirdPartyReviews": [
+    {
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "accessMode": "完全权限 (read-only discipline verified by SHA-256 manifest)",
+      "date": "2026-12-02",
+      "sessionIsolated": true,
+      "round1ManifestSha256": "e97fee4066c71cb61b98b763f7310b9c3aafc5e3ce09b3bbc5a45576bb80bf0f",
+      "round1ManifestMatched": true,
+      "remediationManifestSha256": "311be7db5bf7d10cccd181ea8b735c081c935cba16966c21e2892525286181e7",
+      "remediationManifestMatched": true,
+      "initialVerdict": "NEEDS REVISION (2 Blocking, 2 Major, 8 Minor)",
+      "remediationVerdict": "PASS (8/8 objective criteria PASS in verified fresh blank session, 0 new Blocking defects)",
+      "disposition": "Accepted and resolved both Blocking findings and all Major/Minor findings: (B1) verified visually and via 12-food dimensional back-calculation that FAO (2021, Table 11, p. 57) divided the per-100-kcal column rather than fresh mass by per-100-g calcium, so removed the inconsistent printed calcium numbers from prose and replaced them with dimensionally verified mass, serving, dry-weight, energy, protein, and NRF inversions while transparently recording Table 11's calcium-column discrepancy in evidence, readings, and claim caveats; (B2) verified visually on Suh (2004, Ch. V, p. 91, Eqs. 2-4) that Eq. 2 counts three single-hop upstream iterations (2.25 + 0.75 + 0.5625 = 3.5625 kg CO2, total 10.0625) whereas each two-hop round trip attenuates by 0.5 x 0.5 = 0.25 with first-cycle sum 3 kg CO2 yielding 3/(1-0.25) = 4 kg CO2 (total 10.5), and spelled out both steps explicitly; resolved Masanet 2010-2018 window (M1), qualified ~50% user-device embodied share with short-lived smartphones in both tables (M2), fixed ZH Table 1 typo and trimmed duplicate arithmetic (m1, m5), aligned ZH/EN food-table caveats, JRC thresholds, ITU voluntary framing, and frontmatter descriptions (m2, m3, m7, m8), added explicit section bridges (m4), and documented 0-based pdfIndex offsets explicitly in readings.json (m6)."
+    }
+  ],
+  "verification": {
+    "typecheck": "pass",
+    "buildAndExport": "pass (134/134 static routes, 1270 claims, byte-identical asset:reader-css)",
+    "checkpointHistory": "pass (checkpoint-2026-11-21, gitVerified=true)",
+    "bilingualParity": "pass (0 errors, 0 parity exceptions)",
+    "unitAndIntegrationTests": "pass (842/842)"
+  }
+}
