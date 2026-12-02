@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "packageId": "W2-2.1",
+  "issue": "tiangong-lca/knowledge-base#386",
+  "targetRoute": "/docs/book/biogenic-carbon-luc-and-cdr",
+  "reviewedAt": "2026-12-02",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "contextIsolation": {
+    "enforced": true,
+    "round1PrePostSha256Identical": true,
+    "round1ManifestSha256": "6e470412e6355684bb1788afb3ce0e9f493c63660e3b8d9d878525c0f0357531",
+    "round2TemplateDPrePostSha256Identical": true,
+    "round2ManifestSha256": "b6f994bf8923028d4ebb8e742b85409c0069ac4e9b01d69a2552b1d4ed69d067"
+  },
+  "channels": [
+    {
+      "channel": "internal-primary-source-auditor",
+      "agentConversationId": "594a3d22-48ce-4bdd-b86b-4666cea07a0c",
+      "scope": "Direct audit of all 7 primary PDFs/XMLs, SHA-256 digests, PDF page counts, 0-based pdfIndices, premiseIds, and clean-public delivery.",
+      "round1Verdict": "NEEDS REVISION (5 Blocking, 4 Major, 5 Minor)",
+      "resolution": "All 5 Blocking (Hoxha 58 sources, Head ~50% sold co-product cut-off vs. year-1 pulses, shared 2,058 km haulage for BC32WR & BC32WP, Hoxha Section 3.3 & pp. 508–520, Füchsl pp. 2302–2311) and all Major/Minor items fixed and verified."
+    },
+    {
+      "channel": "third-party-desktop-app-deepseek-harness",
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (2 Blocking, 3 Major, 9 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (New Blocking findings: None; 2 residual text/metadata minors resolved before commit)",
+      "keyContributions": [
+        "Caught Hoxha 58 vs. 50 sample-size contradiction (34 + 24 = 58).",
+        "Caught cross-chapter Bern CO2 impulse-response attribution conflict (Joos et al. 2013 cited via Myhre et al. 2013 matching Climate Equivalence).",
+        "Caught ZH \"十亿吨（Mg）\" unit clash (-> Gt [十亿 Mg]), Table 1 6-domain x 5-field label mismatch, overpromised SOC in Section 2 heading, double-negative -8% wording, and residual 50-source /changes/ terminology."
+      ]
+    },
+    {
+      "channel": "third-party-desktop-app-chatgpt-codex",
+      "app": "ChatGPT.app (Codex mode, Location: This computer)",
+      "model": "GPT-6.2 Astra High",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (0 Blocking, 6 Major, 6 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (New Blocking findings: None; 1 residual CCU sentence-split minor resolved before commit)",
+      "keyContributions": [
+        "Separated CCU co-product substitution credits (market-capacity capped) from cradle-to-gate carbon retention truncation and tightened durable-retention negative-emissions phrasing.",
+        "Clarified Hoxha A1–A5 module scope (6.58 vs. 1.92, timber components negative, dynamic doubling relative to static 0/0), Füchsl per kg biogenic CO2 denominator, Galán-Martín min-cost vs. max-CDR 5-year steps, and biochar Table 1 comparator.",
+        "Flagged missing EN evidence/passages in en/bibliography.json, missing partIntroductions[\"4\"] in en/reader-guide.json, and 逐页核读 vs. 选页核读 accuracy."
+      ]
+    }
+  ]
+}
