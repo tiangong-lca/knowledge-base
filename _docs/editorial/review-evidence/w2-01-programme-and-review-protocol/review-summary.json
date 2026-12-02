@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "unitId": "w2-01-programme-and-review-protocol",
+  "task": "#378",
+  "date": "2026-12-02",
+  "baseCommit": "6e8b5f572ba9e5007677a6c1bfd2f31a947b0699",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "summary": "Wave 2 Stage 0 (W2-0.1): committed the approved Wave 2 deepening & expansion programme (_docs/editorial/2026-12-02-deepening-and-expansion-programme.md), added neutral context-isolated third-party blind-review templates (_docs/editorial/third-party-blind-review-template.md), formalized the 6-invariant context-isolated desktop-App blind-review protocol in _docs/editorial-protocol.md, and verified end-to-end read-only isolated operation on both local DeepSeek Harness (DeepSeek V4.1 Flash Max) and ChatGPT Codex mode (GPT-6.2 Astra High) with exact pre/post SHA-256 worktree manifest equality.",
+  "independentReviews": [],
+  "thirdPartyReviews": [
+    {
+      "app": "ChatGPT.app (Codex mode)",
+      "model": "GPT-6.2 Astra High",
+      "accessMode": "Full access (read-only discipline verified by SHA-256 manifest)",
+      "date": "2026-12-02",
+      "sessionIsolated": true,
+      "prePostManifestSha256": "d545cb9fba1eb77096649c08ae34caa5878fda1bc905f6eb8d5ec06dab599e4f",
+      "prePostManifestMatched": true,
+      "initialVerdict": "NEEDS REVISION (1 Blocking, 3 Major, 1 Minor)",
+      "remediationVerdict": "PASS (5/5 criteria PASS in verified fresh blank session, 0 new Blocking defects)",
+      "disposition": "Accepted and resolved all 5 findings: scoped all git diff instructions to explicit paths (`git diff <BASE_SHA> -- <EXPLICIT_PATHS>`) and prohibited unscoped `...HEAD` diffs plus restricted directory reads; upgraded read-only verification to pre/post SHA-256 worktree manifests covering dirty/untracked files plus worktree freeze; separated rendered public prose (`out/` via `reader-extract-text.mjs`) from raw MDX `<Claim>`/JSON records; restricted Template D strictly to originating-channel fresh-session remediation verification; updated W2-3.1 from Ch. 26 to stable route `/docs/book/lca-database-landscape-and-history` (current Ch. 28)."
+    },
+    {
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "accessMode": "完全权限 (read-only discipline verified by SHA-256 manifest)",
+      "date": "2026-12-02",
+      "sessionIsolated": true,
+      "prePostManifestSha256": "d545cb9fba1eb77096649c08ae34caa5878fda1bc905f6eb8d5ec06dab599e4f",
+      "prePostManifestMatched": true,
+      "initialVerdict": "NEEDS REVISION (3 Blocking, 4 Major, 5 Minor)",
+      "remediationVerdict": "PASS (5/5 criteria PASS in verified fresh blank session, 0 new Blocking defects)",
+      "disposition": "Accepted and resolved 10 findings: added pre/post SHA-256 manifests and candid operational-discipline disclosure (DS-B1), path-scoped diffs and restricted-directory prohibition plus worktree freeze (DS-B2, DS-M6), explicit parallel EN deliverables on Stages 1-4 (DS-M4), paired `.publication.json` and `config/revisions/` registration on W2-3.1/3.2 (DS-M5), corrected total package count from 13 to 14 (DS-m8), same-channel Template D scoping (DS-m9), companion `thirdPartyReviews` schema compatibility alongside `independentReviews` (DS-m10), portable `<book-worktree>` phrasing (DS-m11), and YAML frontmatter on both new docs (DS-m12). Rebutted DS-B3 with direct primary evidence: local ChatGPT.app operates in native Codex mode bound to the local project and successfully executed git inspection and file reads in this exact run (now explicitly stated in protocol and templates)."
+    }
+  ],
+  "verification": {
+    "typecheck": "pass",
+    "buildAndExport": "pass (byte-identical asset:reader-css)",
+    "checkpointHistory": "pass (checkpoint-2026-11-21, gitVerified=true)",
+    "bilingualParity": "pass (0 errors, 0 parity exceptions)",
+    "unitAndIntegrationTests": "pass"
+  }
+}
