@@ -1,6 +1,6 @@
 ---
 lastReviewedAt: 2026-12-02
-lastReviewedCommit: aec050cd3426a7a924657a4afb1111c7cb7af889
+lastReviewedCommit: da52b9c2fda719cd52048fad16d68791f8205057
 title: Reader publication and layout contract
 docType: contract
 scope: repo

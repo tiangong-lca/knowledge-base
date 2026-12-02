@@ -1,6 +1,6 @@
 ---
 title: Toxicity Pathways
-description: Explain how USEtox and USES-LCA trace emissions through environmental fate, exposure, and effect, and how effect benchmarks, time horizons, proxy rules, and release-package boundaries shape toxicity comparisons.
+description: Explain how USEtox and USES-LCA trace emissions through environmental fate, exposure, and effect, how effect benchmarks, time horizons, and proxy rules reshape comparisons, and where near-field consumer exposure, agricultural pesticide drift, and PFAS transformation chains mark structural model boundaries.
 ---
 
 ## Emissions and Receptors [#emissions-and-receptors]
@@ -45,6 +45,18 @@ Table 3. Human non-cancer toxicity characterization factors for 1,4-dichlorobenz
 | Nickel, seawater | 0 (no seafood route and seawater not used for drinking) | 23 | 7,900 | 3.4465×10⁻⁸ |
 
 <Prose ids="cl-tox123-speciation-and-proxies" />
+
+## Near-Field Exposure, Agricultural Drift, and Persistent-Substance Boundaries [#near-field-drift-and-persistent-boundaries]
+
+<Prose ids="cl-w2-1-3-nearfield-consumer-pif cl-w2-1-3-pesticide-olca-pest-boundary cl-w2-1-3-pfas-transformation-and-blindspots" />
+
+Table 4. Three toxicity modeling extensions beyond the classical far-field setup (USEtox and legacy inventories), showing boundary realignment, empirical impact leverage, and remaining blind spots.
+
+| Frontier extension and primary source | Failure mode in the classical far-field setup (USEtox and legacy inventories) | Boundary realignment and coupled architecture | Empirical health or ecotoxicity leverage | Principal residual blind spots |
+| --- | --- | --- | --- | --- |
+| Indoor and food-contact near-field consumer exposure (Fantke et al., 2021) | Tracks only outdoor far-field intake fractions (iF), missing chemical migration and indoor volatilization during product use | Single mass-balanced matrix (CF = SF · DRF · TF(cum): severity factor × dose-response factor × cumulative transfer fraction) unifying product intake fractions (PiF); WHO-aligned probabilistic ED10 slope for non-cancer effects plus separate severity weights for cancer, developmental/reproductive non-cancer, and other non-cancer | In the 1 kg cooked-rice case, near-field human-health impact scores from packaging exposure (2×10⁻⁶ to 3×10⁻⁵ DALY) run roughly 10-fold above cradle-to-gate emission scores in India and exceed 100-fold at the upper end in China; packaging PiF spans nearly 12 orders (2×10⁻¹² to over 0.9) | Chemical-content foreground data in consumer articles remain scarce; high low-dose and pathway uncertainty requires log10 reporting and separating organics from metals |
+| Agricultural pesticide drift and crop-residue uptake (Nemecek et al., 2022, OLCA-Pest) | Legacy inventory rules route 100% to agricultural soil or fixed 90%/9%/1% splits, while older mechanistic LCI models double-counted USEtox degradation (an LCI–LCIA interface failure, not a USEtox fate failure) | PestLCI Consensus computes mass-balanced initial fractions; 6 food-crop subcategories link to dynamiCROP for harvested-crop residues while storage/washing/processing losses sit in downstream food-chain inventories, and 7 non-food subcategories take CF = 0 as a no-direct-ingestion boundary; multimedia fate stays in USEtox | Aerial spraying reaches an initial air-drift fraction of 0.25 (25%); downwind buffer strips of 1 m (boom), 3 m (air blaster), and 20 m (aerial) cut off-field deposition close to zero | Assumes strictly additive toxicity across active ingredients (no mixture interactions); crop-surface ecotoxicity still proxies agricultural soil; omits metabolites, adjuvants, worker/bystander exposure, pollinators, soil/sediment/groundwater receptors, predatory birds, secondary-emission and kinetic models for inorganic pesticides, and biopesticides |
+| PFAS precursor chains and persistent mobile substances (Holmquist et al., 2020) | Amphiphilic, anionic properties break Kow; omits precursor-to-PFAA transformation, marine ecotoxicity, groundwater, and landfills | Two-step framework: non-polymeric precursors take approx. 60% molar yield adjusted for mass fraction, whereas side-chain polymers vary 0–100% degradation (50% basic scenario) followed by 60% terminal conversion (0–60% overall molar yield); Kow-free USEtox 2.1 (Koc, empirical leaf concentration factors, marine ecotoxicity) | Omitting groundwater and treating soil leaching as loss removes nearly 50% of a PFOA emission via soil leaching from the assessed boundary; PFHxA non-cancer effect factors extrapolated from PFOA epidemiological data assuming equal-internal-concentration potency (4 orders above USEtox median) flip surgical drapes from indistinguishable within uncertainty under rodent data to over 800× higher | Side-chain polymer degradation spans 0–100%; full factors cover only PFOA, PFHxA, and PFBS, combined uncertainty is at least 4 orders of magnitude, and landfills stay in the technosphere LCI |
 
 ## Basis for Comparison [#basis-for-comparison]
 

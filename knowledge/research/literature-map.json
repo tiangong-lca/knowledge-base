@@ -5050,6 +5050,12 @@
         "query": "Cordella 2019 JRC114337 repair upgrade scoring system; McLaren 2021 FAO nutritional LCA functional unit Tables 10-12; Freitag 2021 Patterns PMC8441580 ICT climate footprint truncation rebound; brightway2-calc v4.2.0 sparse LU nonsquare technosphere; Suh 2004 Chapter V toaster loop",
         "channel": "European Commission JRC Publications Repository, FAO Open Knowledge Repository, PubMed Central (NCBI E-utilities), pinned GitHub tag brightway2-calc v4.2.0, plus archived Leiden dissertation PDF (Suh 2004)",
         "date": "2026-12-02"
+      },
+      {
+        "id": "q-w2-1-3-tox-prospective-20261202",
+        "query": "Fantke 2021 PMC8208704 USEtox near-field far-field PiF; Nemecek 2022 OLCA-Pest PestLCI Consensus dynamiCROP; Holmquist 2020 PMC7304862 PFAS LCIA USEtox; van der Giesen 2020 J Clean Prod 120904 ex-ante LCA MRL; van der Hulst 2025 PMC12355957 learning curves pLCA; van der Meide 2026 Int J LCA 31:144 Premise databases",
+        "channel": "PubMed Central (NCBI E-utilities JATS XML), Springer Open Access PDFs, and Leiden University Scholarly Publications OA repository",
+        "date": "2026-12-02"
       }
     ],
     "limitations": [
@@ -26093,6 +26099,379 @@
       ],
       "catalogSourceIds": [
         "src-w2-1-2-bw2calc-4-2-0-lca-base"
+      ]
+    },
+    {
+      "id": "work-w2-1-3-fantke-2021-usetox-nearfield",
+      "title": "Exposure and Toxicity Characterization of Chemical Emissions and Chemicals in Products: Global Recommendations and Implementation in USEtox",
+      "contributors": "Peter Fantke, Weihsueh A. Chiu, Lesa Aylward, Richard Judson, Lei Huang, Suji Jang, Todd Gouin, Lorenz Rhomberg, Nicolò Aurisano, Thomas McKone, Olivier Jolliet",
+      "year": "2021",
+      "kind": "article",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8208704/",
+          "role": "PubMed Central Author Manuscript landing page"
+        },
+        {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC8208704&retmode=xml",
+          "role": "Verified PMC JATS XML full-text carrier"
+        }
+      ],
+      "identifiers": {
+        "doi": "10.1007/s11367-021-01889-y",
+        "pmcid": "PMC8208704",
+        "pmid": "34140756"
+      },
+      "volumes": [
+        "V4"
+      ],
+      "topics": [
+        "USEtox",
+        "near-field exposure",
+        "product intake fraction",
+        "human toxicity"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "Asia",
+        "Europe",
+        "North America"
+      ],
+      "traditions": [
+        "UNEP Life Cycle Initiative",
+        "LCIA toxicity"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-3-tox-prospective-20261202"
+        ],
+        "reason": "Open-access UNEP Life Cycle Initiative taskforce consensus paper integrating near-field consumer exposure (PiF) with far-field USEtox emissions and WHO-aligned probabilistic non-cancer dose-response modeling.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "PubMed Central 公开存档作者手稿（文本挖掘与合理使用评述）；本仓仅记录原创释义与定位索引。",
+      "limitations": [
+        "Electronic Supplementary Material tables (ESM Tables S9–S10) not independently audited; relies on main-text values from PMC8208704."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-3-fantke-2021-usetox-nearfield"
+      ]
+    },
+    {
+      "id": "work-w2-1-3-nemecek-2022-olca-pest",
+      "title": "Operationalising emission and toxicity modelling of pesticides in LCA: the OLCA-Pest project contribution",
+      "contributors": "Thomas Nemecek, Assumpció Antón, Claudine Basset-Mens, Céline Gentil-Sergent, Christel Renaud-Gentié, Carlos Melero, Pierre Naviaux, Nancy Peña, Philippe Roux, Peter Fantke",
+      "year": "2022",
+      "kind": "article",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://doi.org/10.1007/s11367-022-02048-7",
+          "role": "Canonical DOI landing page"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/s11367-022-02048-7.pdf",
+          "role": "Verified Springer open-access PDF (application/pdf)"
+        }
+      ],
+      "identifiers": {
+        "doi": "10.1007/s11367-022-02048-7"
+      },
+      "volumes": [
+        "V4"
+      ],
+      "topics": [
+        "pesticide LCA",
+        "OLCA-Pest",
+        "PestLCI Consensus",
+        "dynamiCROP",
+        "USEtox"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "Europe"
+      ],
+      "traditions": [
+        "agri-food LCA",
+        "LCIA toxicity"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-3-tox-prospective-20261202"
+        ],
+        "reason": "Open-access OLCA-Pest synthesis establishing the clean LCI/LCIA interface across PestLCI Consensus, dynamiCROP, downstream food-chain inventories, and USEtox while enumerating mixture, metabolite, and receptor gaps.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "CC BY 4.0 开放获取期刊论文；本仓仅记录原创释义与定位索引。",
+      "limitations": [
+        "Online Resource ESM_1.pdf and ESM_2.xlsx default fraction tables not separately audited; relies on main-article 16-page PDF."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-3-nemecek-2022-olca-pest"
+      ]
+    },
+    {
+      "id": "work-w2-1-3-holmquist-2020-pfas-lcia",
+      "title": "An (Eco)Toxicity Life Cycle Impact Assessment Framework for Per- And Polyfluoroalkyl Substances",
+      "contributors": "Hanna Holmquist, Peter Fantke, Ian T. Cousins, Mikołaj Owsianiak, Ioannis Liagkouridis, Gregory M. Peters",
+      "year": "2020",
+      "kind": "article",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7304862/",
+          "role": "PubMed Central CC BY open-access landing page"
+        },
+        {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC7304862&retmode=xml",
+          "role": "Verified PMC JATS XML full-text carrier"
+        }
+      ],
+      "identifiers": {
+        "doi": "10.1021/acs.est.9b07774",
+        "pmcid": "PMC7304862",
+        "pmid": "32364377"
+      },
+      "volumes": [
+        "V4"
+      ],
+      "topics": [
+        "PFAS",
+        "PFAA",
+        "USEtox",
+        "marine ecotoxicity",
+        "persistent mobile chemicals"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "Europe"
+      ],
+      "traditions": [
+        "chemical fate modeling",
+        "LCIA toxicity"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-3-tox-prospective-20261202"
+        ],
+        "reason": "Open-access ES&T framework adapting USEtox 2.1 for PFAS precursor transformation, amphiphilic/anionic partitioning, marine ecotoxicity, missing groundwater sinks, and epidemiological vs. rodent effect-factor divergence.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "ACS AuthorChoice CC BY 开放获取论文；本仓仅记录原创释义与定位索引。",
+      "limitations": [
+        "Supporting Information PDF (Tables S1–S14) not independently audited; relies on verified main-text PMC7304862 XML."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-3-holmquist-2020-pfas-lcia"
+      ]
+    },
+    {
+      "id": "work-w2-1-3-vandergiesen-2020-exante-lca",
+      "title": "A critical view on the current application of LCA for new technologies and recommendations for improved practice",
+      "contributors": "Coen van der Giesen, Stefano Cucurachi, Jeroen Guinée, Gert Jan Kramer, Arnold Tukker",
+      "year": "2020",
+      "kind": "article",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://doi.org/10.1016/j.jclepro.2020.120904",
+          "role": "Canonical DOI landing page"
+        },
+        {
+          "url": "https://scholarlypublications.universiteitleiden.nl/download/1887/123106/1?col=81522199420002711",
+          "role": "Verified Leiden University Scholarly Publications OA PDF (application/pdf)"
+        }
+      ],
+      "identifiers": {
+        "doi": "10.1016/j.jclepro.2020.120904"
+      },
+      "volumes": [
+        "V5"
+      ],
+      "topics": [
+        "ex-ante LCA",
+        "manufacturing readiness level",
+        "upscaling",
+        "post-normal science"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "Europe"
+      ],
+      "traditions": [
+        "prospective LCA",
+        "CML Leiden"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-3-tox-prospective-20261202"
+        ],
+        "reason": "Open-access CML Leiden critique grounding MRL vs. TRL maturity lags, kW-to-GW non-linear scale-up heuristics, lagging LCIA factors for emerging materials, and constructivist R&D framing.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "CC BY-NC-ND 4.0 开放获取论文；本仓仅记录原创分析释义与定位索引，不重分发或改作原 PDF。",
+      "limitations": [
+        "Qualitative synthesis of ex-ante challenges and heuristics without new empirical inventory calculation."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-3-vandergiesen-2020-exante-lca"
+      ]
+    },
+    {
+      "id": "work-w2-1-3-vanderhulst-2025-learning-curves",
+      "title": "Learning Curves in Prospective Life Cycle Assessment",
+      "contributors": "Mitchell K. van der Hulst, Mara Hauck, Selwyn Hoeks, Rosalie van Zelm, Mark A. J. Huijbregts",
+      "year": "2025",
+      "kind": "article",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12355957/",
+          "role": "PubMed Central CC BY 4.0 open-access landing page"
+        },
+        {
+          "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC12355957&retmode=xml",
+          "role": "Verified PMC JATS XML full-text carrier"
+        }
+      ],
+      "identifiers": {
+        "doi": "10.1021/acs.est.5c03870",
+        "pmcid": "PMC12355957",
+        "pmid": "40734516"
+      },
+      "volumes": [
+        "V5"
+      ],
+      "topics": [
+        "prospective LCA",
+        "learning curves",
+        "Wright law",
+        "IAM coupling",
+        "photovoltaics"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "Asia",
+        "Europe"
+      ],
+      "traditions": [
+        "prospective LCA",
+        "computational LCA"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-3-tox-prospective-20261202"
+        ],
+        "reason": "Open-access ES&T methodology and China PERC PV case coupling foreground Wright's-law learning curves with premise/IMAGE background scenarios in a partitioned time-resolved technosphere matrix.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "CC BY 4.0 开放获取期刊论文；本仓仅记录原创释义与定位索引。",
+      "limitations": [
+        "Supporting Information Section 1–2 parameter tables not independently audited; 2026 correction PMC12825153 verified to modify only the Figshare Data Availability URL."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-3-vanderhulst-2025-learning-curves"
+      ]
+    },
+    {
+      "id": "work-w2-1-3-vandermeide-2026-premise-analysis",
+      "title": "An analysis of the effects of changes in Premise databases on the environmental impacts of key products",
+      "contributors": "Marc van der Meide, Mingming Hu, Bernhard Steubing, Nils Thonemann, Arnold Tukker",
+      "year": "2026",
+      "kind": "article",
+      "goalSeedIds": [],
+      "urls": [
+        {
+          "url": "https://doi.org/10.1007/s11367-026-02712-2",
+          "role": "Canonical DOI landing page"
+        },
+        {
+          "url": "https://link.springer.com/content/pdf/10.1007/s11367-026-02712-2.pdf",
+          "role": "Verified Springer open-access PDF (application/pdf)"
+        }
+      ],
+      "identifiers": {
+        "doi": "10.1007/s11367-026-02712-2"
+      },
+      "volumes": [
+        "V5"
+      ],
+      "topics": [
+        "premise",
+        "prospective LCI",
+        "IAM",
+        "burden shifting",
+        "ecoinvent"
+      ],
+      "languages": [
+        "en"
+      ],
+      "regions": [
+        "Global",
+        "Europe"
+      ],
+      "traditions": [
+        "prospective LCA",
+        "LCI databases"
+      ],
+      "discovery": {
+        "queryIds": [
+          "q-w2-1-3-tox-prospective-20261202"
+        ],
+        "reason": "Open-access empirical audit of Premise v2.2.9 + ecoinvent v3.10.1 across 9 global industrial products and 16 EF 3.1 impact categories, exposing mapping assumptions, biogenic-CCS sensitivity, and non-climate burden shifting.",
+        "citationParents": []
+      },
+      "identityStatus": "verified",
+      "accessStatus": "public-fulltext-available",
+      "readingStatus": "not-close-read",
+      "accessedAt": "2026-12-02",
+      "lastCheckedAt": "2026-12-02",
+      "rights": "CC BY 4.0 开放获取期刊论文；本仓仅记录原创释义与定位索引。",
+      "limitations": [
+        "Supplementary Information SI 1.1–1.2 full numerical tables not independently audited; focuses on global industrial products excluding agriculture FUs."
+      ],
+      "catalogSourceIds": [
+        "src-w2-1-3-vandermeide-2026-premise-analysis"
       ]
     }
   ],
