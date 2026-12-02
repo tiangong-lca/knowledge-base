@@ -17,7 +17,7 @@ checkPaths:
   - "package.json"
   - ".github/**"
 lastReviewedAt: 2026-12-02
-lastReviewedCommit: 999bdfa2d7e6d614e4246aadc67b8bb9b7315156
+lastReviewedCommit: 5719116ad92c0a3736e9bacd69ad9751a44d5230
 ---
 
 # Publication architecture

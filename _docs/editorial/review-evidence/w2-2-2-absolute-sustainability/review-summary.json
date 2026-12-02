@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "packageId": "W2-2.2",
+  "issue": "tiangong-lca/knowledge-base#388",
+  "targetRoute": "/docs/book/absolute-sustainability-and-sharing-principles",
+  "reviewedAt": "2026-12-02",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "contextIsolation": {
+    "enforced": true,
+    "round1PrePostSha256Identical": true,
+    "round1ManifestSha256": "d5fe2273c1bf1c6509cfe8b31121229084d3ea2c74b7b682c8b1ec4e0e0b992b",
+    "round2TemplateDPrePostSha256Identical": true,
+    "round2ManifestSha256": "04cad8bd102cf1e0a025af6ab996e46e5425c15673bb0d6acb34cb60b0744e35"
+  },
+  "channels": [
+    {
+      "channel": "internal-primary-source-auditor",
+      "agentConversationId": "583f6981-bf9e-41cd-b8f4-9e524b7a16af",
+      "scope": "Direct verification of all 6 downloaded primary PDFs/XMLs, SHA-256 digests, PDF page counts, 0-based pdfIndices, numbers, units, author lists, licenses, premiseIds, rendered static HTML, and asset:reader-css integrity.",
+      "round1Verdict": "NEEDS REVISION (1 Blocking, 2 Major, 6 Minor)",
+      "resolution": "All 1 Blocking (Guinée et al. 2022 p. 679 text vs. Table 1 explanation for Bendewald & Zhai 2013), 2 Major (Païs et al. 2026 Fig. 5 −10% to +10%/yr sweep vs. −7.2%/+8.6%/yr ethics thresholds; 24-reference-country two-rule FHN mechanism and status-quo fossil kerosene note), and 6 Minor items (freshwater withdrawal for electricity, virtual flow rate attribution to Guinée et al., Kosnik mean species abundance & section titles, Païs shared demand & Fig. 3/Methods locators, Bjørn/Guinée locator tightness, Part 4→5 bridge & ZH Table 1 Pearson > 0.97) resolved and independently verified in Round 2."
+    },
+    {
+      "channel": "third-party-desktop-app-deepseek-harness",
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (1 Blocking, 3 Major, 9 Minor)",
+      "round2TemplateDVerdict": "PASS (4/4 items PASS; New Blocking findings: None; Residual Minor notes: None; zero files modified)",
+      "keyContributions": [
+        "Caught literal Markdown link syntax inside two claim texts rendered verbatim by ChapterProse without a Markdown pass (4 bilingual instances).",
+        "Caught Table 1 row 6 ZH cost baseline conflation (+1.3% GDP relative to Paris 2 °C least-cost mix vs. +40%/0.8% GDP relative to BAU), Table 1 row 2 13→61 vs. Ryberg 2018a 10→16 cross-method baseline conflation, and four-way ambiguity of bare 表 1 / Table 1 labels.",
+        "Flagged Kosnik bottleneck count alignment, ZH Table 1 caption and Pearson > 0.97 parity, first-use expansion of AESA, 本部前章 fix, and duplicate transition cleanup."
+      ]
+    },
+    {
+      "channel": "third-party-desktop-app-chatgpt-codex",
+      "app": "ChatGPT.app (Codex mode, Location: This computer)",
+      "model": "GPT-6.2 Astra High",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "NEEDS REVISION (0 Blocking, 4 Major, 4 Minor)",
+      "round2TemplateDVerdict": "PASS WITH MINOR (New blocking findings: None; zero files modified; 1 minor editorial note on prose naming vs. MDX footer navigable links)",
+      "keyContributions": [
+        "Distinguished state control variables (e.g., 350 ppm CO2, 275 DU, 2.75 Ωarag) from annual flow limits (62 Tg N/yr, 4,000 km³/yr) and qualified nested-product double-counting under 100% budget distribution across overlapping life cycles.",
+        "Unified ERCOM-PB reference condition across ZH/EN to natural background level prior to human intervention, harmonized 45-reviewed / 7-listed Guinée counts, and restored ethics-based sharing qualifier in Table 1 row 6.",
+        "Confirmed literal Markdown links in HTML, de-duplicated garment ratios to the costing chapter, added Algunaibet & Païs evidenceIds to the sharing-principles synthesis claim, restored EN Ryberg specificity, and corrected 9 种情景 label."
+      ]
+    }
+  ]
+}
