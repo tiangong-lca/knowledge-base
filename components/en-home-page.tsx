@@ -32,7 +32,7 @@ export function EnHomePage() {
             Life Cycle Assessment
           </h1>
           <p className="home-lead">
-            How does the world behind a product enter calculation and become an environmental judgment?
+            How do we assess the environmental effects of producing, using, and disposing of a product?
             From early container ledgers to modern methodological debates, follow concepts, models, and primary evidence across life cycle assessment.
           </p>
           <div className="home-actions flex-wrap">
