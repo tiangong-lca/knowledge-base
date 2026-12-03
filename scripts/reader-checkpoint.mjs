@@ -15,7 +15,7 @@ const repoRoot = resolve(scriptDir, '..');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export const readableBookCheckpointPin = 'ff2c17673a141aa1b87e2520af8cec9a885998830438a087fe2e10173558251e';
-export const revisionsIndexPin = '5717820891b12f0cc9024c51679fc4af3c37ddb21b4ec033517e3f80b3b45e76';
+export const revisionsIndexPin = 'f585825cf8f6ce0c1e67871947c14d0320d7c04731af188e1ebe997e127e408d';
 
 export function selectCheckpoint(config = checkpointConfig, pin = readableBookCheckpointPin) {
   if (!config || config.schemaVersion !== 1 || editionDigest(config) !== pin) {
