@@ -4,7 +4,7 @@
     "1": "环境判断为何不能只看单个环节，早期案例、主流操作框架与国际标准化制度怎样演进并分叉？",
     "2": "如何界定研究目的与范围、划分前景与背景系统、固定功能参照并闭合线性与混合清单？",
     "3": "面对共产品、市场供给变化、电网尺度与循环再生，负担怎样分担或传递？",
-    "4": "排放、土地利用与资源开采如何沿气候、生物源碳与碳移除、臭氧层与辐射、酸化与富营养化、颗粒物与光化学臭氧、水、毒性及资源路径转化为环境后果？",
+    "4": "排放、土地利用与资源开采如何沿气候、生物源碳与碳移除、臭氧层与辐射、酸化与富营养化、颗粒物与光化学臭氧、水、毒性、资源、生物多样性及塑料污染路径转化为环境后果？",
     "5": "多指标权衡、空间本地化、时间尺度与未来情景、货币估值、地球边界绝对可持续性、社会风险及生命周期成本的边界何在？",
     "6": "背景数据库如何演进与分叉、流与过程为何难以跨库映射，数据适用性、不确定性与质量评分又如何界定证据底线？",
     "7": "产品足迹规则、行业环境产品声明（EPD）、市场法与质量平衡账本、独立审验体制及公共政策工具怎样把生命周期结果转化为市场准入、边境碳定价与反洗绿红线？",
@@ -34,7 +34,7 @@
       "badge": "路线 3",
       "title": "环境产品声明与产品碳足迹实务（合规从业者）",
       "audience": "开展环境产品声明（EPD）、产品碳足迹与欧盟／中国合规申报的从业者",
-      "description": "直切《产品足迹规则》《环境产品声明与行业规则》《审查、验证与鉴证》与《政策中的生命周期结果》，联动功能参照、气候当量、背景数据库与附录 F、H、J 快速核验法定门槛与审验边界。",
+      "description": "直切《产品足迹规则》《环境产品声明与行业规则》《绿色声明、市场法与质量平衡账本》《审查、验证与鉴证》与《政策中的生命周期结果》，联动功能参照、气候当量、背景数据库与附录 F、H、J、M 快速核验法定门槛与审验边界。",
       "startHref": "/docs/book/product-footprint-rules-and-practice/",
       "startLabel": "直达产品足迹与合规主线"
     },
@@ -52,7 +52,7 @@
       "badge": "路线 5",
       "title": "从案例倒推（实证导向）",
       "audience": "希望先看完整数值比较再回溯方法原理的读者",
-      "description": "先读《墙面服务比较》与《购物袋研究》，再沿章内链接与尾注回溯功能单位、过程网络、背景数据库、气候当量与评审门槛。",
+      "description": "先读《墙面服务比较》《购物袋研究》与《当代高冲突行业的建模深水区》，配合可复算附录 K、L、M，再沿章内链接与尾注回溯功能单位、过程网络、背景数据库、气候当量与评审门槛。",
       "startHref": "/docs/book/wall-service-to-comparison/",
       "startLabel": "直达墙面服务案例"
     }
@@ -246,6 +246,16 @@
       {
         "route": "/docs/allocation",
         "badge": "专题"
+      },
+      {
+        "route": "/docs/appendices/system-model-matrix-comparison",
+        "badge": "附录 K"
+      }
+    ],
+    "/docs/book/recycling-chains-and-accounting": [
+      {
+        "route": "/docs/appendices/system-model-matrix-comparison",
+        "badge": "附录 K"
       }
     ],
     "/docs/book/midpoint-endpoint-value-choices": [
@@ -266,6 +276,22 @@
         "badge": "附录 D"
       }
     ],
+    "/docs/book/resources-land-and-biodiversity": [
+      {
+        "route": "/docs/appendices/lcia-method-coverage",
+        "badge": "附录 G"
+      },
+      {
+        "route": "/docs/appendices/modeling-pitfalls-and-counterexamples",
+        "badge": "附录 M"
+      }
+    ],
+    "/docs/book/absolute-sustainability-and-sharing-principles": [
+      {
+        "route": "/docs/appendices/modeling-pitfalls-and-counterexamples",
+        "badge": "附录 M"
+      }
+    ],
     "/docs/book/lca-database-landscape-and-history": [
       {
         "route": "/docs/appendices/standards-and-methods-lineage",
@@ -282,10 +308,26 @@
         "badge": "附录 F"
       }
     ],
+    "/docs/book/market-instruments-mass-balance-and-offsets": [
+      {
+        "route": "/docs/appendices/modeling-pitfalls-and-counterexamples",
+        "badge": "附录 M"
+      }
+    ],
     "/docs/book/review-verification-and-assurance": [
       {
         "route": "/docs/appendices/iso-study-design-checklist",
         "badge": "附录 J"
+      }
+    ],
+    "/docs/book/high-stakes-sector-deep-dives": [
+      {
+        "route": "/docs/appendices/standards-and-methods-lineage",
+        "badge": "附录 H"
+      },
+      {
+        "route": "/docs/appendices/modeling-pitfalls-and-counterexamples",
+        "badge": "附录 M"
       }
     ],
     "/docs/book/revisable-judgment": [
@@ -375,8 +417,8 @@
       "bridge": "弄清清单活动量与排放归属怎样随规则和市场变化后，第四部转向环境机制，追查排放、土地利用与资源采掘如何转化为中点与终点影响指标。"
     },
     "4": {
-      "establishes": "系统拆解从基本流到中点潜势与保护领域终点（人体健康、生态系统质量、资源）的因果链条，揭示气候当量与生物源碳口径、排放高度子区室与国家／流域空间分辨率、核燃料铀归类、长期毒性制度性零值以及局地潜在消失比例（PDF）与全球灭绝概率（GEP）的机制分歧。",
-      "contrasts": "逐类对照荷兰莱顿大学环境科学研究所指南（CML 2001/2002）、ReCiPe 2016、欧盟环境足迹（EF 3.1）、LC-IMPACT v1.0、IMPACT World+、全球生命周期影响评价方法指引（GLAM v1.1）、政府间气候变化专门委员会第六次评估报告（IPCC AR6）、世界气象组织（WMO 2022）、可用水剩余量（AWARE）与毒性共识模型 USEtox 的方法参数与已知数据包勘误。",
+      "establishes": "系统拆解从基本流到中点潜势与保护领域终点（人体健康、生态系统质量、资源）的因果链条，揭示气候当量与生物源碳动态积分、土地利用变化与碳移除持久性、排放高度子区室与国家／流域空间分辨率、核燃料铀归类、长期毒性制度性零值、局地潜在消失比例（PDF）与全球灭绝概率（GEP）以及塑料泄漏与微塑料表征（MarILCA／PEBBLE／PPF）的机制分歧。",
+      "contrasts": "逐类对照荷兰莱顿大学环境科学研究所指南（CML 2001/2002）、ReCiPe 2016、欧盟环境足迹（EF 3.1）、LC-IMPACT v1.0、IMPACT World+、全球生命周期影响评价方法指引（GLAM v1.1）、政府间气候变化专门委员会第六次评估报告（IPCC AR6）、世界气象组织（WMO 2022）、可用水剩余量（AWARE）、毒性共识模型 USEtox 及 MarILCA PEBBLE 与预防性塑料颗粒足迹（PPF）的方法参数与已知数据包勘误。",
       "gaps": "主流共识生命周期影响评价（LCIA）仍缺环境与海洋噪声、海洋大塑料、海洋酸化、过度捕捞、昆虫与授粉者、海洋入侵物种、土壤盐渍化与压实及遗传功能多样性等八类盲区；USEtox 2.1 仅据欧盟联合研究中心（JRC 2019）转述且未核验未公开的 USEtox 2.12，国际标准化组织（ISO 14044 §4.4）全文未核验。",
       "bridge": "单类环境机制与盲区厘清之后，第五部转向跨类别权衡、空间分母、前瞻时间边界、货币估值、地球边界绝对可持续性、社会量表与生命周期成本的解释限度。"
     },
@@ -394,7 +436,7 @@
     },
     "7": {
       "establishes": "厘清技术核算迈向市场声明与监管准入的五道制度闸门：产品类别规则锁定、环境产品声明（EPD）运营方治理与跨运营方可比性局限、市场法电力证书／质量平衡账本／碳抵消的物理与因果分账红线、四类审验体制（审查／验证／鉴证／公告机构合格评定）的资质与现场核查边界，以及欧盟强制法规与中国碳足迹政策体系的适用边界与生效节点。",
-      "contrasts": "系统对照欧盟产品环境足迹（PEF）类别规则、温室气体核算体系（GHG Protocol）、国际 EPD 体系通用计划通则（GPI v5.1.0）、德国建筑与环境研究所（IBU v2.1）、欧洲 EPD 项目运营方联盟（ECO Platform 生命周期评价计算规则 V2.0、审核验证指南 V8.0 与数字数据及预验证工具要求 V1.1）、地点法对市场法电力与 24/7 逐时匹配、ISO 22095 五类产销监管链、NIST 梳理的聚合物四类质量平衡分配规则（比例、自由、排除燃料自由与仅限聚合物分配）及 Pathfinder/TfS/Catena-X/ISCC CFC 四套行业框架、全球六类碳信用实证达成率、欧盟电池法规、可持续产品生态设计法规（ESPR）数字产品护照、建筑能效指令（EPBD）、碳边境调节机制（CBAM）、赋能消费者绿色转型反洗绿指令（ECGT）与拟撤回绿色声明提案，以及中国十五部门产品碳足迹实施方案与推荐性国家标准 GB/T 24067-2024。",
+      "contrasts": "系统对照欧盟产品环境足迹（PEF）类别规则、温室气体核算体系（GHG Protocol）、国际 EPD 体系通用计划通则（GPI v5.1.0）、德国建筑与环境研究所（IBU v2.1）、欧洲 EPD 项目运营方联盟（ECO Platform 生命周期评价计算规则 V2.0、审核验证指南 V8.0 与数字数据及预验证工具要求 V1.1）、地点法对市场法电力与 24/7 逐时匹配、ISO 22095 五类产销监管链、NIST 梳理的聚合物四类质量平衡分配规则（比例、自由、排除燃料自由与仅限聚合物分配）及 Pathfinder/TfS/Catena-X/ISCC CFC 四套行业框架、全球六类碳信用实证达成率、欧盟电池法规、可持续产品生态设计法规（ESPR）数字产品护照、建筑能效指令（EPBD）、碳边境调节机制（CBAM）、赋能消费者绿色转型反洗绿指令（ECGT）与拟撤回绿色声明提案，以及中国十五部门产品碳足迹实施方案、推荐性国家标准 GB/T 24067-2024、2025 年官方电力碳足迹因子（公告 2025 年第 3 号）与生态环境部办公厅等联合印发的《产品碳足迹因子数据库建设工作指引》（环办气候函〔2025〕468 号）。",
       "gaps": "国际标准化组织（ISO）14025、ISO 14067:2018、ISO/TS 14072:2014、ISO 14071:2024、ISO 21930、ISO 22095、欧洲标准 EN 15804+A2、EN 15941、EN 15978、ISO/IEC 17020/17029/17065、ISO 14064-3/14065 与版权受限的 GB/T 24067-2024 均未核验全文；欧盟联合研究中心（JRC 2023）电动汽车电池碳足迹属未定稿技术草案，相关实施细则仍在动态演进。",
       "bridge": "制度与监管红线全部落位后，第八部回到完整的产品比较案例，综合检验全书的模型、数据与审查边界，并收束可修订判断的方法。"
     },

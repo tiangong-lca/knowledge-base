@@ -299,7 +299,9 @@ export default async function ControversiesPage({ params }: { params: Promise<{ 
             </h2>
             <p style={sectionMetaStyle}>
               <Link href={`${prefix}/docs/book/revisable-judgment/`} style={{ textDecoration: 'underline' }}>
-                {isEn ? 'Full synthesis in Chapter 40 →' : '查看第 40 章完整总表 →'}
+                {isEn
+                  ? `Full synthesis in Chapter ${unitByKey.get('/docs/book/revisable-judgment')?.ordinal ?? 44} →`
+                  : `查看第 ${unitByKey.get('/docs/book/revisable-judgment')?.ordinal ?? 44} 章完整总表 →`}
               </Link>
             </p>
           </div>
