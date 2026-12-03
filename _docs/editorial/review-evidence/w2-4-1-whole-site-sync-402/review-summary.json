@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "W2-4.1",
+  "issue": "tiangong-lca/knowledge-base#402",
+  "date": "2026-12-03",
+  "protocol": "Dual-Channel Context-Isolated Blind Audit (Internal Engineering & Bilingual Auditor + DeepSeek Harness.app Spot-Check)",
+  "rounds": [
+    {
+      "round": "R1",
+      "frozenWorktreePreManifestSha256": "b61825ae86e686c2e2b0f1cbb9149523040096a35618ece9002c96e6feaa7f12",
+      "channels": [
+        {
+          "channel": "Internal Engineering & Bilingual Auditor (research subagent 5434ea87)",
+          "verdict": "PASS WITH MINOR",
+          "blockingCount": 0,
+          "majorCount": 0,
+          "minorCount": 3,
+          "keyVerifications": [
+            "Verified 74,519 internal links and fragment anchors across built out/zh and out/en with 0 broken links or missing anchors.",
+            "Verified 100% English bibliographic parity (412/412 sources, 1,366/1,366 evidence, 1,460/1,460 passages) with 0 CJK leaks and 0 fabricated digests.",
+            "Verified Appendix I 69 grouped entries / 126 acronyms exact match in ZH and EN, dynamic Chapter 44 link on /controversies, 0 ']( ' in claim.text, and unchanged asset:reader-css (d68d405a...)."
+          ]
+        },
+        {
+          "channel": "DeepSeek Harness.app (DeepSeek V4.1 Flash Max, 完全权限)",
+          "postManifestSha256": "b61825ae86e686c2e2b0f1cbb9149523040096a35618ece9002c96e6feaa7f12",
+          "preEqualsPost": true,
+          "verdict": "PASS WITH MINOR",
+          "blockingCount": 0,
+          "majorCount": 0,
+          "minorCount": 6,
+          "keyVerifications": [
+            "Verified 412/412 sources, 1,366/1,366 evidence, 1,460/1,460 passages in knowledge/editions/en/bibliography.json (+60/+100/+208 delta), validateEnBibliography 0 errors, 0 CJK/pdfIndices leaks, 15/15 preservation digests matched, and 239 PDF page citations with 0 genuine off-by-one errors.",
+            "Verified 6/6 newly backfilled ev-w2-1-3-* EN summaries (60 numeric tokens matched against ZH counterparts).",
+            "Verified 74,519 internal <a href> links (58,441 fragment links) with 0 missing targets or anchors, 145 new content links per language exact parity, Appendix I 69 rows / 126 acronyms, dynamic Chapter 44 rendering on /controversies, 1,312 EN claims with 0 stale zhDigest, 0 visible internal IDs, 61 units (2+44+2+13), verify-checkpoint-history.mjs PASS, and 0 modifications across all 46 knowledge/cases/ files."
+          ]
+        }
+      ],
+      "remediationsApplied": [
+        "Fixed spacing in 6 backfilled English bibliography version strings (src-es-ecofactors-2006-in-2009, src-es-bundesrat-2009-final-carrier, src-lime-2012-conjoint, src-lime-js2007-hypothetical, src-pack-wrap2005, src-pack-wales2016).",
+        "Tightened ev-w2-1-3-vandergiesen-2020-exante ('patent-to-market transitions'), ev-w2-1-3-vandermeide-2026-premise ('~15% of 2020 impact without uptake vs. ~1% with uptake under RCP2.6 2050'), and ev-w2-1-3-fantke-2021-nearfield (non-cancer POD/ED10 scope vs. three-class severity weighting) in knowledge/editions/en/bibliography.json.",
+        "Added missing Chinese enumeration comma in config/reader-guide.json Part IV question ('资源、生物多样性').",
+        "Standardized Notice No. 468 joint issuing bodies ('General Offices of six ministries and the General Department of the National Data Administration') across knowledge/editions/en/claims.json, config/editions/en/reader-guide.json, and config/revisions/w2-4-1-whole-site-sync-402.json.",
+        "Aligned Appendix I glossary entries in ZH and EN: DRE ('破坏去除率' / 'Destruction and Removal Efficiency'), MarILCA ('Marine Impacts in Life Cycle Assessment'), and PiF ('Product Intake Fraction').",
+        "Added /docs/book/market-instruments-mass-balance-and-offsets to publicSummary.routes and clarified the 412 catalog sources vs. 380 published research-page sources wording in config/revisions/w2-4-1-whole-site-sync-402.json.",
+        "Re-ran revision-refresh.mjs (new revisionsIndexPin dd0bb7d76d425c1705ed0b0b647200c1d84667bc83efa83ca0810eadc23d590b), verify-checkpoint-history.mjs, reader-bilingual-parity.mjs (0 errors), pnpm typecheck, and pnpm test (850/850 PASS), confirming asset:reader-css (d68d405ab3707ddda5feb7b0a3cac00ccabe0cc6533432dfa88df1e67daaef84) and knowledge/cases/* (46 files) untouched."
+      ]
+    }
+  ],
+  "epistemicBoundary": {
+    "scientificApproval": false,
+    "externalHumanExpertReview": false,
+    "realReaderTrial": false
+  }
+}

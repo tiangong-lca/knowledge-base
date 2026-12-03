@@ -1,11 +1,11 @@
 ---
 title: 中英术语、缩略语与数学符号表
-description: 汇总全书核心数学符号与方程、62 组（共 110 个）高频中英缩略语及跨章核心术语对照，并提供同名符号消歧与概念索引入口。
+description: 汇总全书核心数学符号与方程、69 组（共 126 个）高频中英缩略语及跨章核心术语对照，并提供同名符号消歧与概念索引入口。
 ---
 
 ## 检索入口与跨章同名符号消歧 [#检索与消歧说明]
 
-本附录作为全书的随手检索工具，汇总正文中反复出现的数学符号、62 组（共 110 个）高频中英缩略语以及十二组最易混淆的核心术语对照。若需查阅全书全部概念的逐条定义、别名与支撑文献，请直接访问交互式[概念索引](/concepts/)；若需横向比对不同体系对同一概念的规则分歧，请参阅[概念 × 体系总表](/docs/appendices/concept-framework-matrix/)。
+本附录作为全书的随手检索工具，汇总正文中反复出现的数学符号、69 组（共 126 个）高频中英缩略语以及十二组最易混淆的核心术语对照。若需查阅全书全部概念的逐条定义、别名与支撑文献，请直接访问交互式[概念索引](/concepts/)；若需横向比对不同体系对同一概念的规则分歧，请参阅[概念 × 体系总表](/docs/appendices/concept-framework-matrix/)；若需按建模误区反向排雷，请参阅[LCA 建模高频误区与可复算反例清单](/docs/appendices/modeling-pitfalls-and-counterexamples/)。
 
 跨部阅读时，有四处同名缩略语或数学符号在不同语境下含义完全不同，切勿混用：
 
@@ -34,6 +34,7 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | `F(t)`、`AGWP(H)`、`GWP(H)` | 辐射强迫 `F(t)`、绝对与相对全球增温潜势（Global Warming Potential） | `F(t)`：W m⁻² kg⁻¹；`AGWP`：W m⁻² yr kg⁻¹；`GWP`：kg CO₂ 当量/kg | `AGWP(H) = ∫₀ᴴ F(t) dt`；GWP(H) = AGWP<sub>i</sub>(H) / AGWP<sub>CO₂</sub>(H) | [气候当量](/docs/book/climate-equivalence/)、[气候数值的重建](/docs/appendices/climate-numerical-reconstruction/) |
 | R<sub>T</sub>、`AGTP(H)`、`GTP(H)` | 温度脉冲响应 R<sub>T</sub>、绝对与相对全球温度变化潜势（Global Temperature-change Potential） | R<sub>T</sub>：K/(W m⁻² yr)；`AGTP`：K kg⁻¹；`GTP`：kg CO₂ 当量/kg | AGTP(H) = ∫₀ᴴ F(u) R<sub>T</sub>(H − u) du；按排放年份累加 Σ m<sub>k</sub> AGTP<sub>i<sub>k</sub></sub>(T − t<sub>k</sub>) | [气候当量](/docs/book/climate-equivalence/) |
 | `Eᵂ(t)`（GWP*） | 二氧化碳增温当量年度排放率（Cain 等 2019） | 吨 CO₂ 增温当量/年 | E<sup>W</sup>(t) = GWP<sub>H</sub> [r(H/Δt)(E(t) − E(t − Δt)) + s E(t)]（`E(t)` 为年排放率，`Δt` 为比较步长，`H` 为时间窗口，`r`/`s` 为流量与存量权重） | [气候当量](/docs/book/climate-equivalence/) |
+| GWP<sub>bio</sub>、`TH` | 生物源碳动态表征因子 GWP<sub>bio</sub> 与评价时间界 `TH`（Time Horizon） | GWP<sub>bio</sub>：kg CO₂ 当量/kg 生物源 CO₂；`TH`：年（如 100 或 500 年） | 按脉冲释放与再生吸收历时积分 `∫₀ᵀᴴ F_bio(t) dt / AGWP_CO₂(TH)`；改变 `TH` 可翻转净增温／净降温符号 | [生物源碳、土地利用变化与碳移除](/docs/book/biogenic-carbon-luc-and-cdr/)、[生物源碳静态与动态口径核验算例（附录 L）](/docs/appendices/biogenic-carbon-accounting-check/) |
 | `DALY`（`YLL`、`YLD`） | 伤残调整生命年（早死寿命损失年 `YLL` 加伤残寿命年 `YLD`） | 年（DALY） | 人体健康保护领域终点单位（如细颗粒物每例死亡 23.6 DALY，致命工伤 33.3 YLL） | [影响评价的结构](/docs/book/midpoint-endpoint-value-choices/)、[颗粒物与光化学臭氧](/docs/book/particulate-emissions-and-health/)、[社会表现与影响](/docs/book/social-assessment-objects-and-meaning/) |
 | `CTUh`、`CTUe` | 人体与生态比较毒性单位（Comparative Toxic Unit） | `CTUh`：例/kg；`CTUe`：PAF·m³·天/kg | 化学毒性共识模型 USEtox 与欧盟 EF 人体毒性和淡水生态毒性中点单位 | [毒性路径](/docs/book/usetox-pathways-and-boundaries/)、[生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/) |
 | `PAF`、`PDF`、`DF` | 潜在受影响物种比例 `PAF`、潜在消失物种比例 `PDF` 与损害转化因子 `DF`（Damage Factor） | 无量纲（0–1），积分后为 `PDF·m²·年` 或全球 `PDF·年` | 生态毒性 `PAF → PDF` 转化（ReCiPe `DF=1`、LC-IMPACT `DF=2`、UNEP 全球影响评价指导 GLAM v1.1 `1:1`） | [酸化与富营养化](/docs/book/acidification-and-nutrient-pathways/)、[资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |
@@ -43,6 +44,7 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | `F`、`Fₙ`、`Fₖ`、`K`、`c`、`UBP` | 瑞士生态稀缺法现状流 `F`、归一化流 `Fₙ`、临界流 `Fₖ`、表征因子 `K`、尺度常数 `c` 与环境负担点（生态点数）`UBP` | `F, Fₙ, Fₖ`：质量/年；生态因子：UBP/g（当 `Fₙ` 以 g/年计） | `生态因子 = K × (1 UBP / Fₙ) × (F / Fₖ)² × c`（`c = 10¹²/年`） | [生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/) |
 | `WFᵢ`、`NFᵢ` | 加权因子 `WFᵢ` 与全球人均归一化基准 `NFᵢ` | `WFᵢ`：% 或无量纲；`NFᵢ`：指标单位/(人·年)；单分 `pt` | EF 3.1 单一总分累加 `Scoreᵢ × (WFᵢ / NFᵢ)`；本地化分析揭示 `WF/NF` 耦合约消效应 | [生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/)、[影响评价本地化](/docs/book/localization-evidence-and-denominators/) |
 | `Dₑ`、`vₑ`、`Nₑ` | 日本终点导向影响评价方法（LIME）保护对象损害量 `Dₑ`、单位损害支付意愿权重 `vₑ` 与全国年度参照损害 `Nₑ` | `vₑ`：日元/损害单位 | 直接货币总和 `Σ Dₑ vₑ` 对归一化年份额 `Nₑ vₑ / Σ Nⱼ vⱼ` | [环境损害估值](/docs/book/lime-preferences-and-damage-weights/) |
+| `SoSOS`、`PB` | 安全运行空间配额 `SoSOS`（Share of Safe Operating Space）与地球边界控制变量上限 `PB` | 随边界而异（如 W/m²、Tg N/年、km³/年）；占用比 `Impact / SoSOS` 无量纲 | 强可持续达标条件要求 `Impact / SoSOS ≤ 1`，且任一边界超限不得由另一边界盈余抵消 | [地球边界与绝对可持续性](/docs/book/absolute-sustainability-and-sharing-principles/) |
 | S<sub>j</sub>、`var(g)` | 全局灵敏度一阶方差分解指标 S<sub>j</sub> 与输出总方差 `var(g)` | 无量纲（0–1） | S<sub>j</sub> = var(E(g ∣ p<sub>j</sub>)) / var(g)（p<sub>j</sub> 为第 j 个不确定输入参数；Groen 等 2017） | [变异与不确定性](/docs/book/uncertainty-and-variability/) |
 | `G`（`GSD`）、`σ²`、U<sub>T</sub> | 几何标准差 `GSD`、对数尺度方差 `σ²` 与平方 GSD 因子 U<sub>T</sub> = GSD² | 无量纲（`G ≥ 1`、`σ² ≥ 0`） | σ = √(σ<sub>b</sub>² + Σ σ<sub>k</sub>²)（σ<sub>b</sub>² 为基础方差，σ<sub>k</sub>² 为 5 项谱系附加方差）；对数正态算术均值等于 中位数 × exp(σ²/2) | [质量评分与概率](/docs/book/data-quality-and-probability/) |
 | `DQR`（`TeR, GeR, TiR, P`） | 欧盟 PEF 序数数据质量评级（技术、地理、时间代表性与精密度） | 序数标度 1.0–5.0（非概率方差） | `DQR = (TeR + GeR + TiR + P) / 4`；自营初级数据 `≤ 1.5`，次级数据 `≤ 3.0` | [质量评分与概率](/docs/book/data-quality-and-probability/)、[数据适用性](/docs/book/data-applicability/) |
@@ -68,7 +70,7 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | WRI / WBCSD | 世界资源研究所 / 世界可持续发展工商理事会 | World Resources Institute / World Business Council for Sustainable Development | [产品足迹规则](/docs/book/product-footprint-rules-and-practice/) |
 | GHG | 温室气体 | Greenhouse Gas | [气候当量](/docs/book/climate-equivalence/)、[产品足迹规则](/docs/book/product-footprint-rules-and-practice/) |
 | EEIO / MRIO | 环境扩展投入产出 / 多区域投入产出 | Environmentally-Extended / Multi-Regional Input–Output | [混合清单](/docs/book/inventory-boundary-and-hybrid/)、[背景数据库的演变与方法差异](/docs/book/lca-database-landscape-and-history/) |
-| APOS | 替代点分配系统模型 | Allocation at the Point of Substitution | [背景数据库的演变与方法差异](/docs/book/lca-database-landscape-and-history/)、[共同生产](/docs/book/joint-production/) |
+| APOS | 替代点分配系统模型 | Allocation at the Point of Substitution | [背景数据库的演变与方法差异](/docs/book/lca-database-landscape-and-history/)、[共同生产](/docs/book/joint-production/)、[附录 K](/docs/appendices/system-model-matrix-comparison/) |
 | CFF | 循环足迹公式 | Circular Footprint Formula | [材料循环](/docs/book/recycling-chains-and-accounting/)、[环境产品声明与行业规则](/docs/book/epds-and-sector-rules/) |
 | LRMER | 长期边际排放率 | Long-Run Marginal Emission Rate | [供电系统](/docs/book/electricity-service-and-response/)、[共同生产](/docs/book/joint-production/) |
 | AVERT | 美国环保署避免排放与发电工具 | Avoided Emissions and geneRation Tool (US EPA) | [供电系统](/docs/book/electricity-service-and-response/) |
@@ -84,7 +86,8 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | WMO | 世界气象组织 | World Meteorological Organization | [臭氧层与电离辐射](/docs/book/ozone-and-ionizing-radiation/) |
 | GWP / GTP | 全球增温潜势 / 全球温度变化潜势 | Global Warming Potential / Global Temperature-change Potential | [气候当量](/docs/book/climate-equivalence/) |
 | AGWP / AGTP | 绝对全球增温潜势 / 绝对全球温度变化潜势 | Absolute GWP / Absolute GTP | [气候当量](/docs/book/climate-equivalence/) |
-| dLUC / iLUC | 直接土地利用变化 / 间接土地利用变化 | Direct / Indirect Land Use Change | [气候当量](/docs/book/climate-equivalence/)、[产品足迹规则](/docs/book/product-footprint-rules-and-practice/) |
+| dLUC / iLUC | 直接土地利用变化 / 间接土地利用变化 | Direct / Indirect Land Use Change | [气候当量](/docs/book/climate-equivalence/)、[生物源碳、土地利用变化与碳移除](/docs/book/biogenic-carbon-luc-and-cdr/)、[产品足迹规则](/docs/book/product-footprint-rules-and-practice/) |
+| CDR / CCU | 二氧化碳移除 / 碳捕集与利用 | Carbon Dioxide Removal / Carbon Capture and Utilization | [生物源碳、土地利用变化与碳移除](/docs/book/biogenic-carbon-luc-and-cdr/)、[附录 L](/docs/appendices/biogenic-carbon-accounting-check/) |
 | ODP / IRP | 臭氧消耗潜势 / 电离辐射潜势 | Ozone Depletion Potential / Ionizing Radiation Potential | [臭氧层与电离辐射](/docs/book/ozone-and-ionizing-radiation/) |
 | DDREF | 剂量与剂量率效能因子 | Dose and Dose-Rate Effectiveness Factor | [臭氧层与电离辐射](/docs/book/ozone-and-ionizing-radiation/) |
 | AE | 累积超载（酸化与陆地富营养化中点） | Accumulated Exceedance | [酸化与富营养化](/docs/book/acidification-and-nutrient-pathways/) |
@@ -97,8 +100,10 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | AMD / EWR | 单位面积剩余可用水 / 环境需水 | Availability Minus Demand / Environmental Water Requirements | [耗水与缺水潜势](/docs/book/water-scarcity-and-reference/) |
 | WSI / WCP | 取水压力指数 / 耗水潜势 | Water Stress Index / Water Consumption Potential | [耗水与缺水潜势](/docs/book/water-scarcity-and-reference/) |
 | CTUh / CTUe | 人体 / 生态比较毒性单位 | Comparative Toxic Unit for humans / ecosystems | [毒性路径](/docs/book/usetox-pathways-and-boundaries/) |
+| PFAS / PiF | 全氟和多氟烷基物质 / 产品摄入分数 | Per- and polyfluoroalkyl substances / Product Intake Fraction | [毒性路径](/docs/book/usetox-pathways-and-boundaries/) |
 | PAF / PDF | 潜在受影响物种比例 / 潜在消失物种比例 | Potentially Affected / Potentially Disappeared Fraction of species | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/)、[酸化与富营养化](/docs/book/acidification-and-nutrient-pathways/) |
 | VS / GEP / ECA | 脆弱性评分 / 全球灭绝概率 / 等效连通面积 | Vulnerability Score / Global Extinction Probability / Equivalent Connected Area | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |
+| MarILCA / PPF / TRWP | 生命周期评价海洋影响框架 / 塑料颗粒足迹 / 轮胎与路面磨损颗粒 | Marine Impacts in Life Cycle Assessment / Plastic Particle Footprint / Tire and Road Wear Particles | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |
 | ADP / SOP / SCP / FFP | 非生物资源耗竭潜势 / 额外矿石潜势 / 额外费用潜势 / 化石燃料潜势 | Abiotic Depletion / Surplus Ore / Surplus Cost / Fossil Fuel Potential | [资源、土地与生物多样性](/docs/book/resources-land-and-biodiversity/) |
 
 ### 权衡、前瞻、社会成本、数据库、不确定性与政策（第五至第八部） [#缩略语数据库与政策]
@@ -108,6 +113,8 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | UBP | 环境负担点（生态点数） | Umweltbelastungspunkt (Eco-point, Swiss Ecological Scarcity) | [生态稀缺赋权](/docs/book/ecological-scarcity-and-targets/) |
 | LIME | 日本终点导向生命周期影响评价方法 | Life-cycle Impact assessment Method based on Endpoint modeling | [环境损害估值](/docs/book/lime-preferences-and-damage-weights/) |
 | IAM / SDF / TRL | 综合评估模型 / 情景差异文件 / 技术就绪度 | Integrated Assessment Model / Scenario Difference File / Technology Readiness Level | [时间尺度与未来情景](/docs/book/future-technology-and-context/) |
+| MRL | 制造就绪度 | Manufacturing Readiness Level | [时间尺度与未来情景](/docs/book/future-technology-and-context/) |
+| PB-LCIA / SoSOS / AESA | 地球边界生命周期影响评价 / 安全运行空间配额 / 绝对环境可持续性评价 | Planetary-Boundary LCIA / Share of Safe Operating Space / Absolute Environmental Sustainability Assessment | [地球边界与绝对可持续性](/docs/book/absolute-sustainability-and-sharing-principles/) |
 | S-LCA / SO-LCA / O-LCA | 社会生命周期评价 / 社会组织生命周期评价 / 组织生命周期评价 | Social LCA / Social Organizational LCA / Organizational LCA | [社会表现与影响](/docs/book/social-assessment-objects-and-meaning/)、[产品足迹规则](/docs/book/product-footprint-rules-and-practice/) |
 | LCC / LCSA | 生命周期成本核算 / 生命周期可持续性评价 | Life Cycle Costing / Life Cycle Sustainability Assessment | [生命周期成本与综合评价](/docs/book/cost-perspectives-and-sustainability-combination/) |
 | MCDA / SMAA | 多准则决策分析 / 随机多属性可接受度分析 | Multi-Criteria Decision Analysis / Stochastic Multicriteria Acceptability Analysis | [生命周期成本与综合评价](/docs/book/cost-perspectives-and-sustainability-combination/)、[环境损害估值](/docs/book/lime-preferences-and-damage-weights/) |
@@ -124,7 +131,9 @@ description: 汇总全书核心数学符号与方程、62 组（共 110 个）�
 | ESPR / DPP | 欧盟可持续产品生态设计法规 / 数字产品护照 | Ecodesign for Sustainable Products Regulation / Digital Product Passport | [产品足迹规则](/docs/book/product-footprint-rules-and-practice/)、[政策中的生命周期结果](/docs/book/lca-results-in-policy/) |
 | EPBD / EPC | 欧盟建筑能效指令 / 建筑能效证书 | Energy Performance of Buildings Directive / Energy Performance Certificate | [政策中的生命周期结果](/docs/book/lca-results-in-policy/) |
 | CBAM / EU ETS | 欧盟碳边境调节机制 / 欧盟排放交易体系 | Carbon Border Adjustment Mechanism / EU Emissions Trading System | [政策中的生命周期结果](/docs/book/lca-results-in-policy/) |
-| ECGT / UCPD | 欧盟赋能消费者促进绿色转型指令 / 不公平商业行为指令 | Empowering Consumers for the Green Transition Directive / Unfair Commercial Practices Directive | [政策中的生命周期结果](/docs/book/lca-results-in-policy/) |
+| ECGT / UCPD | 欧盟赋能消费者促进绿色转型指令 / 不公平商业行为指令 | Empowering Consumers for the Green Transition Directive / Unfair Commercial Practices Directive | [政策中的生命周期结果](/docs/book/lca-results-in-policy/)、[绿色声明、市场法与质量平衡账本](/docs/book/market-instruments-mass-balance-and-offsets/) |
+| EAC / CFE / CoC | 能源属性证书 / 无碳电力 / 产销监管链 | Energy Attribute Certificate / Carbon-Free Energy / Chain of Custody | [绿色声明、市场法与质量平衡账本](/docs/book/market-instruments-mass-balance-and-offsets/) |
+| DRE / WLC | 破坏去除率 / 全生命周期碳排放 | Destruction and Removal Efficiency / Whole-Life Carbon | [当代高冲突行业的建模深水区](/docs/book/high-stakes-sector-deep-dives/) |
 
 ## 跨章核心术语中英对照选编 [#核心概念双语对照]
 
