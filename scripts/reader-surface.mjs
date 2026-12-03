@@ -232,10 +232,16 @@ export function validateReaderHtml(html, { label = 'HTML', knownIds = new Set(),
   // Enforce zero non-whitelisted Han/Hiragana/Katakana characters on English public HTML pages.
   if (isEnPage) {
     const bodyDoc = htmlParser.parse(html);
-    for (const node of bodyDoc.querySelectorAll('script,style,head,.english-term')) node.remove();
+    const isEnConceptsPage = /(?:^|\/)en\/concepts(?:\/index\.html)?$/.test(label);
+    for (const node of bodyDoc.querySelectorAll('script,style,head')) node.remove();
+    if (isEnConceptsPage) {
+      for (const node of bodyDoc.querySelectorAll('span.english-term')) node.remove();
+    }
+    const allowedZhSwitchLabels = new Set(['中文', '中文版', '切换中文版', '切换到中文版']);
     for (const link of bodyDoc.querySelectorAll('a[href]')) {
       const href = link.getAttribute('href') ?? '';
-      if (href === '/zh/' || href.startsWith('/zh/') || (href === '/' && /中文/.test(link.text))) {
+      const linkText = link.text.trim();
+      if ((href === '/zh/' || href.startsWith('/zh/')) && allowedZhSwitchLabels.has(linkText)) {
         link.remove();
       }
     }

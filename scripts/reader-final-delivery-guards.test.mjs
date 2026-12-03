@@ -85,10 +85,10 @@ test('Phase 1F final-delivery guard inspects <title> and <meta> description / Op
   assert(validateReaderHtml(badOg, { label: 'en/coverage/index.html', locale: 'en' }).some(e => e.includes('CJK')));
 });
 
-test('Phase 1F EN script-leak guard blocks leaked Han/Kana while permitting .english-term and /zh/ language switchers', () => {
+test('Phase 1F EN script-leak guard blocks leaked Han/Kana while permitting only en/concepts span.english-term and /zh/ autonym switchers', () => {
   const validEn = `<!doctype html><html lang="en"><head><title>Concept Index</title><meta name="description" content="Core LCA concepts." /></head>
     <body>
-      <header><a href="/zh/concepts/">中文</a></header>
+      <header><a href="/zh/concepts/">中文版</a></header>
       <main><h2>Functional Unit<span class="english-term">功能单位</span></h2><p>Clean English explanation.</p></main>
     </body></html>`;
   assert.deepEqual(validateReaderHtml(validEn, { label: 'en/concepts/index.html', locale: 'en' }), []);
@@ -98,6 +98,19 @@ test('Phase 1F EN script-leak guard blocks leaked Han/Kana while permitting .eng
 
   const leakedKana = '<!doctype html><html lang="en"><head><title>Timeline</title></head><body><main><p>環境影響評価手法 LIME の解説</p></main></body></html>';
   assert(validateReaderHtml(leakedKana, { label: 'en/timeline/index.html', locale: 'en' }).some(e => e.includes('CJK')));
+
+  // Tightened guard rejects out-of-scope bilingual-chrome bypasses caught in W2-5.1 R2 review.
+  const leakedDivEnglishTerm = '<!doctype html><html lang="en"><head><title>Sources</title></head><body><main><div class="english-term">泄漏的中文段落</div></main></body></html>';
+  assert(validateReaderHtml(leakedDivEnglishTerm, { label: 'en/sources/index.html', locale: 'en' }).some(e => e.includes('CJK')));
+
+  const leakedSpanOffConcepts = '<!doctype html><html lang="en"><head><title>Sources</title></head><body><main><span class="english-term">功能单位</span></main></body></html>';
+  assert(validateReaderHtml(leakedSpanOffConcepts, { label: 'en/sources/index.html', locale: 'en' }).some(e => e.includes('CJK')));
+
+  const leakedZhDocsProse = '<!doctype html><html lang="en"><head><title>Sources</title></head><body><main><a href="/zh/docs/book/allocation/">泄漏的中文链接正文</a></main></body></html>';
+  assert(validateReaderHtml(leakedZhDocsProse, { label: 'en/sources/index.html', locale: 'en' }).some(e => e.includes('CJK')));
+
+  const leakedRootLink = '<!doctype html><html lang="en"><head><title>Sources</title></head><body><main><a href="/">中文泄漏链接</a></main></body></html>';
+  assert(validateReaderHtml(leakedRootLink, { label: 'en/sources/index.html', locale: 'en' }).some(e => e.includes('CJK')));
 });
 
 test('Phase 1F AI disclosure guard allows single disclosure on ZH/EN print & changes and blocks elsewhere', () => {
