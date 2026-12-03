@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "packageId": "W2-3.1",
+  "issue": "tiangong-lca/knowledge-base#396",
+  "targetRoute": "/docs/appendices/system-model-matrix-comparison",
+  "reviewedAt": "2026-12-03",
+  "scientificApproval": false,
+  "externalHumanExpertReview": false,
+  "realReaderTrial": false,
+  "contextIsolation": {
+    "enforced": true,
+    "round1PrePostSha256Identical": true,
+    "round1ManifestSha256": "456a7f5b43e0b41452b55e9fdf044c56d6e188c0a5dc50edfe0dc721b978077a"
+  },
+  "channels": [
+    {
+      "channel": "internal-numerical-and-engineering-auditor",
+      "agentConversationId": "c7b627df-ccfe-4fd8-9159-74e1c87ac23b",
+      "scope": "Independent Python fractions.Fraction 4x4 matrix inversion, closed-basket conservation check (601/40 = 15.025 kg CO2), canonical SHA-256 lock (8ff6f2d4...dfc6bf), legacy case non-mutation, asset:reader-css preservation (d68d405a...), bilingual parity, and rendered static HTML DOM verification.",
+      "round1Verdict": "NEEDS REVISION (0 Blocking, 2 Major [Table 3 missing blank line & Chapter 27 stale number in revision summary], 2 Minor)",
+      "resolution": "All 2 Major (blank line inserted after Table 3 in ZH & EN Appendix K so closing paragraph renders cleanly outside the table; revision rationale & English summary updated from Chapter 27 to Part VI / Chapter 30) and both Minor findings (reader-guide A-K range & self-contained Table 3 matrix coordinates) resolved and verified in rebuilt static HTML."
+    },
+    {
+      "channel": "third-party-desktop-app-chatgpt-codex",
+      "app": "ChatGPT.app (Codex mode, Location: This computer)",
+      "model": "GPT-6.2 Astra High",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "PASS WITH MINOR (Blocking: None, Major: None, 2 Minor; all 36 scaling-vector entries & exact Cut-off/APOS/Consequential solutions independently recomputed; 42 legacy case files byte-identical; 540/540 internal links resolved; zero ]( or internal IDs)",
+      "keyContributions": [
+        "Independently recomputed all three 4x4 systems via exact rational arithmetic confirming Cut-off (11.2, 5.1, -6.1), APOS (8.68, 8.46, -0.22), Consequential (6.4, 11.5, +5.1), and closed-basket conservation (601/40 = 15.025 kg CO2).",
+        "Caught the missing blank line after Table 3 in both MDX files (fixed so closing paragraph renders cleanly below Table 3).",
+        "Tightened ranking language in Table 2 and cl-w2-3-1-trio-ranking-inversion from 'outperforms' to 'lower modeled CO2 per unit' to preserve functional-unit discipline."
+      ]
+    },
+    {
+      "channel": "third-party-desktop-app-deepseek-harness",
+      "app": "DeepSeek Harness.app",
+      "model": "DeepSeek V4.1 Flash Max",
+      "permissionMode": "Full access (read-only prompt + pre/post SHA-256 lock)",
+      "round1Verdict": "PASS WITH MINOR (Blocking: None, Major: None, 3 Minor; independent BigInt rational Gauss-Jordan elimination confirmed 56/5, 51/10, 217/25, 423/50, 32/5, 23/2, and 601/40 = 15.025 kg CO2; approvedInputSha256 & legacy non-mutation verified)",
+      "keyContributions": [
+        "Independently verified exact rational fractions and linear additivity (11.2 + 0.75*5.1 = 8.68 + 0.75*8.46 = 6.4 + 0.75*11.5 = 15.025 kg CO2) without reusing scripts/exact-rational.mjs.",
+        "Flagged stale A-J / F-J appendix ranges in ZH & EN reader-guide.json and clarified Table 1 Product A row ('supplies 0.80 kg recoverable scrap, yielding 0.60 kg secondary Al after remelting').",
+        "Clarified in claim caveats that APOS is an allocated-emission representation and Consequential is a net-primary-aluminum system expansion, so closed-basket conservation tests total emissions equality rather than internal scrap-mass closure in every 4x4 matrix."
+      ]
+    }
+  ]
+}

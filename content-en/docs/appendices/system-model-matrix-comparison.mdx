@@ -1,0 +1,41 @@
+---
+title: System-Model Trio Matrix Worked Comparison
+description: Holding an identical four-process aluminum–scrap physical inventory strictly fixed, exact rational 4×4 matrix inversion demonstrates how Cut-off [100:0], APOS (70/30), and Consequential linking conserve closed-basket emissions (15.025 kg CO₂) while flipping the single-product ranking from −6.1 to +5.1 kg CO₂.
+---
+
+## Identical Physical Inventory and Closed-Basket Conservation [#physical-inventory-and-conservation]
+
+<Prose ids="cl-w2-3-1-trio-setup-and-conservation" />
+
+Table 1. Author-stipulated physical coefficients, direct CO₂ emissions, and closed physical reference basket (1 unit Product A + 0.75 units Product B) mass and emissions conservation check across the four-process hypothetical aluminum–scrap economy.
+
+| Unit Process | Reference Output | Physical Inputs & Scrap Supply | Direct Emission b (kg CO₂) | Closed-Basket Activity (1 A + 0.75 B) | Closed-Basket Direct CO₂ (kg CO₂) |
+| --- | --- | --- | --- | --- | --- |
+| Primary aluminum smelting (P1) | 1 kg primary aluminum | Primary supply (no internal technosphere input) | 10 | 1.15 kg (1.0 + 0.75 × 0.2) | 11.500 |
+| Aluminum scrap remelting (P2) | 1 kg scrap processed (0.75 kg secondary Al) | Consumes 1 kg scrap; yields 0.75 kg secondary Al | 1.5 | 0.80 kg scrap (yields 0.60 kg secondary Al) | 1.200 |
+| Product A manufacturing (P3) | 1 unit Product A | Consumes 1.0 kg primary Al; supplies 0.8 kg recoverable scrap | 1.2 | 1.00 unit (supplies 0.80 kg recoverable scrap, yielding 0.60 kg secondary Al after remelting) | 1.200 |
+| Product B manufacturing (P4) | 1 unit Product B | Consumes 0.2 kg primary Al + 0.8 kg secondary Al (no modeled scrap) | 1.5 | 0.75 unit (consumes 0.60 kg secondary Al) | 1.125 |
+| **Closed Physical Basket Total** | **1 unit A + 0.75 unit B** | **Secondary Al supply 0.60 kg = demand 0.60 kg (zero net trade)** | — | — | **15.025** |
+
+## Exact 4×4 Matrix Solutions and Ranking Inversion Across Three System Models [#matrix-solutions-and-ranking-inversion]
+
+<Prose ids="cl-w2-3-1-trio-ranking-inversion" />
+
+Table 2. Exact rational footprints, closed-basket conservation check, and product ranking inversion across Cut-off [100:0], APOS (70/30 economic allocation), and Consequential (constrained scrap market) on identical physical unit processes.
+
+| System Model | Scrap & Secondary-Aluminum Linking Rule | Product A (kg CO₂) | Product B (kg CO₂) | Difference B − A (kg CO₂) | Closed Basket 1 A + 0.75 B (kg CO₂) | Ranking Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cut-off [100:0] | Scrap leaves Product A burden-free; Product B carries only its own primary Al, remelting, and processing | 11.2 | 5.1 | −6.1 | 15.025 | B much lower modeled CO₂ per unit |
+| APOS (70/30 economic allocation) | Product A and 0.8 kg scrap remelting form a joint treatment activity partitioned 7:3 by revenue, passing part of primary and processing burdens to secondary Al | 8.68 | 8.46 | −0.22 | 15.025 | B slightly lower modeled CO₂ per unit |
+| Consequential (constrained scrap) | Inelastic scrap supply; Product A’s remelted scrap displaces 0.6 kg marginal primary Al, while Product B’s secondary demand diverts scarce metal and induces 0.8 kg marginal primary Al | 6.4 | 11.5 | +5.1 | 15.025 | **A much lower modeled CO₂ per unit (full inversion)** |
+| **Cross-Model Spread (Max − Min)** | Linking rule switched with zero physical inventory changes | **4.8** | **6.4** | **11.2 (−6.1 to +5.1)** | **0 (exact conservation)** | Complete ranking reversal |
+
+Table 3. Explicit 4×4 technosphere structures (columns ordered P1 primary Al, P2 remelt/secondary Al, P3 Product A, P4 Product B), direct emission vectors b, and exact solved scaling vectors s verifiable directly via g = bᵀ A⁻¹ f.
+
+| Model | Matrix Adjustments & Emission Vector b (kg CO₂) | Scaling Vector s_A (1 A) | Scaling Vector s_B (1 B) | Closed-Basket Vector s_closed | Exact Check g_A / g_B / g_closed |
+| --- | --- | --- | --- | --- | --- |
+| Cut-off [100:0] | Diagonal [1, 0.75, 1, 1]; off-diagonals A(1,3) = −1, A(1,4) = −0.2, A(2,4) = −0.8; b = [10, 1.5, 1.2, 1.5] | `[1, 0, 1, 0]` | `[0.2, 16/15, 0, 1]` | `[1.15, 0.8, 1, 0.75]` | 11.2 / 5.1 / 15.025 |
+| APOS (70/30) | Diagonal [1, 1, 1, 1]; off-diagonals A(1,2) = −0.5, A(1,3) = −0.7, A(1,4) = −0.2, A(2,4) = −0.8 (joint direct 2.4 and 1.0 kg primary Al split 7:3 across 1 A and 0.6 kg secondary Al); b = [10, 1.2, 1.68, 1.5] | `[0.7, 0, 1, 0]` | `[0.6, 0.8, 0, 1]` | `[1.15, 0.6, 1, 0.75]` | 8.68 / 8.46 / 15.025 |
+| Consequential | Diagonal [1, 1, 1, 1]; off-diagonals A(1,2) = +0.75 (1 kg remelt displaces 0.75 kg primary Al), A(1,3) = −1, A(1,4) = −1 (0.2 + 0.8 marginal primary Al), A(2,3) = −0.8; b = [10, 1.5, 1.2, 1.5] | `[0.4, 0.8, 1, 0]` | `[1, 0, 0, 1]` | `[1.15, 0.8, 1, 0.75]` | 6.4 / 11.5 / 15.025 |
+
+For the full background-database context and theoretical framing, see [Background Database Evolution and Methodological Divergences](/en/docs/book/lca-database-landscape-and-history/), [Joint Production](/en/docs/book/joint-production/), [Material Recycling Chains](/en/docs/book/recycling-chains-and-accounting/), and the topical essay [Reading System Models](/en/docs/allocation/); core definitions appear under <ConceptRef id="cn-system-model" />, <ConceptRef id="cn-cutoff" />, and <ConceptRef id="cn-apos" />.

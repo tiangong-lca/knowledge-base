@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "caseId": "CASE-SYSTEM-MODEL-TRIO",
+  "version": "1.0.0",
+  "inputFile": "system-model-trio-v1.json",
+  "approvedInputSha256": "8ff6f2d411a11dc9efdfe465d8a3f37b19e4f6ad3217004b250be7f852dfc6bf",
+  "reviewedAt": "2026-12-03",
+  "reviewKind": "agent-source-check",
+  "claims": [
+    {
+      "id": "cl-w2-3-1-trio-setup-and-conservation",
+      "kind": "calculation",
+      "scope": "四过程铝与废铝假想经济的统一物理输入与封闭物理篮子质量/排放守恒",
+      "evidenceIds": [],
+      "evidenceLinks": [],
+      "premiseIds": [
+        "cl-db27-ecoinvent-four-system-models"
+      ],
+      "conceptIds": [
+        "cn-system-model",
+        "cn-allocation",
+        "cn-cutoff",
+        "cn-apos"
+      ],
+      "mappingIds": [],
+      "caveats": [
+        "本算例全部系数、回收收率、营收比与直接排放系数均为作者设定的教学假想数值，既非实测产业数据，亦非 ecoinvent 软件回放；三模型封闭篮子 15.025 kg CO₂ 的相等检验的是总排放守恒恒等式，而非要求每个 4×4 矩阵在内部均保持未分配废料质量闭合。"
+      ],
+      "reasoning": "固定四个线性单元过程的直接 CO₂ 排放与物质流系数后，封闭物理篮子（1 份产品 A 加 0.75 份产品 B）的内部再生铝产需严格平衡（各 0.6 kg），其真实物理总排放由过程清单唯一决定。",
+      "textTemplate": "为把背景数据库中截断法（Cut-off）、分配至取代点（APOS）与后果模型（Consequential）的分叉机理算清，本附录构造一个仅含四个线性单元过程的假想铝—废铝经济：原生铝冶炼每产 1 kg 排 {{input.activities.0.directCO2Kg}} kg CO₂；废铝重熔每处理 1 kg 废料产出 {{input.physicalParameters.remeltSecondaryAlYieldKgPerKgScrap}} kg 再生铝并排 {{input.activities.1.directCO2Kg}} kg CO₂；产品 A 每单位消耗 {{input.physicalParameters.productAPrimaryAlKg}} kg 原生铝、直接排 {{input.activities.2.directCO2Kg}} kg CO₂，并向系统提供 {{input.physicalParameters.productAScrapOutputKg}} kg 可回收废铝（经重熔产出 {{evaluated.secondaryProducedPerProductAKg.exact}} kg 再生铝）；产品 B 每单位消耗 {{input.physicalParameters.productBPrimaryAlKg}} kg 原生铝与 {{input.physicalParameters.productBSecondaryAlKg}} kg 再生铝、直接排 {{input.activities.3.directCO2Kg}} kg CO₂。在封闭物理参考篮子（{{input.physicalParameters.closedBasketProductAUnits}} 单位产品 A 加 {{input.physicalParameters.closedBasketProductBUnits}} 单位产品 B）内，系统自产与自用的再生铝均为 {{evaluated.closedBasketSecondaryAlBalanceKg.exact}} kg，无需外部废料进出口，直接按物理过程加总的真实二氧化碳总排放严格等于 {{evaluated.directPhysicalClosedBasketCO2Kg.exact}} kg CO₂。无论切换哪一种系统模型，只要对同一封闭物理篮子求和，三种模型给出的总排放均严格守恒为 {{evaluated.directPhysicalClosedBasketCO2Kg.exact}} kg CO₂——系统模型改变的是单品记账分摊与边际归属，而非整个封闭系统的物理排放。"
+    },
+    {
+      "id": "cl-w2-3-1-trio-ranking-inversion",
+      "kind": "calculation",
+      "scope": "同一物理清单在截断法、APOS（70/30）与后果模型下的精确矩阵解与产品排序翻转",
+      "evidenceIds": [],
+      "evidenceLinks": [],
+      "premiseIds": [
+        "cl-w2-3-1-trio-setup-and-conservation"
+      ],
+      "conceptIds": [
+        "cn-system-model",
+        "cn-allocation",
+        "cn-cutoff",
+        "cn-apos"
+      ],
+      "mappingIds": [],
+      "caveats": [
+        "APOS 营收比（7:3）与后果模型的废料供给刚性及 1:1 替代原生铝前提均为本教学算例显式约定；APOS 矩阵系按营收分配后的排放表示而非完整质量平衡联合过程，后果矩阵系净原生铝系统扩展而非市场均衡模型，改变价格比或供给约束将改变具体数值与翻转幅度。"
+      ],
+      "reasoning": "对同一组物理单元过程分别构造截断法、APOS 与后果模型三套 4×4 技术圈矩阵并精确求逆，直接显示相同产品对 A 与 B 在不同链接规则下的精确结果差与正负翻转。",
+      "textTemplate": "保持底层单元过程物理清单不变，仅按不同背景数据库系统模型的链接规则重新表达技术圈矩阵，单单位产品 A 与产品 B 的精确结果即发生剧烈分叉乃至排序翻转。在截断法 [100:0] 下，废铝离开产品 A 时不带上游原生铝负担，产品 A 承担全部原生铝与自身加工排放计 {{evaluated.cutoff.productACO2Kg.exact}} kg CO₂，产品 B 仅承担自身原生铝、重熔与加工排放计 {{evaluated.cutoff.productBCO2Kg.exact}} kg CO₂，差值（B 减 A）为 {{evaluated.cutoff.differenceBMinusACO2Kg.exact}} kg CO₂，再生料占比高的产品 B 单单位建模排放显著更低。在分配至取代点（APOS）下，将产品 A 与 0.8 kg 废铝重熔合并为联合处理活动，按 {{input.aposAllocation.revenueProductACU}}:{{input.aposAllocation.revenueSecondaryAlBundleCU}}（70%/30%）经济分配把部分上游原生铝与加工负担带入再生铝，结果变为产品 A {{evaluated.apos.productACO2Kg.exact}} kg CO₂ 对产品 B {{evaluated.apos.productBCO2Kg.exact}} kg CO₂，差值收窄至 {{evaluated.apos.differenceBMinusACO2Kg.exact}} kg CO₂。而在废铝供给受约束、边际铝源为原生铝的后果模型下，产品 A 提供的废铝重熔替代 0.6 kg 边际原生铝从而降至 {{evaluated.consequential.productACO2Kg.exact}} kg CO₂，产品 B 挪用稀缺再生铝迫使其他用户增用边际原生铝从而升至 {{evaluated.consequential.productBCO2Kg.exact}} kg CO₂，差值（B 减 A）翻转为 +{{evaluated.consequential.differenceBMinusACO2Kg.exact}} kg CO₂——同一对产品仅因系统模型切换，产品 A 跨模型相差 {{evaluated.rankingSpreadProductACO2Kg.exact}} kg、产品 B 相差 {{evaluated.rankingSpreadProductBCO2Kg.exact}} kg，单单位建模 CO₂ 排序从“B 显著低于 A”完全反转为“A 显著低于 B”。"
+    }
+  ]
+}
