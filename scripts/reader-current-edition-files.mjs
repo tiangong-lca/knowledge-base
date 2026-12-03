@@ -71,13 +71,21 @@ export async function readReadableBookFiles(root, fixedFiles) {
 }
 
 // Replay editorial fingerprints against their original runtime manifest only after
-// verifying the complete authorized security-maintenance manifest. Raw file reads
-// and inspectReadableBookEdition keep reporting the actual current source bytes.
+// verifying an exact authorized security/styling maintenance manifest (retaining the
+// frozen 2026-11-21 snapshot manifest projection alongside the current manifest).
+// Raw file reads and inspectReadableBookEdition keep reporting actual current bytes.
 export async function readReadableBookHistoryFiles(root, fixedFiles) {
   const files = await readReadableBookFiles(root, fixedFiles);
   const manifest = files.get('package.json');
-  if (manifest && sha256(manifest) === '49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a') {
+  const manifestSha = manifest && sha256(manifest);
+  if (manifestSha === '49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a') {
     files.set('package.json', Buffer.from(manifest.toString().replace('"next": "16.4.6"', '"next": "16.4.4"')));
+  } else if (manifestSha === '24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b') {
+    files.set('package.json', Buffer.from(manifest.toString()
+      .replace('"next": "16.4.6"', '"next": "16.4.4"')
+      .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
+      .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
+      .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"')));
   }
   return files;
 }

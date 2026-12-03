@@ -6,12 +6,18 @@ import test from 'node:test';
 import { inspectReadableBookEdition, sha256 } from './reader-current-edition.mjs';
 import { readReadableBookFiles, readReadableBookHistoryFiles } from './reader-current-edition-files.mjs';
 
-const currentManifestSha = '49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a';
+const currentManifestSha = '24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b';
+const checkpointManifestSha = '49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a';
 const historicalManifestSha = '6c45509459669d6cf9bb739b3fdce9c189c18ab836748ea6fe5ee0d86aec7d7d';
 
-test('security maintenance preserves actual source bytes and only projects the exact manifest for editorial replay', async () => {
+test('security and styling maintenance preserves actual source bytes and only projects authorized manifests for editorial replay', async () => {
   const manifest = await readFile(new URL('../package.json', import.meta.url));
   assert.equal(sha256(manifest), currentManifestSha);
+  const checkpointManifest = Buffer.from(manifest.toString()
+    .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
+    .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
+    .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"'));
+  assert.equal(sha256(checkpointManifest), checkpointManifestSha);
   const [catalog, readings, literature] = await Promise.all([
     readFile(new URL('../knowledge/catalog.json', import.meta.url), 'utf8').then(JSON.parse),
     readFile(new URL('../knowledge/research/readings.json', import.meta.url), 'utf8').then(JSON.parse),
@@ -32,7 +38,9 @@ test('security maintenance preserves actual source bytes and only projects the e
     }
     const variants = [
       [manifest, historicalManifestSha],
+      [checkpointManifest, historicalManifestSha],
       [Buffer.from(manifest.toString().replace('"next": "16.4.6"', '"next": "16.4.7"')), null],
+      [Buffer.from(manifest.toString().replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.6"')), null],
       [Buffer.from(manifest.toString().replace('"private": true', '"private": true, "extra": true')), null],
     ];
     for (const [bytes, expectedHistorySha] of variants) {

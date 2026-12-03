@@ -17,7 +17,7 @@ checkPaths:
   - "package.json"
   - ".github/**"
 lastReviewedAt: 2026-12-03
-lastReviewedCommit: a6a1c124aae6bd65b006d73db0a4bdb42b40211b
+lastReviewedCommit: 9bc6ccf8d4cfc2ba43608f8271c6c752a88d6ba4
 ---
 
 # Publication architecture
@@ -1099,16 +1099,22 @@ are excluded from Git and the website. The replay is tested on macOS arm64;
 Linux x64 and Windows x64 replay results are unqualified. No app server, GUI,
 macro, hosted operation or package-install lifecycle is part of the driver.
 
-The Next.js 16.4.6 security maintenance in #186 preserves actual source hashing
-through `readReadableBookFiles` and `inspectReadableBookEdition`. Editorial
-predecessor validation explicitly uses `readReadableBookHistoryFiles`, which
-verifies the complete authorized manifest SHA-256
-`49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a`
-before reconstructing the original Next.js 16.4.4 manifest bytes for historical
+The Next.js 16.4.6 security maintenance in #186 and the styling patch maintenance
+(`@tailwindcss/postcss@4.3.5`, `tailwindcss@4.3.5`, `postcss@8.5.33`, superseding
+Dependabot #284) in #408 preserve actual source hashing through
+`readReadableBookFiles` and `inspectReadableBookEdition`. Editorial predecessor
+validation explicitly uses `readReadableBookHistoryFiles`, which verifies the
+complete authorized manifest SHA-256
+(`49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a` for the frozen
+`checkpoint-2026-11-21` snapshot and
+`24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b` for the current
+manifest) before reconstructing the original baseline manifest bytes for historical
 replay. Other manifest changes retain their real bytes and encounter the existing
-history guards. The original scientific baselines and reviewed receipts retain
-their identities. Builds execute the actual installed patched framework, and
-exported source identity continues to describe the actual Git state.
+history guards. Compiled `asset:reader-css` remains byte-identical
+(`d68d405ab3707ddda5feb7b0a3cac00ccabe0cc6533432dfa88df1e67daaef84`), original
+scientific baselines and reviewed receipts retain their identities, builds execute
+the actual installed patched dependencies, and exported source identity continues
+to describe the actual Git state.
 
 Next.js App Router, Fumadocs MDX/UI, React, TypeScript and Tailwind produce a static site. Chinese was the initial publication language; on 2026-11-23 (`#246`) the user authorized a meaning-equivalent English edition adopting the workspace `docs`/`tidas` bilingual routing pattern (`/zh/**` and `/en/**` full prefixes, `/` as Chinese `x-default` home, `/zh/` canonical to `/`, client-side language negotiation on `/` using `tiangong.manual-language`, hreflang restricted to published counterparts, and no edge language redirects), while retaining client-side per-language static search (no external hosted search service) and keeping `/downloads/manifest.json` intact for EdgeOne verification. Exact compatible dependencies and the pnpm lockfile are authoritative.
 

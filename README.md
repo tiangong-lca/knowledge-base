@@ -15,7 +15,7 @@ checkPaths:
   - "app/**"
   - "scripts/**"
 lastReviewedAt: 2026-12-03
-lastReviewedCommit: 8c162f72f1a415b48a2bef7042c13634c561de82
+lastReviewedCommit: 9bc6ccf8d4cfc2ba43608f8271c6c752a88d6ba4
 ---
 
 # LCA Living Knowledge Base and Review
