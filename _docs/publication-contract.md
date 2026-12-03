@@ -17,7 +17,7 @@ checkPaths:
   - "scripts/**"
   - "releases/**"
 lastReviewedAt: 2026-12-03
-lastReviewedCommit: e4d09d35af08b1e1a57bd227fcf27738879e74b7
+lastReviewedCommit: 218485c19a1c41d80ea2d67059df28268d5424fe
 ---
 
 # Publication contract
