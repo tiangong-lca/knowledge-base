@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "caseId": "CASE-BIOGENIC-CARBON-ACCOUNTING",
+  "version": "1.0.0",
+  "inputFile": "biogenic-carbon-accounting-v1.json",
+  "approvedInputSha256": "229f622ae2c359e27f3f5345f7e70821e9e6970cdcf74b0f46899dd2dfbfbf80",
+  "reviewedAt": "2026-12-03",
+  "reviewKind": "agent-source-check",
+  "claims": [
+    {
+      "id": "cl-w2-3-2-biogenic-static-and-mixed-trap",
+      "kind": "calculation",
+      "scope": "假想木梁在 0/0 与 −1/+1 静态口径下的全周期一致性及混用口径制造的 −1,760 kg 虚假碳信用误差",
+      "evidenceIds": [],
+      "evidenceLinks": [],
+      "premiseIds": [
+        "cl-w2-2-1-biogenic-static-vs-dynamic"
+      ],
+      "conceptIds": [
+        "cn-system-boundary",
+        "cn-inventory-balance"
+      ],
+      "mappingIds": [],
+      "caveats": [
+        "木梁质量、含碳率与化石排放均为作者设定的教学假想数值；基线假设报废完全氧化为 CO₂，未计厌氧填埋甲烷释放、土地利用变化土壤碳债或反照率变化，且 0/0 与 −1/+1 的全周期一致仅在所有生命周期模块采用同一口径时成立。"
+      ],
+      "reasoning": "按标准整数化学计量比 44/12 把 480 kg 生物源碳换算为 1,760 kg 生物源 CO₂，并在全生命周期内分别核对 0/0、−1/+1 与“上游 −1/+1 拼接下游 0/0”混用算式。",
+      "textTemplate": "为把生物源碳的 0/0 口径、−1/+1 口径与动态时间截断差异算清，本附录设定一根绝干质量 {{input.product.dryMassKg}} kg、含生物源碳 {{evaluated.biogenicCarbonKg.exact}} kg（含碳率 50%）的假想结构木梁，按标准整数化学计量比 {{input.product.co2ToCMolarMassNumerator}}/{{input.product.co2ToCMolarMassDenominator}} 对应恰好 {{evaluated.biogenicCO2StoichiometricKg.exact}} kg 生物源 CO₂；其化石供应链排放为摇篮到大门（A1—A3）{{input.product.fossilUpstreamA1ToA3KgCO2}} kg CO₂ 加报废阶段（C1—C4）{{input.product.fossilEndOfLifeC1ToC4KgCO2}} kg CO₂，全周期化石排放合计 {{evaluated.fossilTotalKgCO2.exact}} kg CO₂。在静态 0/0 口径下，摇篮到大门计 +{{evaluated.staticZeroZero.cradleToGateKgCO2.exact}} kg、报废计 +{{evaluated.staticZeroZero.endOfLifeKgCO2.exact}} kg，全周期合计 +{{evaluated.staticZeroZero.cradleToGraveKgCO2.exact}} kg CO₂；在静态 −1/+1 口径下，摇篮到大门因计入吸收呈强烈负值 {{evaluated.staticMinusOnePlusOne.cradleToGateKgCO2.exact}} kg，报废阶段计入 +{{evaluated.biogenicCO2StoichiometricKg.exact}} kg 生物源氧化与 +{{input.product.fossilEndOfLifeC1ToC4KgCO2}} kg 化石排放合计 +{{evaluated.staticMinusOnePlusOne.endOfLifeKgCO2.exact}} kg，全周期合计仍严格等于 +{{evaluated.staticMinusOnePlusOne.cradleToGraveKgCO2.exact}} kg CO₂，两种静态口径在全周期终点完全一致。真正制造碳账本幻觉的是跨模块混用口径：若上游借 −1/+1 记入 −{{evaluated.biogenicCO2StoichiometricKg.exact}} kg 吸收得 {{evaluated.staticMinusOnePlusOne.cradleToGateKgCO2.exact}} kg，下游却按 0/0 仅记化石报废 +{{input.product.fossilEndOfLifeC1ToC4KgCO2}} kg，全周期就会凭空变成 {{evaluated.mixedConventionError.cradleToGraveKgCO2.exact}} kg CO₂，凭空捏造出 {{evaluated.mixedConventionError.phantomErrorKgCO2.exact}} kg CO₂ 的虚假碳信用误差。"
+    },
+    {
+      "id": "cl-w2-3-2-biogenic-dynamic-horizon-flip",
+      "kind": "calculation",
+      "scope": "Joos 等（2013）脉冲响应下固定时间界 TH=100 与 TH=500 的暂存翻转及滞后再生增温复算",
+      "evidenceIds": [],
+      "evidenceLinks": [],
+      "premiseIds": [
+        "cl-w2-3-2-biogenic-static-and-mixed-trap",
+        "cl-w2-2-1-gwpbio-residues-and-truncation"
+      ],
+      "conceptIds": [
+        "cn-climate-pulse-response",
+        "cn-climate-gwp",
+        "cn-time-roles"
+      ],
+      "mappingIds": [],
+      "caveats": [
+        "动态积分采用 Joos 等（2013）多指数 CO₂ 脉冲响应参数（与附录 C《气候数值的重建》采用同一组系数）；为隔离生物源碳时序效应，300 kg 化石 CO₂（上游 240 kg 加报废 60 kg）统一作为 t = 0 参考脉冲处理；滞后 50 年再生采用 t = 50 年瞬时吸收脉冲的教学简化（若等量再生在 0—50 年内连续分布，增温系数会更小但仍严格为正），且截断时间界 TH 属规范性政策选择而非物理截止点。"
+      ],
+      "reasoning": "对同一根木梁的吸收与释放脉冲对分别在 TH = 100 年与 TH = 500 年窗内以 expm1 解析积分 Joos 2013 响应函数，并检验先排放后滞后 50 年再生的反向时序。",
+      "textTemplate": "将同一根木梁带入基于 Joos 等（2013）CO₂ 脉冲响应函数的固定时间界动态核算（I(100) = {{evaluated.dynamic.th100.referenceIntegralYr}} 年，I(500) = {{evaluated.dynamic.th500.referenceIntegralYr}} 年），暂存收益对截断时间界（TH）的极端敏感性立刻显露。在 TH = 100 年下，若 t = 0 吸收并于 t_s = 0、20、50、80、100 年氧化，生物源相对强迫因子分别为 {{evaluated.dynamic.th100.storage.t0.relativeForcingFactor}}、{{evaluated.dynamic.th100.storage.t20.relativeForcingFactor}}、{{evaluated.dynamic.th100.storage.t50.relativeForcingFactor}}、{{evaluated.dynamic.th100.storage.t80.relativeForcingFactor}} 与 {{evaluated.dynamic.th100.storage.t100.relativeForcingFactor}}，对应总足迹由 +{{evaluated.dynamic.th100.storage.t0.totalLifecycleKgCO2e}} kg CO₂-eq 一路降至 t_s = 50 年的 {{evaluated.dynamic.th100.storage.t50.totalLifecycleKgCO2e}} 与 t_s = 100 年的 {{evaluated.dynamic.th100.storage.t100.totalLifecycleKgCO2e}} kg CO₂-eq——表面呈现与永久碳移除无异的 −1.000000 系数，实因释放恰好落在 100 年截断窗边缘而被截去。只要把同一根 t_s = 100 年木梁改按 TH = 500 年评估，相对强迫因子即从 −1.000000 收缩为 {{evaluated.dynamic.th500.storage.t100.relativeForcingFactor}}（生物源抵扣仅 {{evaluated.dynamic.th500.storage.t100.biogenicEquivKgCO2e}} kg CO₂-eq），全周期动态总足迹由强烈负值翻转为正值 +{{evaluated.dynamic.th500.storage.t100.totalLifecycleKgCO2e}} kg CO₂-eq。反之，若采伐即释放 +{{evaluated.biogenicCO2StoichiometricKg.exact}} kg 生物源 CO₂（t = 0）而林分在 t = 50 年后才再生补齐，则在 TH = 100 年内不仅不具备碳中性，反而额外增加 +{{evaluated.dynamic.th100.delayedRegrowth50Yr.biogenicEquivKgCO2e}} kg CO₂-eq 生物源净增温，令总足迹升至 +{{evaluated.dynamic.th100.delayedRegrowth50Yr.totalLifecycleKgCO2e}} kg CO₂-eq（TH = 500 年下仍增加 +{{evaluated.dynamic.th500.delayedRegrowth50Yr.biogenicEquivKgCO2e}} kg、合计 +{{evaluated.dynamic.th500.delayedRegrowth50Yr.totalLifecycleKgCO2e}} kg CO₂-eq）。"
+    }
+  ]
+}

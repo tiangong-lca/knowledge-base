@@ -13083,6 +13083,28 @@
         "Both the 7:3 APOS revenue ratio and the Consequential constrained-scrap / 1:1 primary aluminum substitution premises are explicit teaching stipulations; the APOS matrix is an allocated-emission representation rather than a mass-balanced joint process, and the Consequential matrix is a net-primary-aluminum system expansion rather than a market-equilibrium model, so altering price ratios or relaxing supply constraints shifts both magnitudes and inversion points."
       ],
       "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "cl-w2-3-2-biogenic-static-and-mixed-trap",
+      "status": "published",
+      "zhDigest": "a5bd7f29da7391cac06a84ba28d43dfe5e745f9d2ff835b82412cc1b3a3ec4fc",
+      "text": "To separate static 0/0 accounting, static −1/+1 accounting, and dynamic time-horizon truncation cleanly, this appendix specifies a stylized structural timber beam with 960 kg dry mass and 480 kg biogenic carbon (50% carbon content), corresponding under the standard integer stoichiometric ratio 44/12 to exactly 1,760 kg of biogenic CO₂. Fossil supply-chain emissions total 300 kg CO₂: 240 kg cradle-to-gate (A1–A3) plus 60 kg at end of life (C1–C4). Under the static 0/0 convention, cradle-to-gate reports +240 kg and end of life reports +60 kg, summing to +300 kg CO₂ cradle-to-grave. Under the static −1/+1 convention, cradle-to-gate swings strongly negative to −1,520 kg once uptake is booked, and end of life totals +1,820 kg CO₂ (+1,760 kg from biogenic oxidation plus +60 kg fossil emissions), yet the full cradle-to-grave total remains strictly identical at +300 kg CO₂. What fabricates an accounting mirage is splicing conventions across modules: booking −1,760 kg of uptake upstream under −1/+1 (−1,520 kg at the factory gate) while pairing it with a 0/0 end-of-life module (+60 kg fossil only) drops the reported cradle-to-grave score to −1,460 kg CO₂, conjuring a phantom −1,760 kg CO₂ credit error out of thin air.",
+      "scope": "Cradle-to-grave equivalence between static 0/0 and −1/+1 conventions on a stylized timber beam and the phantom −1,760 kg CO₂ credit error from mixing conventions",
+      "caveats": [
+        "The beam mass, carbon fraction, and fossil emissions are author-stipulated teaching parameters; the baseline assumes complete oxidation to CO₂ at end of life with no anaerobic landfill CH₄, land-use-change soil-carbon debt, or albedo shift, and cradle-to-grave agreement between 0/0 and −1/+1 holds only when every life-cycle module follows one consistent convention."
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "cl-w2-3-2-biogenic-dynamic-horizon-flip",
+      "status": "published",
+      "zhDigest": "0aa43d9ce869cc74a7777ca72ee0d5eaef3ecd805cb1accf9cdc5ba7e5348a9e",
+      "text": "Evaluating that exact same timber beam under fixed-horizon dynamic radiative forcing using the Joos et al. (2013) multi-exponential CO₂ impulse response function (I(100) = 52.355389 yr, I(500) = 183.637518 yr) immediately exposes how sharply temporary storage credits hinge on the chosen time horizon (TH). At TH = 100 yr, biogenic uptake at t = 0 followed by oxidation at t_s = 0, 20, 50, 80, and 100 yr yields relative forcing factors of 0.000000, −0.160431, −0.421916, −0.727981, and −1.000000, pulling the total life-cycle footprint down from +300.00 kg CO₂-eq to −442.57 kg at t_s = 50 yr and −1,460.00 kg CO₂-eq at t_s = 100 yr—numerically mimicking permanent carbon removal only because the oxidation pulse falls right onto the 100-year truncation boundary. Extending the horizon for that identical t_s = 100 yr beam to TH = 500 yr shrinks the relative forcing factor from −1.000000 to −0.157410 (a biogenic credit of just −277.04 kg CO₂-eq), flipping the horizon-weighted life-cycle footprint from strongly negative back to a positive +22.96 kg CO₂-eq. Conversely, reversing the timing—releasing +1,760 kg biogenic CO₂ at harvest (t = 0) and recovering it through forest regrowth 50 years later (t = 50 yr)—breaks carbon neutrality and adds +742.57 kg CO₂-eq of net warming under TH = 100 yr, raising the total footprint to +1,042.57 kg CO₂-eq (and still adding +136.34 kg to reach +436.34 kg CO₂-eq under TH = 500 yr).",
+      "scope": "Fixed-horizon dynamic radiative forcing sign flip between TH = 100 yr and TH = 500 yr and positive warming penalty from 50-year delayed regrowth under Joos et al. (2013) CO₂ IRF",
+      "caveats": [
+        "Dynamic integration uses the same Joos et al. (2013) multi-exponential CO₂ IRF coefficients as Appendix C (Climate Numerical Reconstruction); all 300 kg of fossil CO₂ (240 kg upstream plus 60 kg end-of-life) are placed as t = 0 reference pulses to isolate biogenic timing; the 50-year delayed-regrowth check uses an illustrative instantaneous pulse at t = 50 yr (continuous forest regrowth distributed across years 0–50 produces a smaller but still strictly positive warming penalty); and the fixed truncation horizon TH is a normative policy choice rather than a physical cut-off."
+      ],
+      "reviewedAt": "2026-12-03"
     }
   ]
 }

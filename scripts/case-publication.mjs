@@ -24,6 +24,7 @@ import { electricityServiceInputShape, validateElectricityServiceCase, evaluateE
 import { nativeExchangeInputShape, validateNativeExchangeCase, evaluateNativeExchangeCase, validateNativeExchangeFacts } from './native-exchange.mjs';
 import { wallExtensionInputShape, validateWallExtensionCase, evaluateWallExtensionCase, validateWallExtensionFacts, validateWallExtensionParentLink } from './wall-extension.mjs';
 import { systemModelTrioInputShape, validateSystemModelTrioCase, evaluateSystemModelTrioCase, validateSystemModelTrioFacts } from './system-model-trio-case.mjs';
+import { biogenicCarbonAccountingInputShape, validateBiogenicCarbonAccountingCase, evaluateBiogenicCarbonAccountingCase, validateBiogenicCarbonAccountingFacts } from './biogenic-carbon-accounting-case.mjs';
 
 // Every nested object has an explicit schema. Unknown fields never enter public
 // downloads or the approved-input hash, including capture/private metadata.
@@ -161,6 +162,9 @@ const caseAdapters = new Map([
   ['CASE-SYSTEM-MODEL-TRIO', { shape: systemModelTrioInputShape, validate: validateSystemModelTrioCase,
     context: input => ({ evaluated: evaluateSystemModelTrioCase(input) }),
     validateFacts: validateSystemModelTrioFacts }],
+  ['CASE-BIOGENIC-CARBON-ACCOUNTING', { shape: biogenicCarbonAccountingInputShape, validate: validateBiogenicCarbonAccountingCase,
+    context: input => ({ evaluated: evaluateBiogenicCarbonAccountingCase(input) }),
+    validateFacts: validateBiogenicCarbonAccountingFacts }],
 ]);
 function caseAdapter(spec) {
   const adapter = object(spec) && caseAdapters.get(spec.caseId);
