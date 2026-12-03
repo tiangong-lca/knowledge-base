@@ -1,0 +1,64 @@
+{
+  "caseId": "CASE-BIOGENIC-CARBON-ACCOUNTING",
+  "version": "1.0.0",
+  "model": "stylized-timber-beam-biogenic-accounting-v1",
+  "createdAt": "2026-12-03",
+  "status": "hypothetical-teaching-model",
+  "numericProvenanceDefault": "Author-stipulated timber-beam teaching parameters combined with Joos et al. (2013) multi-exponential CO2 impulse response coefficients (verified in the existing climate-metrics primary-source record). Static balances use exact rational arithmetic; dynamic fixed-horizon integrals use IEEE-754 double-precision expm1 rounded to explicit display precision.",
+  "units": {
+    "mass": "kg",
+    "emissions": "kg CO2",
+    "dynamicEmissions": "kg CO2-eq",
+    "time": "yr",
+    "factor": "dimensionless"
+  },
+  "product": {
+    "functionalUnit": "1 stylized structural timber beam delivered, used for storage duration t_s, and oxidized completely at end of life",
+    "dryMassKg": "960",
+    "biogenicCarbonFraction": "0.5",
+    "biogenicCarbonKg": "480",
+    "co2ToCMolarMassNumerator": "44",
+    "co2ToCMolarMassDenominator": "12",
+    "fossilUpstreamA1ToA3KgCO2": "240",
+    "fossilEndOfLifeC1ToC4KgCO2": "60"
+  },
+  "irfCo2Parameters": {
+    "sourceNote": "Joos et al. (2013) Table 5 multi-model mean CO2 IRF (a0 + sum a_i exp(-t/tau_i)); verified independently in climate-metrics-v1.json (not modified).",
+    "a0": "0.2173",
+    "terms": [
+      {
+        "weight": "0.2240",
+        "tauYears": "394.4"
+      },
+      {
+        "weight": "0.2824",
+        "tauYears": "36.54"
+      },
+      {
+        "weight": "0.2763",
+        "tauYears": "4.304"
+      }
+    ]
+  },
+  "dynamicScenarios": {
+    "horizonsYears": [
+      "100",
+      "500"
+    ],
+    "storageDurationsYears": [
+      "0",
+      "20",
+      "50",
+      "80",
+      "100"
+    ],
+    "delayedRegrowthLagYears": "50"
+  },
+  "premises": [
+    "All fossil supply-chain emissions (240 kg CO2 cradle-to-gate + 60 kg CO2 end-of-life = 300 kg CO2) are treated as t = 0 reference pulses to isolate biogenic carbon conventions and timing.",
+    "Using the standard integer stoichiometric ratio 44/12, complete oxidation converts 480 kg biogenic carbon to exactly 1,760 kg biogenic CO2; zero methane from anaerobic landfilling is modeled in this baseline check.",
+    "Under fixed-horizon dynamic LCA (Levasseur et al. 2010), biogenic uptake at t = 0 (-U) and delayed oxidation at t = t_s (+U) yield relative cumulative radiative forcing factor f_delay(t_s, TH) = [I(max(0, TH - t_s)) - I(TH)] / I(TH).",
+    "Under an illustrative instantaneous delayed-regrowth pulse (release +U at t = 0 followed by regrowth uptake -U at t = 50 yr), net cumulative radiative forcing factor is f_regrowth(50, TH) = [I(TH) - I(TH - 50)] / I(TH) > 0, demonstrating that biogenic carbon is not climate-neutral when regrowth lags emission (continuous regrowth distributed across years 0-50 yields a smaller but still strictly positive factor).",
+    "No land-use-change soil carbon debt, albedo change, or non-CO2 greenhouse gases are included in this minimal arithmetic check."
+  ]
+}

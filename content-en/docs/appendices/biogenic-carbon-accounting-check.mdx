@@ -1,0 +1,41 @@
+---
+title: Biogenic Carbon Static and Dynamic Accounting Check
+description: Using a stylized structural timber beam (960 kg dry mass, 480 kg biogenic carbon = 1,760 kg biogenic CO₂, and 300 kg fossil CO₂), verify cradle-to-grave equivalence between static 0/0 and −1/+1 conventions, the phantom −1,760 kg credit error created by splicing conventions, the TH = 100 vs. TH = 500 yr dynamic sign flip under Joos et al. (2013), and the positive warming penalty from 50-year delayed regrowth.
+---
+
+## Static 0/0 vs. −1/+1 Equivalence and the Mixed-Convention Trap [#static-conventions-and-mixed-trap]
+
+<Prose ids="cl-w2-3-2-biogenic-static-and-mixed-trap" />
+
+Table 1. Exact cradle-to-grave balance of the stylized structural timber beam (960 kg dry mass, 480 kg biogenic carbon = 1,760 kg biogenic CO₂; upstream fossil A1–A3 = 240 kg CO₂; end-of-life fossil C1–C4 = 60 kg CO₂) across static 0/0, static −1/+1, and a mismatched cross-module splice (all product parameters are author-stipulated teaching values).
+
+| Accounting Convention | Cradle-to-Gate A1–A3 (kg CO₂) | End-of-Life C1–C4 (kg CO₂) | Cradle-to-Grave Total (kg CO₂) | Error vs. True Balance (kg CO₂) | Review Diagnostic |
+| --- | --- | --- | --- | --- | --- |
+| Static 0/0 (uptake and oxidation both zero) | +240 | +60 | +300 | 0 | Internally consistent; carries no temporary-storage or delayed-regrowth timing information |
+| Static −1/+1 (−1,760 uptake, +1,760 oxidation) | −1,520 | +1,820 | +300 | 0 | Matches 0/0 identically over the full life cycle; never quote truncated A1–A3 as net removal |
+| **Mismatched splice (−1/+1 upstream + 0/0 EoL)** | **−1,520** | **+60** | **−1,460** | **−1,760 (phantom credit error)** | **Drops end-of-life biogenic oxidation across modules, inventing 1,760 kg of phantom removal** |
+
+## Dynamic Time-Horizon Sign Flip (TH = 100 vs. 500 yr) and Delayed Regrowth [#dynamic-horizon-flip-and-delayed-regrowth]
+
+<Prose ids="cl-w2-3-2-biogenic-dynamic-horizon-flip" />
+
+Table 2. Fixed-horizon dynamic radiative forcing for the exact same timber beam under the Joos et al. (2013) multi-exponential CO₂ impulse response function (a0 = 0.2173, a = [0.2240, 0.2824, 0.2763], τ = [394.4, 36.54, 4.304] yr; reference integrals I(100) = 52.355389 yr and I(500) = 183.637518 yr). All 300 kg of fossil CO₂ are placed at t = 0 to isolate biogenic carbon timing; uptake (−1,760 kg) occurs at t = 0 and oxidation (+1,760 kg) at t = t_s, with relative forcing factor f_delay(t_s, TH) = [I(max(0, TH − t_s)) − I(TH)] / I(TH).
+
+| Storage Duration t_s | TH = 100 Remaining Integral I(100 − t_s) (yr) | TH = 100 Factor f_delay | TH = 100 Biogenic Equiv. (kg CO₂-eq) | TH = 100 Total Footprint (kg CO₂-eq) | TH = 500 Remaining Integral I(500 − t_s) (yr) | TH = 500 Factor f_delay | TH = 500 Biogenic Equiv. (kg CO₂-eq) | TH = 500 Total Footprint (kg CO₂-eq) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 yr | 52.355389 | 0.000000 | 0.00 | +300.00 | 183.637518 | 0.000000 | 0.00 | +300.00 |
+| 20 yr | 43.955972 | −0.160431 | −282.36 | +17.64 | 177.998028 | −0.030710 | −54.05 | +245.95 |
+| 50 yr | 30.265817 | −0.421916 | −742.57 | −442.57 | 169.411538 | −0.077468 | −136.34 | +163.66 |
+| 80 yr | 14.241680 | −0.727981 | −1,281.25 | −981.25 | 160.661617 | −0.125116 | −220.20 | +79.80 |
+| **100 yr** | **0.000000** | **−1.000000** | **−1,760.00** | **−1,460.00** | **154.731187** | **−0.157410** | **−277.04** | **+22.96** |
+
+Do not conflate the two occurrences of −1,460 across Tables 1 and 2: Table 1’s −1,460 kg CO₂ is an invalid accounting error caused by dropping end-of-life biogenic oxidation across mismatched modules, whereas Table 2’s −1,460.00 kg CO₂-eq is a valid fixed-horizon dynamic calculation at t_s = 100 yr and TH = 100 yr. The two values coincide purely because neither sum captures the +1,760 kg oxidation pulse—by cross-module omission in Table 1, and by reaching the 100-year truncation boundary in Table 2—and the dynamic value immediately flips to +22.96 kg CO₂-eq once the horizon expands to TH = 500 yr.
+
+Table 3. Sign inversion between forward storage (uptake at t = 0, oxidation at t = 50 yr) and delayed regrowth (release at t = 0, illustrative instantaneous regrowth uptake at t = 50 yr) under TH = 100 yr and TH = 500 yr, where f_regrowth(50, TH) = [I(TH) − I(TH − 50)] / I(TH) = −f_delay(50, TH).
+
+| Timing Direction (50-yr Separation) | Pulse Order | TH = 100 Factor | TH = 100 Biogenic Equiv. (kg CO₂-eq) | TH = 100 Total Footprint (kg CO₂-eq) | TH = 500 Factor | TH = 500 Biogenic Equiv. (kg CO₂-eq) | TH = 500 Total Footprint (kg CO₂-eq) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Forward storage (t_s = 50 yr) | t = 0 uptake −1,760; t = 50 yr release +1,760 | −0.421916 | −742.57 | −442.57 | −0.077468 | −136.34 | +163.66 |
+| **Delayed regrowth (50-yr lag)** | **t = 0 release +1,760; t = 50 yr uptake −1,760** | **+0.421916** | **+742.57** | **+1,042.57** | **+0.077468** | **+136.34** | **+436.34** |
+
+For empirical forestry, harvest-residue, land-use-change, and carbon-removal context—and for the primary-source Joos et al. (2013) IRF verification—see [Biogenic Carbon, Land-Use Change, and Carbon Dioxide Removal](/en/docs/book/biogenic-carbon-luc-and-cdr/), [Climate Equivalence](/en/docs/book/climate-equivalence/), and [Climate Numerical Reconstruction](/en/docs/appendices/climate-numerical-reconstruction/); core definitions appear under <ConceptRef id="cn-climate-pulse-response" />, <ConceptRef id="cn-climate-gwp" />, and <ConceptRef id="cn-time-roles" />.
