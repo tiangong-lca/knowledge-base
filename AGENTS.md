@@ -14,7 +14,7 @@ checkPaths:
   - ".docpact/config.yaml"
   - "_docs/**"
 lastReviewedAt: 2026-12-03
-lastReviewedCommit: 51b4548a905fab855d6113bbcfdcdf90c37ab422
+lastReviewedCommit: 76ed29a34f5f57db67da4814db886ac867c50331
 ---
 
 # Knowledge Base contributor contract
