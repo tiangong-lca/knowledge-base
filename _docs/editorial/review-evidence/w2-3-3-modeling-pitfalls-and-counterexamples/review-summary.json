@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "W2-3.3",
+  "issue": "tiangong-lca/knowledge-base#400",
+  "date": "2026-12-03",
+  "protocol": "Triple-Channel Context-Isolated Blind Audit (R1) + Dual-App Template D Isolated Remediation Verification (R2)",
+  "rounds": [
+    {
+      "round": "R1",
+      "frozenWorktreePreManifestSha256": "664092d4b2877e3ce0d3bcf610b14116d1bacb956adec2554461a2ec3302bdce",
+      "channels": [
+        {
+          "channel": "ChatGPT.app Codex (GPT-6.2 Astra High, Full access)",
+          "postManifestSha256": "664092d4b2877e3ce0d3bcf610b14116d1bacb956adec2554461a2ec3302bdce",
+          "preEqualsPost": true,
+          "verdict": "BLOCKED",
+          "blockingCount": 1,
+          "majorCount": 5,
+          "minorCount": 8,
+          "blockingSummary": "M9 unescaped GWP* inside bold Markdown corrupted rendering to nested <em> and stray trailing * in ZH/EN Appendix M and Print."
+        },
+        {
+          "channel": "DeepSeek Harness.app (DeepSeek V4.1 Flash Max, 完全权限)",
+          "postManifestSha256": "664092d4b2877e3ce0d3bcf610b14116d1bacb956adec2554461a2ec3302bdce",
+          "preEqualsPost": true,
+          "verdict": "BLOCKED",
+          "blockingCount": 1,
+          "majorCount": 1,
+          "minorCount": 10,
+          "blockingSummary": "Same M9 unescaped GWP* inside bold Markdown corrupting bold label in ZH/EN Appendix M and Print; plus preprint status disclosure in reading note."
+        },
+        {
+          "channel": "Internal Cross-Link & Factual Auditor (research subagent eb1b70e0)",
+          "verdict": "BLOCKED",
+          "blockingCount": 1,
+          "majorCount": 4,
+          "minorCount": 6,
+          "blockingSummary": "Same M9 GWP* Markdown emphasis defect; verified 0 broken links, exact 61 units, and unchanged asset:reader-css (d68d405a...)."
+        }
+      ],
+      "remediationsApplied": [
+        "Escaped GWP\\* inside bold Markdown in both ZH and EN M9 headings and verified literal <strong>...GWP*...</strong> with 0 unintended <em> across all 4 built HTML/Print files.",
+        "Updated Reading Note to distinguish published physical parameters from stipulated activities and explicitly disclose preprints (flagging Riepin & Brown 2024 and Schneider et al. 2025 as preprints).",
+        "Corrected M9 source attributions (IPCC AR6 WGI 2025-10-07 errata Table 7.15; Climate Equivalence Table 2 built from RIVM 2016-0104 Tables 2.1–2.2; Climate Equivalence Emission History and Policy Use using Cain et al. 2019 with historical GWP100=28).",
+        "Clarified M7 (50% of low-carbon stream; +54% over 100% annual matching under mature wind+solar+batteries in 2025 Ireland base scenario), M8 (14 evaluations / 10 pooled / 2,346 project evaluations; UCPD 2005/29/EC Annex I point 4c as amended by ECGT 2024/825, prohibition applicable from 2026-09-27), M10 (+0.2509 accounts for 15.6% of official 1.6069 denominator / +18.5% over deduplicated base; SO2 unit & non-urban very-high-stack), M11 (European sound waste management baseline, full-shirt fragmentation upper bound for 31%, per standard crate use 280 g CO2-eq vs single-use wooden crate), M12 (Röck 2023; per-capita embodied carbon ~46 vs ~22 t CO2e/person), M13 (150 kg CO2e, ~1.5–4x, preprint), and M14 (N, P, land, freshwater; chemical carrying capacity separate; linked cost-perspectives-and-sustainability-combination).",
+        "Integrated Revisable Judgment backlink into Table 2 intro paragraph (§2.16) and updated revision manifest to state 61 units (2+44+2+13) and one-way in-text link to Appendix J."
+      ]
+    },
+    {
+      "round": "R2 (Template D Isolated Remediation Verification)",
+      "frozenWorktreePreManifestSha256": "6f83067c0836f39ded12a1c97ceee3c00a7ca0f3871b36ac22272a4d97e39364",
+      "channels": [
+        {
+          "channel": "ChatGPT.app Codex (GPT-6.2 Astra High, Full access)",
+          "postManifestSha256": "6f83067c0836f39ded12a1c97ceee3c00a7ca0f3871b36ac22272a4d97e39364",
+          "preEqualsPost": true,
+          "verdict": "PASS WITH MINOR",
+          "newBlockingCount": 0,
+          "majorCount": 0,
+          "minorCount": 3,
+          "minorResolutions": [
+            "Added 2025 Ireland base scenario qualifier to M7 (+54% premium).",
+            "Clarified EN M8 date phrasing to 'prohibition applicable from 2026-09-27'.",
+            "Added 'per standard crate use' / '单次周转使用' qualifier to M11 crate comparison."
+          ]
+        },
+        {
+          "channel": "DeepSeek Harness.app (DeepSeek V4.1 Flash Max, 完全权限)",
+          "postManifestSha256": "6f83067c0836f39ded12a1c97ceee3c00a7ca0f3871b36ac22272a4d97e39364",
+          "preEqualsPost": true,
+          "verdict": "PASS WITH MINOR",
+          "newBlockingCount": 0,
+          "majorCount": 0,
+          "minorCount": 1,
+          "minorResolutions": [
+            "Replaced raw anchor labels [#历史与用途] / [history-and-use] in M9 with readable section titles ['“历史与用途”一节'] / [Emission History and Policy Use]."
+          ],
+          "keyVerifications": [
+            "Verified 8,370 internal hrefs and 6,372 fragment anchors across all 6 HTML files with 0 missing.",
+            "Verified literal <strong>...GWP*...</strong> across all 4 Appendix M and Print HTML files with 0 unintended <em>.",
+            "Verified verify-checkpoint-history.mjs, bilingual parity guard, and 0 modifications in knowledge/cases/."
+          ]
+        }
+      ]
+    }
+  ],
+  "epistemicBoundary": {
+    "scientificApproval": false,
+    "externalHumanExpertReview": false,
+    "realReaderTrial": false
+  }
+}
