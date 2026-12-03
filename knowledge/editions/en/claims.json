@@ -13061,6 +13061,28 @@
         "Announcement No. 3 Attachment 2 temporarily excludes cross-border power trade and non-fossil CHP heat and omits coal-plant construction and decommissioning; Huan Ban Qihou Han [2025] No. 468 is a governance guideline whose unified naming, classification, coding, and schema standards are still being explored and developed."
       ],
       "reviewedAt": "2026-12-02"
+    },
+    {
+      "id": "cl-w2-3-1-trio-setup-and-conservation",
+      "status": "published",
+      "zhDigest": "b21ff0f0118fa9b39d73f5a298ec376bdefd2c21adb0264af7234b3589ba31ab",
+      "text": "To pin down exactly how Cut-off, Allocation at the Point of Substitution (APOS), and Consequential linking diverge inside a background database, this appendix constructs a four-process hypothetical aluminum–scrap economy: primary aluminum smelting emits 10 kg CO₂ per kg produced; scrap remelting emits 1.5 kg CO₂ per kg of scrap processed while yielding 0.75 kg of secondary aluminum; Product A consumes 1 kg of primary aluminum, emits 1.2 kg CO₂ directly, and supplies 0.8 kg of recoverable scrap (yielding 0.6 kg of secondary aluminum after remelting); and Product B consumes 0.2 kg of primary aluminum and 0.8 kg of secondary aluminum while emitting 1.5 kg CO₂ directly. Inside the closed physical reference basket (1 unit of Product A plus 0.75 units of Product B), internal secondary aluminum supply and demand match exactly at 0.6 kg with zero external scrap import or export, and summing raw physical process emissions yields exactly 15.025 kg CO₂. Whichever system model is selected, summing emissions across that same closed physical basket strictly conserves 15.025 kg CO₂—system models change single-product attribution and marginal accounting, not the physical emissions of the closed system.",
+      "scope": "Identical four-process hypothetical aluminum/scrap physical inputs and exact closed-basket mass and emissions conservation",
+      "caveats": [
+        "Every technical coefficient, recovery yield, revenue ratio, and direct emission factor in this worked case is an author-constructed teaching stipulation rather than measured industry data or a replay of ecoinvent software; equality across the closed basket (15.025 kg CO₂) verifies total emissions conservation rather than requiring internal unallocated scrap-mass closure inside every individual 4×4 matrix."
+      ],
+      "reviewedAt": "2026-12-03"
+    },
+    {
+      "id": "cl-w2-3-1-trio-ranking-inversion",
+      "status": "published",
+      "zhDigest": "bd926e2797ea4136f5ed45e429969ec03490b23c338c42678fb003f6e4e4ee80",
+      "text": "Holding the underlying physical unit-process inventories unchanged and re-expressing the technosphere matrix under each database linking model drives wide divergence and a full ranking inversion between Product A and Product B. Under Cut-off [100:0], scrap leaves Product A burden-free: Product A bears its full primary aluminum and processing emissions at 11.2 kg CO₂, while Product B bears only its own primary input, scrap remelting, and processing at 5.1 kg CO₂, yielding B minus A = −6.1 kg CO₂ and giving high-recycled-content Product B a much lower modeled CO₂ footprint per unit. Under APOS, Product A and 0.8 kg of scrap remelting are combined into a joint treatment activity partitioned 7:3 (70%/30%) by revenue, carrying part of upstream primary aluminum and processing into secondary aluminum: Product A falls to 8.68 kg CO₂ and Product B rises to 8.46 kg CO₂, narrowing B minus A to −0.22 kg CO₂. Under the Consequential model—where scrap supply is constrained and primary aluminum is the marginal supplier—Product A’s scrap remelting displaces 0.6 kg of marginal primary aluminum, dropping Product A to 6.4 kg CO₂, whereas Product B’s use of scarce secondary aluminum diverts it from another user and induces marginal primary production, lifting Product B to 11.5 kg CO₂ and flipping B minus A to +5.1 kg CO₂. Across identical physical processes, switching system models shifts Product A by 4.8 kg CO₂ and Product B by 6.4 kg CO₂, reversing the per-unit modeled CO₂ ranking from “B much lower than A” to “A much lower than B.”",
+      "scope": "Exact 4x4 matrix solutions and product ranking inversion across Cut-off, APOS (70/30), and Consequential models on identical physical processes",
+      "caveats": [
+        "Both the 7:3 APOS revenue ratio and the Consequential constrained-scrap / 1:1 primary aluminum substitution premises are explicit teaching stipulations; the APOS matrix is an allocated-emission representation rather than a mass-balanced joint process, and the Consequential matrix is a net-primary-aluminum system expansion rather than a market-equilibrium model, so altering price ratios or relaxing supply constraints shifts both magnitudes and inversion points."
+      ],
+      "reviewedAt": "2026-12-03"
     }
   ]
 }
