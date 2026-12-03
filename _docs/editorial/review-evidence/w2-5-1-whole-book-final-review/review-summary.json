@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "workPackage": "W2-5.1",
+  "issue": "tiangong-lca/knowledge-base#404",
+  "date": "2026-12-03",
+  "protocol": "Sequential Fresh-Session Dual-App Whole-Book Final Blind Review (R1: DeepSeek Harness.app ZH + ChatGPT.app Codex EN) + ChatGPT.app Template D Isolated Remediation Verification (R2)",
+  "rounds": [
+    {
+      "round": "R1 (Whole-Book Fresh-Session Sequential Dual-App Audit)",
+      "frozenWorktreePreManifestSha256": "7b26e7fd351725f31862e96b88563f8d3fc6127ebb47771114e916a5e3931a2f",
+      "channels": [
+        {
+          "channel": "DeepSeek Harness.app (DeepSeek V4.1 Flash Max, 完全权限)",
+          "scope": "Whole-book ZH continuity, terminology, China & East-Asia lineage, numerical consistency across Parts I–VIII & Appendices A–M, and Clean Public Delivery",
+          "postManifestSha256": "7b26e7fd351725f31862e96b88563f8d3fc6127ebb47771114e916a5e3931a2f",
+          "preEqualsPost": true,
+          "verdict": "PASS WITH MINOR",
+          "blockingCount": 0,
+          "majorCount": 0,
+          "minorCount": 5,
+          "keyVerifications": [
+            "Verified 61 published units (2 front-matter + 44 chapters + 2 topical essays + 13 appendices A–M), 44/44 chapters in sequence with 0 stale ordinals, 1,318 <Prose> references, 69 h3 / 123 tables in out/zh/print/index.html, 0 duplicate IDs, 0 KaTeX/Markdown corruption, 0 visible internal IDs, and 41,866 internal hrefs / 33,264 fragment anchors with 0 broken targets.",
+            "Reproduced worked calculations across Appendices A, B, C, K (closed-basket 15.025 & ranking inversion), L (+22.96 TH=500 flip), and M (14/14 pitfalls), plus independently cross-checked China GB/T 24067-2024, 15-department plan, 19 priority categories, and Notice No. 468 milestones.",
+            "Flagged 5 actionable Minors: Notice No. 468 issuing bodies in two ZH claims, '生命周期评估' vs '生命周期评价' in Ch. 43 heading & cl-epd31-digital-requirements, three isolated ZH glossary term variants (GWP/planetary boundaries/SoSOS + occ.aSOS), shortened Appendix G link title in Ch. 22, and 102 pre-checkpoint redirect-stub links (verified resolving cleanly via hash-preserving redirects)."
+          ]
+        },
+        {
+          "channel": "ChatGPT.app Codex (GPT-6.2 Astra High, Full access, Location: This computer)",
+          "scope": "Whole-book EN academic idiomaticity, international rigor, controversy neutrality, meaning-level ZH–EN parity, bibliography completeness, and Clean Public Delivery",
+          "postManifestSha256": "7b26e7fd351725f31862e96b88563f8d3fc6127ebb47771114e916a5e3931a2f",
+          "preEqualsPost": true,
+          "verdict": "NEEDS REVISION",
+          "blockingCount": 3,
+          "majorCount": 2,
+          "minorCount": 5,
+          "keyVerifications": [
+            "Verified 61 units, 1,318 matched <Prose> placements, 1,312/1,312 EN claim zhDigest parity, 412/412 sources, 1,366/1,366 evidence, 1,460/1,460 passages across 303 readings, 3,066 claim-to-evidence links, 34,946 EN anchor links / 25,177 fragment links with 0 missing targets, 249 consistent HTML tables, 0 KaTeX/Markdown errors, 0 CJK in 61 EN MDX files, and exact reproductions in Appendices K (9/9) and L (40/40).",
+            "Identified 3 Blocking items: (1) 111 Chinese concept-pairing spans on /en/concepts + 70 '中文版' language switches (later verified explicitly permitted by Phase 1F contract scripts/reader-surface.mjs:235 & reader-final-delivery-guards.test.mjs:88-94, with 0 CJK anywhere else in EN prose); (2) Appendix I symbol rows assigning 0–1 range to var(g) and DF; (3) PPF claim wording conflating molecular thermal destruction by incineration with closed-loop recycling credit.",
+            "Identified 2 Major items: (1) Ch. 38 vs. Appendix M M7 cost denominator and 3-hourly simulation aggregation for Riepin & Brown (2024); (2) Ch. 44 Table 1 Row 10 attributing EU battery market-access bar to 'the study' rather than covered batteries after delegated act & statutory application dates; plus 5 actionable Minors."
+          ]
+        }
+      ],
+      "remediationsApplied": [
+        "Appendix I (ZH & EN): separated units and valid ranges for PAF/PDF (0–1 fraction) vs. DF (positive dimensionless scalar not bounded to 0–1) and S_j (0–1) vs. var(g) (squared output units >= 0, not bounded to 0–1); documented occ.aSOS alongside SoSOS/PB; harmonized ZH PSILCA label to '产品社会影响生命周期评价数据库'.",
+        "PPF definition (cl-w2-2-3-ppf-inventory-bridge-and-synthesis, ZH & EN + exact zhDigest): separated permanent molecular destruction via energy-recovery incineration from closed-loop retention credited for equivalent virgin-polymer substitution.",
+        "Ch. 38, cl-w2-2-4-hourly-247-cfe-system-evidence, & Appendix M M7 (ZH & EN): aligned on Riepin & Brown (2024) evaluating 24/7 CFE procurement targets at three-hourly simulation time steps and removed the conflicting 'relative to annual matching' phrasing on the final-2% (98%->100%) cost jump plotted in Fig. 3b.",
+        "Ch. 44 Table 1 Row 10 (ZH & EN): clarified that Regulation (EU) 2023/1542 Article 17(2) Notified Body Module D1/G conformity assessment governs covered batteries placed on the EU market once the relevant delegated act and statutory application date take effect.",
+        "Terminology & institutional labels: unified China Notice No. 468 joint issuing bodies across ZH claims, Ch. 43, Appendix H, and EN bibliography; harmonized 15-department wording across EN Appendix H, Ch. 40, claims, and reader guide; fixed 'no-storage counterfactuals' in cl-w2-2-5-ev-battery-circularity-divergence; updated ZH Ch. 43 heading ('生命周期评价脉络', preserving anchor #中国与东亚脉络), cl-epd31-digital-requirements, cl-fut161-dynamic-time-horizons ('全球增温潜势'), cl-norm36-purposes-and-taxonomy ('地球边界'), cl-w2-2-2-pb-lcia-and-strong-sustainability ('安全运行空间配额（SoSOS）'), and Ch. 22 Appendix G link label ('LCIA 方法 × 影响类别覆盖矩阵'). Left cl-native-representation-result untouched because it is hash-locked in immutable legacy knowledge/cases/native-exchange-v1.publication.json.",
+        "UI & English idiom: clarified Research page bibliographic title convention (ZH & EN), updated Controversies page 1,312 count label to 'distinct records in the claims index' (ZH & EN), refined EN reader guide ('establish minimum evidence requirements') and EN home page opening question."
+      ]
+    },
+    {
+      "round": "R2 (ChatGPT.app Template D Isolated Remediation Verification)",
+      "frozenWorktreePreManifestSha256": "c2e27f42621982221dcdb6143a9cd1b9c2804a215584e302ade3643857a63ba4",
+      "channels": [
+        {
+          "channel": "ChatGPT.app Codex (GPT-6.2 Astra High, Full access, Location: This computer)",
+          "postManifestSha256": "c2e27f42621982221dcdb6143a9cd1b9c2804a215584e302ade3643857a63ba4",
+          "preEqualsPost": true,
+          "verdict": "PASS WITH MINOR",
+          "newBlockingCount": 0,
+          "newMajorCount": 0,
+          "minorCount": 3,
+          "keyVerifications": [
+            "Verified 0 other reader-visible CJK characters across all 78 EN HTML files (only the 111 explicit .english-term concept pairings and 70 '中文版' language switches) and 0 CJK across 61 EN MDX + 3 JSON files.",
+            "Verified 24/24 Appendix I rendered-string checks, 4/4 full PPF rendered-claim comparisons, Ch. 38 vs. Appendix M M7 consistency, Ch. 44 Table 1 Row 10 EU battery wording, 1,312/1,312 EN claim zhDigest parity, 74,719 internal links (58,451 fragment links, 102 redirect links) with 0 broken targets, 22/22 ZH output receipts, 9/9 public artifacts, and 46/46 legacy cases untouched."
+          ],
+          "postR2MinorPolishes": [
+            "Harmonized remaining EN 'MEE & 14 Ministries' / '15-ministry' / '7 Ministry Offices' labels in Appendix H, Ch. 40, EN claims, EN reader guide, and EN bibliography (src-w2-2-5-mee-2025-468-factor-db).",
+            "Harmonized ZH PSILCA label in Appendix I (line 123) to '产品社会影响生命周期评价数据库' matching Ch. 44.",
+            "Re-ran revision-refresh.mjs (final revisionsIndexPin 1a6498ca1bcfcfbe3b3e731494528c5d513ff8784f4855ffc116f47e6194f84e), pnpm build (148/148 pages), verify-checkpoint-history.mjs, reader-bilingual-parity.mjs (0 errors), pnpm typecheck, and pnpm test (850/850 PASS), confirming asset:reader-css (d68d405ab3707ddda5feb7b0a3cac00ccabe0cc6533432dfa88df1e67daaef84) and 46/46 knowledge/cases/* untouched."
+          ]
+        }
+      ]
+    }
+  ],
+  "epistemicBoundary": {
+    "scientificApproval": false,
+    "externalHumanExpertReview": false,
+    "realReaderTrial": false
+  }
+}

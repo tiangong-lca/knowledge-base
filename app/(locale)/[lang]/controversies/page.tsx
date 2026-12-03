@@ -213,8 +213,8 @@ export default async function ControversiesPage({ params }: { params: Promise<{ 
                 <strong>{qualifiesClaims.length}</strong> qualification-linked notes, and{' '}
                 <strong>{caveatClaims.length}</strong> caveat-bearing notes (spanning{' '}
                 <strong>{distinctBoundedCount}</strong> distinct notes, with {overlapCount} appearing in both sets)
-                across the monograph&apos;s <strong>{reviewedClaims.length.toLocaleString('en-US')}</strong> chapter-end
-                notes.
+                across the monograph&apos;s <strong>{reviewedClaims.length.toLocaleString('en-US')}</strong> distinct
+                records in the claims index.
               </>
             ) : (
               <>
@@ -222,7 +222,7 @@ export default async function ControversiesPage({ params }: { params: Promise<{ 
                 <strong>{controversiesData.blindSpots.length}</strong> 类主流生命周期影响评价（LCIA）共识盲区、
                 <strong>{controversiesData.valueChoices.length}</strong> 类规范性价值选择节点、
                 <strong>{controversiesData.revisionTriggers.length}</strong> 类定向修订触发器，以及全书{' '}
-                <strong>{reviewedClaims.length.toLocaleString('en-US')}</strong> 条章末注释中全部{' '}
+                主干主张索引全部 <strong>{reviewedClaims.length.toLocaleString('en-US')}</strong> 条独立记录中{' '}
                 <strong>{qualifiesClaims.length}</strong> 条附带限定性证据关系的注释与{' '}
                 <strong>{caveatClaims.length}</strong> 条显式标明局限或适用条件的注释（其中 {overlapCount}{' '}
                 条同时包含两类标注，合计覆盖 <strong>{distinctBoundedCount}</strong> 条独立注释）。

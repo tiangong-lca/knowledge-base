@@ -76,7 +76,7 @@ export default async function LocalizedResearchPage({ params }: { params: Promis
       >
         <ReferencesTabs active="research" sourceCount={catalog.sources.length} evidenceCount={catalog.evidence.length} prefix="/en" lang="en" />
         <p>
-          Listed under original publication titles. Dates point to the specific report, article, or edition consulted; dissertation reprints
+          Listed under original publication titles, or English translations with the source language identified. Dates point to the specific report, article, or edition consulted; dissertation reprints
           and original journal articles are distinguished explicitly.
         </p>
         {catalog.sources.map(source => {
@@ -119,7 +119,7 @@ export default async function LocalizedResearchPage({ params }: { params: Promis
 
   return <PublicationShell logicalPath="/research/" title={UI_SURFACES.references.zh} description="正文所引报告、方法论文、指南与软件文档。具体引文位置见各章注释与引文定位标签页。">
     <ReferencesTabs active="research" sourceCount={catalog.sources.length} evidenceCount={catalog.evidence.length} prefix="/zh" />
-    <p>按文献原题名列示。历史来源的日期指向具体报告、文章或版本；学位论文中的再印文本与原期刊文章分别注明。</p>
+    <p>按文献原题名列示（英文版对非英文文献辅以英文译题并注明原语种）。历史来源的日期指向具体报告、文章或版本；学位论文中的再印文本与原期刊文章分别注明。</p>
     {catalog.sources.map(source => {
       const readingId = source.reading?.readingId;
       const reading = readingId ? readingsById.get(readingId) : undefined;
