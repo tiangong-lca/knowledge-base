@@ -86,6 +86,15 @@ export async function readReadableBookHistoryFiles(root, fixedFiles) {
       .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
       .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
       .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"')));
+  } else if (manifestSha === '32f212e1ee0a98cf915427d99096728afacce1c285b72d14e20f6473cd2c938b') {
+    files.set('package.json', Buffer.from(manifest.toString()
+      .replace('"fumadocs-core": "16.19.7"', '"fumadocs-core": "16.17.10"')
+      .replace('"fumadocs-ui": "16.19.7"', '"fumadocs-ui": "16.17.10"')
+      .replace('"fumadocs-mdx": "15.6.4"', '"fumadocs-mdx": "15.4.10"')
+      .replace('"next": "16.4.6"', '"next": "16.4.4"')
+      .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
+      .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
+      .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"')));
   }
   return files;
 }
