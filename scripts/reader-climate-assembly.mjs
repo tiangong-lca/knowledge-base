@@ -285,7 +285,10 @@ const frameworkSvgAttributes = {
   fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round",
   "stroke-linejoin": "round", "aria-hidden": "true"
 };
-const copyButtonClass = "inline-flex items-center justify-center rounded-md text-sm font-medium duration-100 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring hover:bg-fd-accent hover:text-fd-accent-foreground p-1 [&_svg]:size-4 not-prose shrink-0 text-fd-muted-foreground opacity-0 transition-opacity group-hover/heading:opacity-100";
+const copyButtonClasses = new Set([
+  "inline-flex items-center justify-center rounded-md text-sm font-medium duration-100 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring hover:bg-fd-accent hover:text-fd-accent-foreground p-1 [&_svg]:size-4 not-prose shrink-0 text-fd-muted-foreground opacity-0 transition-opacity group-hover/heading:opacity-100",
+  "inline-flex items-center justify-center rounded-md text-sm font-medium duration-100 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-fd-ring hover:bg-fd-accent hover:text-fd-accent-foreground p-1 [&_svg]:size-4 not-prose shrink-0 text-fd-muted-foreground opacity-0 transition-opacity group-hover/heading:opacity-100 focus-visible:opacity-100",
+]);
 const copyPathData = [
   "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71",
   "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
@@ -313,7 +316,9 @@ function qualifyHeadingCopyButtons(unit, source) {
     const [anchor, button] = children;
     if (children.length !== 2 || anchor?.tagName !== "A" || button?.tagName !== "BUTTON"
         || anchor.getAttribute("href") !== `#${heading.id}`
-        || !sameRecord(button.attributes, { "aria-live": "polite", class: copyButtonClass })) continue;
+        || button.getAttribute("aria-live") !== "polite"
+        || !copyButtonClasses.has(button.getAttribute("class"))
+        || Object.keys(button.attributes).length !== 2) continue;
     const controls = button.childNodes.filter((node) => node.nodeType === 1);
     if (controls.length !== 2 || !frameworkSvgShape(controls[0], "lucide lucide-link", copyPathData)
         || controls[1].tagName !== "SPAN" || !sameRecord(controls[1].attributes, { class: "sr-only" })
