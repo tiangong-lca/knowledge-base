@@ -6,14 +6,20 @@ import test from 'node:test';
 import { inspectReadableBookEdition, sha256 } from './reader-current-edition.mjs';
 import { readReadableBookFiles, readReadableBookHistoryFiles } from './reader-current-edition-files.mjs';
 
-const currentManifestSha = '24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b';
+const currentManifestSha = '32f212e1ee0a98cf915427d99096728afacce1c285b72d14e20f6473cd2c938b';
+const stylingManifestSha = '24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b';
 const checkpointManifestSha = '49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a';
 const historicalManifestSha = '6c45509459669d6cf9bb739b3fdce9c189c18ab836748ea6fe5ee0d86aec7d7d';
 
-test('security and styling maintenance preserves actual source bytes and only projects authorized manifests for editorial replay', async () => {
+test('security, styling, and fumadocs maintenance preserves actual source bytes and only projects authorized manifests for editorial replay', async () => {
   const manifest = await readFile(new URL('../package.json', import.meta.url));
   assert.equal(sha256(manifest), currentManifestSha);
-  const checkpointManifest = Buffer.from(manifest.toString()
+  const stylingManifest = Buffer.from(manifest.toString()
+    .replace('"fumadocs-core": "16.19.7"', '"fumadocs-core": "16.17.10"')
+    .replace('"fumadocs-ui": "16.19.7"', '"fumadocs-ui": "16.17.10"')
+    .replace('"fumadocs-mdx": "15.6.4"', '"fumadocs-mdx": "15.4.10"'));
+  assert.equal(sha256(stylingManifest), stylingManifestSha);
+  const checkpointManifest = Buffer.from(stylingManifest.toString()
     .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
     .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
     .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"'));
@@ -38,9 +44,11 @@ test('security and styling maintenance preserves actual source bytes and only pr
     }
     const variants = [
       [manifest, historicalManifestSha],
+      [stylingManifest, historicalManifestSha],
       [checkpointManifest, historicalManifestSha],
       [Buffer.from(manifest.toString().replace('"next": "16.4.6"', '"next": "16.4.7"')), null],
       [Buffer.from(manifest.toString().replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.6"')), null],
+      [Buffer.from(manifest.toString().replace('"fumadocs-core": "16.19.7"', '"fumadocs-core": "16.19.8"')), null],
       [Buffer.from(manifest.toString().replace('"private": true', '"private": true, "extra": true')), null],
     ];
     for (const [bytes, expectedHistorySha] of variants) {

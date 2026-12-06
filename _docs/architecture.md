@@ -1099,15 +1099,17 @@ are excluded from Git and the website. The replay is tested on macOS arm64;
 Linux x64 and Windows x64 replay results are unqualified. No app server, GUI,
 macro, hosted operation or package-install lifecycle is part of the driver.
 
-The Next.js 16.4.6 security maintenance in #186 and the styling patch maintenance
+The Next.js 16.4.6 security maintenance in #186, the styling patch maintenance
 (`@tailwindcss/postcss@4.3.5`, `tailwindcss@4.3.5`, `postcss@8.5.33`, superseding
-Dependabot #284) in #408 preserve actual source hashing through
-`readReadableBookFiles` and `inspectReadableBookEdition`. Editorial predecessor
-validation explicitly uses `readReadableBookHistoryFiles`, which verifies the
-complete authorized manifest SHA-256
-(`49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a` for the frozen
-`checkpoint-2026-11-21` snapshot and
-`24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b` for the current
+Dependabot #284) in #408, and the Fumadocs maintenance (`fumadocs-core@16.19.7`,
+`fumadocs-ui@16.19.7`, `fumadocs-mdx@15.6.4`, adopting Dependabot #283) preserve
+actual source hashing through `readReadableBookFiles` and
+`inspectReadableBookEdition`. Editorial predecessor validation explicitly uses
+`readReadableBookHistoryFiles`, which verifies the complete authorized manifest
+SHA-256 (`49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a` for
+the frozen `checkpoint-2026-11-21` snapshot,
+`24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b` for #408, and
+`32f212e1ee0a98cf915427d99096728afacce1c285b72d14e20f6473cd2c938b` for the current
 manifest) before reconstructing the original baseline manifest bytes for historical
 replay. Other manifest changes retain their real bytes and encounter the existing
 history guards. Compiled `asset:reader-css` remains byte-identical
