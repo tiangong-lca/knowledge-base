@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "tier3-audit-fixes-412",
+  "date": "2026-12-07",
+  "task": "tiangong-lca/knowledge-base#412",
+  "title": "Export bibliography numericFacts and harden exact-rational decimal parsing",
+  "rationale": "Export public numericFacts in bibliography.json and research.json, enforce strict finite decimal validation in exact-rational.mjs, harden static redirects, EN MDX validation, EN search filtering, and search dialog state, and remove unpinned dead code.",
+  "routes": [],
+  "claims": [],
+  "concepts": [],
+  "evidence": [],
+  "sources": [],
+  "mappings": [],
+  "files": [
+    {
+      "path": "scripts/exact-rational.mjs",
+      "fromSha256": "ca91c7ba4ee6b6260c481271b7f9a5da7ddb539fdf89eac7c0839036e8ad60b3",
+      "toSha256": "8b9a3596b32ecb0e10c4daef8830d56a2697e328c009c13221d1285b8b19bb46",
+      "previous": "// Reduced rational arithmetic; all public results contain exact strings.\nfunction greatestCommonDivisor(left, right) {\n  left = left < 0n ? -left : left;\n  while (right) {\n    [left, right] = [right, left % right];\n  }\n  return left;\n}\n\nexport function rational(numerator, denominator = 1n) {\n  if (!denominator) throw new TypeError('zero denominator');\n  if (denominator < 0n) {\n    numerator = -numerator;\n    denominator = -denominator;\n  }\n  const divisor = greatestCommonDivisor(numerator, denominator);\n  return [numerator / divisor, denominator / divisor];\n}\n\nexport function decimal(value) {\n  const [whole, fraction = ''] = value.split('.');\n  return rational(BigInt(whole + fraction), 10n ** BigInt(fraction.length));\n}\n\nexport function add(left, right) {\n  return rational(left[0] * right[1] + right[0] * left[1], left[1] * right[1]);\n}\n\nexport function subtract(left, right) {\n  return rational(left[0] * right[1] - right[0] * left[1], left[1] * right[1]);\n}\n\nexport function multiply(left, right) {\n  return rational(left[0] * right[0], left[1] * right[1]);\n}\n\nexport function divide(left, right) {\n  return rational(left[0] * right[1], left[1] * right[0]);\n}\n\nexport function fixed(value, places) {\n  const [numerator, denominator] = value;\n  const scale = 10n ** BigInt(places);\n  const magnitude = numerator < 0n ? -numerator : numerator;\n  let rounded = magnitude * scale / denominator;\n  if (magnitude * scale % denominator * 2n >= denominator) {\n    rounded++;\n  }\n\n  const sign = numerator < 0n && rounded !== 0n ? '-' : '';\n  const digits = String(rounded).padStart(places + 1, '0');\n  if (!places) return `${sign}${digits}`;\n  return `${sign}${digits.slice(0, -places)}.${digits.slice(-places)}`;\n}\n\nexport function exactResult(value) {\n  const [numerator, denominator] = value;\n  let remainder = denominator;\n  let twos = 0;\n  let fives = 0;\n  while (remainder % 2n === 0n) {\n    remainder /= 2n;\n    twos++;\n  }\n  while (remainder % 5n === 0n) {\n    remainder /= 5n;\n    fives++;\n  }\n\n  let exact;\n  if (denominator === 1n) {\n    exact = String(numerator);\n  } else if (remainder === 1n) {\n    exact = fixed(value, Math.max(twos, fives));\n  } else {\n    exact = `${numerator}/${denominator}`;\n  }\n  return { exact, numerator: String(numerator), denominator: String(denominator) };\n}\n\nexport function result(value) {\n  return { ...exactResult(value), fixed6: fixed(value, 6) };\n}\n"
+    }
+  ],
+  "outputs": [],
+  "publicArtifacts": [
+    {
+      "path": "downloads/bibliography.json",
+      "sha256": "d82f16561e879f9312e362f8a9752e4cb708cc1758d5422893a7acf6ee93a943"
+    },
+    {
+      "path": "downloads/research.json",
+      "sha256": "d82f16561e879f9312e362f8a9752e4cb708cc1758d5422893a7acf6ee93a943"
+    }
+  ],
+  "corrections": [],
+  "reviewEvidence": [
+    {
+      "kind": "tier3-audit-fixes",
+      "date": "2026-12-07",
+      "file": "_docs/editorial/review-evidence/tier3-audit-fixes-412/review-record.json",
+      "sha256": "71398b6fe8105c7eaefa12462b57e6f50c803530584d5c353f68ef7a121463cc"
+    }
+  ]
+}

@@ -14,6 +14,8 @@ function readerArtifact(artifact) {
   ]) };
 }
 
+const numericFactFields = ['value', 'unit', 'quantity', 'subject', 'basis'];
+
 /** Reader bibliography, not a projection of the research workbench. */
 export function readerBibliography(catalog, literatureMap, readingLedger) {
   const published = publicCatalog(catalog);
@@ -27,7 +29,8 @@ export function readerBibliography(catalog, literatureMap, readingLedger) {
   }));
   const citations = published.evidence.map(evidence => ({
     ...pick(evidence, ['id', 'sourceId', 'locator', 'summary', 'readingId', 'passageId']),
-    ...(evidence.numericFact ? { numericFact: pick(evidence.numericFact, ['value', 'unit', 'quantity', 'subject', 'basis']) } : {}),
+    ...(evidence.numericFact ? { numericFact: pick(evidence.numericFact, numericFactFields) } : {}),
+    ...(evidence.numericFacts ? { numericFacts: evidence.numericFacts.map(fact => pick(fact, ['id', ...numericFactFields])) } : {}),
   }));
   const passages = [], seen = new Set();
   for (const citation of citations) {

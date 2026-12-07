@@ -85,10 +85,11 @@ export async function createUiRevision({
 
   const cpSrc = readGitHead('scripts/reader-checkpoint.mjs');
   const initPin = editionDigest(revIndex);
-  await writeFile(
-    join(repo, 'scripts/reader-checkpoint.mjs'),
-    cpSrc.replace(/export const revisionsIndexPin = '[0-9a-f]{64}';/, `export const revisionsIndexPin = '${initPin}';`),
-  );
+  const pinRe = /export const revisionsIndexPin = '[0-9a-f]{64}';/;
+  if (!pinRe.test(cpSrc)) throw new Error('Failed to update revisionsIndexPin');
+  const updatedCp = cpSrc.replace(pinRe, `export const revisionsIndexPin = '${initPin}';`);
+  if (!updatedCp.includes(initPin)) throw new Error('Failed to update revisionsIndexPin');
+  await writeFile(join(repo, 'scripts/reader-checkpoint.mjs'), updatedCp);
 
   if (!skipBuild) {
     execFileSync('pnpm', ['validate'], { cwd: repo, stdio: 'inherit' });

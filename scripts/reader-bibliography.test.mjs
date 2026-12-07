@@ -5,6 +5,7 @@ import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { publicCatalog } from './knowledge.mjs';
 import { readerBibliography } from './reader-bibliography.mjs';
 
 function fixture() {
@@ -34,6 +35,9 @@ test('unknown nested/private fields and draft-only sources never leak into the b
   for (const evidence of f.catalog.evidence) {
     evidence.privatePath = 'PRIVATE-CAPTURE';
     if (evidence.numericFact) evidence.numericFact.privateCapture = 'PRIVATE-CAPTURE';
+    if (evidence.numericFacts) {
+      for (const fact of evidence.numericFacts) fact.privateCapture = 'PRIVATE-CAPTURE';
+    }
   }
   const source = { ...structuredClone(f.catalog.sources[0]), id: 'src-reader-draft', title: 'DRAFT ONLY' }; delete source.reading;
   f.catalog.sources.push(source);
@@ -62,6 +66,27 @@ test('derived captures retain honest identity and citations retain their exact p
   assert.equal(passage.artifactId, original.artifactId);
   assert.equal(passage.artifact.sha256, reading.artifacts.find(item => item.id === original.artifactId).sha256);
   assert(result.passages.every(item => result.citations.some(citation => citation.passageId === item.id)));
+});
+
+test('citations export public numericFacts mirroring publicCatalog without dropping entries', () => {
+  const f = fixture();
+  const published = publicCatalog(f.catalog);
+  const result = publish(f);
+  const expectedWithFacts = published.evidence.filter(e => e.numericFacts !== undefined);
+  const actualWithFacts = result.citations.filter(c => c.numericFacts !== undefined);
+  assert(expectedWithFacts.length > 200, `expected >200 evidence records with numericFacts, got ${expectedWithFacts.length}`);
+  assert.equal(actualWithFacts.length, expectedWithFacts.length);
+  const actualById = new Map(result.citations.map(c => [c.id, c]));
+  let totalFacts = 0;
+  for (const ev of expectedWithFacts) {
+    const citation = actualById.get(ev.id);
+    assert.ok(citation, `missing citation for ${ev.id}`);
+    assert.deepEqual(citation.numericFacts, ev.numericFacts);
+    totalFacts += citation.numericFacts.length;
+  }
+  assert(totalFacts > 1800, `expected >1800 exported numericFacts, got ${totalFacts}`);
+  const sample = actualById.get('ev-weight135-ef31-pof-equal-cf');
+  assert.ok(sample?.numericFacts?.some(fact => fact.id === 'nf-weight135-ef31-pof-nmvoc-outdoor' && fact.value === '1.0'));
 });
 
 test('signed routes and broken internal research still fail although workflow fields are not exported', () => {

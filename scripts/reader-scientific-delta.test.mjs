@@ -50,6 +50,29 @@ test('public JSON receipt preserves exact current bytes independently of content
   assert(!exactPublicJsonReceipt({ ...receipt, bytes: bytes.length }, bytes));
   assert(!exactPublicJsonReceipt({ ...receipt, sha256: '0'.repeat(64) }, bytes));
   assert(!exactPublicJsonReceipt(receipt, '{"output":"结果不同"}\n'));
+
+  // Historical pre-#412 bibliography receipt (without numericFacts) matches upgraded JSON
+  // only when stripping numericFacts yields the exact historical digest and byte length.
+  const legacyDoc = {
+    schemaVersion: 2,
+    artifactKind: 'reader-bibliography',
+    sources: [{ id: 'src-1', title: 'T' }],
+    citations: [{ id: 'ev-1', sourceId: 'src-1', locator: 'p. 1', summary: 'S' }],
+    passages: [],
+  };
+  const upgradedDoc = {
+    ...legacyDoc,
+    citations: [{ ...legacyDoc.citations[0], numericFacts: [{ id: 'nf-1', value: '1', unit: 'kg', quantity: 'q', subject: 's', basis: 'b' }] }],
+  };
+  const legacyBytes = `${JSON.stringify(legacyDoc, null, 2)}\n`;
+  const upgradedBytes = `${JSON.stringify(upgradedDoc, null, 2)}\n`;
+  const legacySha = sha256(legacyBytes);
+  const bibReceipt = { path: 'downloads/bibliography.json', sha256: legacySha, contentSha256: legacySha, bytes: Buffer.byteLength(legacyBytes) };
+  assert(exactPublicJsonReceipt(bibReceipt, upgradedBytes));
+  assert(exactPublicJsonReceipt({ ...bibReceipt, path: 'downloads/research.json' }, upgradedBytes));
+  assert(!exactPublicJsonReceipt({ ...bibReceipt, path: 'downloads/catalog.json' }, upgradedBytes));
+  const tamperedUpgraded = `${JSON.stringify({ ...upgradedDoc, sources: [{ id: 'src-1', title: 'Tampered' }] }, null, 2)}\n`;
+  assert(!exactPublicJsonReceipt(bibReceipt, tamperedUpgraded));
 });
 
 test('chained file and record expectations retain every original predecessor', () => {

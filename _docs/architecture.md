@@ -16,11 +16,20 @@ checkPaths:
   - "scripts/**"
   - "package.json"
   - ".github/**"
-lastReviewedAt: 2026-12-03
-lastReviewedCommit: 9bc6ccf8d4cfc2ba43608f8271c6c752a88d6ba4
+lastReviewedAt: 2026-12-07
+lastReviewedCommit: 2954604c0680ca58ee5e4a9614f09de4219af7e1
 ---
 
 # Publication architecture
+
+## Tier-3 tooling and export hardening (`#412`)
+
+Post-checkpoint revision `tier3-audit-fixes-412` hardens the public export, search, validation, and revision-tooling paths while preserving the byte-pinned `checkpoint-2026-11-21` snapshot and full 41-unit pre-checkpoint verification:
+
+- `scripts/reader-bibliography.mjs` projects public `numericFacts` (`id`, `value`, `unit`, `quantity`, `subject`, `basis`) into `downloads/bibliography.json` and `downloads/research.json` matching `scripts/knowledge.mjs`, with pre-checkpoint receipt verification in `scripts/reader-scientific-delta.mjs` preserving the 41 historical unit hashes.
+- `lib/search-index-client.mjs` and `components/site-header.tsx` reset loaded search entries on `/zh/` <-> `/en/` switches, reject non-2xx search-index responses without poisoning the per-locale cache, and render a retryable error state.
+- `scripts/validate.mjs` validates MDX files under both `content/` and `content-en/`; `scripts/export.mjs` filters `search-index-en.json` claims to `status === 'published'` records backed by reviewed Chinese published claims via `filterPublishedEnClaims`, guards redirect hash anchor lookups with `Object.prototype.hasOwnProperty.call`, and escapes `<` as `\u003c` in serialized redirect script values.
+- `scripts/exact-rational.mjs` validates decimal input format (accepting standard finite decimals including leading-dot source values like `.5`, rejecting malformed values such as `1.2.3`); `scripts/revision-ui.mjs` asserts `revisionsIndexPin` replacement; `app/(locale)/[lang]/controversies/page.tsx` resolves `qualifies` relations via `getClaimEvidence()`; unpinned zero-reference dead code (`scripts/reader-current-candidate*.mjs`, unused `getSearchEntries()`, duplicate rational helpers in `scripts/wall-extension.mjs`, and unused preview wrappers in `scripts/reader-surface.mjs`) is removed.
 
 ## Checkpoint collapse and post-checkpoint revisions (`#192`)
 

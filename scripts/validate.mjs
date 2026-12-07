@@ -103,9 +103,14 @@ async function validatePublication(root, requireCurrent) {
   if (errors.length) return errors;
   const knownIds = readerInternalIds(data, literature, readings, cases);
   errors.push(...validateReaderClaims(publicCatalog(data), knownIds));
-  for (const file of await mdxFiles(resolve(root, 'content'))) {
-    const text = await readFile(file, 'utf8'), label = relative(root, file);
-    errors.push(...validateClaimReferences(text, data, label), ...validateTeachingCaseReferences(text, cases, label), ...validateReaderMdx(text, label, knownIds));
+  for (const dir of ['content', 'content-en']) {
+    let files;
+    try { files = await mdxFiles(resolve(root, dir)); }
+    catch (error) { if (dir === 'content-en' && error.code === 'ENOENT') continue; throw error; }
+    for (const file of files) {
+      const text = await readFile(file, 'utf8'), label = relative(root, file);
+      errors.push(...validateClaimReferences(text, data, label), ...validateTeachingCaseReferences(text, cases, label), ...validateReaderMdx(text, label, knownIds));
+    }
   }
   const edition = await readOptional('config/book-edition.json');
   const numbering = await readOptional('config/reader-numbering.json');
