@@ -1,4 +1,4 @@
-import { qualifyScientificHistory } from './reader-scientific-delta.mjs';
+import { exactPublicJsonReceipt, qualifyScientificHistory } from './reader-scientific-delta.mjs';
 import { lstat, readFile, realpath } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { canonicalCaseInput, caseEvaluationReceipt, safeCaseInputFile } from './case-publication.mjs';
@@ -396,9 +396,7 @@ export function verifyServiceConstraintsReceipts(unit, artifacts, entries, publi
         || !files.every(row => digest(row.sha256) && Number.isSafeInteger(row.bytes) && row.bytes > 0)) return false;
     for (const file of files.slice(0, unit.publicArtifacts.length)) {
       if (!file.path.endsWith('.json')) continue;
-      const bytes = publicDownloads?.get(file.path);
-      if (typeof bytes !== 'string' || file.sha256 !== (file.contentSha256 ?? file.sha256)
-          || file.sha256 !== sha256(bytes) || file.bytes !== Buffer.byteLength(bytes)) return false;
+      if (!exactPublicJsonReceipt(file, publicDownloads?.get(file.path))) return false;
     }
     const spec = validatedCase(unit, entries ?? [])?.spec;
     if (!spec || !/^[a-f0-9]{40}$/.test(observations.sourceCommit ?? '')) return false;

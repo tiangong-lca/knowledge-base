@@ -12,7 +12,7 @@ import enReaderGuide from '@/config/editions/en/reader-guide.json';
 import controversiesData from '@/config/editions/controversies.json';
 import alignment from '@/knowledge/editions/alignment.json';
 import { EN_PARTS, UI_SURFACES } from '@/lib/ui-glossary';
-import catalog from '@/lib/catalog';
+import catalog, { getClaimEvidence } from '@/lib/catalog';
 import { getPresentationUnits, readerParts } from '@/scripts/reader-numbering.mjs';
 import { collectChapterClaimOccurrences } from '@/scripts/reader-book.mjs';
 import { formatMathNotation } from '@/scripts/reader-math-notation.mjs';
@@ -113,7 +113,7 @@ export default async function ControversiesPage({ params }: { params: Promise<{ 
 
   const reviewedClaims = catalog.claims.filter(c => c.status === 'reviewed');
   const qualifiesClaims = reviewedClaims.filter(c =>
-    (c.evidenceLinks ?? []).some(link => link.relation === 'qualifies'),
+    getClaimEvidence(catalog, c).some(link => link.relation === 'qualifies'),
   );
   const caveatClaims = reviewedClaims.filter(c => (c.caveats ?? []).length > 0);
   const qualifiesIdSet = new Set(qualifiesClaims.map(c => c.id));

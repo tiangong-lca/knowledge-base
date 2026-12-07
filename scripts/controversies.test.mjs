@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import htmlParser from 'next/dist/compiled/node-html-parser/index.js';
+import { getClaimEvidence } from './knowledge.mjs';
 import { validateReaderText } from './reader-surface.mjs';
 
 const controversies = JSON.parse(
@@ -74,7 +75,7 @@ test('rendered /zh/controversies/ and /en/controversies/ surfaces, switcher path
     // Verify exact rendered list item counts across all parts + companion match live catalog reviewed qualifies + caveated totals
     const reviewedClaims = catalog.claims.filter((c) => c.status === 'reviewed');
     const expectedQualifies = reviewedClaims.filter((c) =>
-      (c.evidenceLinks ?? []).some((link) => link.relation === 'qualifies'),
+      getClaimEvidence(catalog, c).some((link) => link.relation === 'qualifies'),
     ).length;
     const expectedCaveats = reviewedClaims.filter((c) => (c.caveats ?? []).length > 0).length;
     const expectedTotal = expectedQualifies + expectedCaveats;
@@ -100,4 +101,24 @@ test('rendered /zh/controversies/ and /en/controversies/ surfaces, switcher path
   const enSearch = JSON.parse(readFileSync(join(outRoot, 'downloads', 'search-index-en.json'), 'utf8'));
   assert.ok(zhSearch.some((row) => row.url === '/zh/controversies/'), 'search-index-zh.json missing /zh/controversies/');
   assert.ok(enSearch.some((row) => row.url === '/en/controversies/'), 'search-index-en.json missing /en/controversies/');
+});
+
+test('controversies qualification filter resolves legacy evidenceIds via getClaimEvidence', () => {
+  const syntheticCatalog = {
+    evidence: [
+      { id: 'ev-legacy-qual', sourceId: 'src-1', locator: 'p. 1', summary: 'Qualifies legacy claim', relation: 'qualifies' },
+      { id: 'ev-legacy-sup', sourceId: 'src-1', locator: 'p. 2', summary: 'Supports legacy claim', relation: 'supports' },
+    ],
+    claims: [
+      { id: 'cl-legacy-qual', status: 'reviewed', evidenceIds: ['ev-legacy-qual'] },
+      { id: 'cl-legacy-sup', status: 'reviewed', evidenceIds: ['ev-legacy-sup'] },
+    ],
+  };
+  const qualified = syntheticCatalog.claims.filter((c) =>
+    getClaimEvidence(syntheticCatalog, c).some((link) => link.relation === 'qualifies'),
+  );
+  assert.deepEqual(qualified.map((c) => c.id), ['cl-legacy-qual']);
+
+  const pageSrc = readFileSync(new URL('../app/(locale)/[lang]/controversies/page.tsx', import.meta.url), 'utf8');
+  assert.match(pageSrc, /getClaimEvidence\(catalog,\s*c\)\.some\(/);
 });

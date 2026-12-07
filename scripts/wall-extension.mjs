@@ -1,3 +1,5 @@
+import { add, decimal, divide as div, exactResult, fixed, multiply as mul, rational as q, subtract as sub } from './exact-rational.mjs';
+
 // Closed author-designed companion teaching extension bound to CASE-WALL-CONNECT v1.0.0.
 // Every wall-service parameter (marginal electricity intensities, NMVOC, blue water,
 // watershed multipliers, unit costs, discount rate, basic GSD) is AUTHOR-INVENTED;
@@ -237,23 +239,7 @@ export function validateWallExtensionFacts(spec, published) {
   return errors;
 }
 
-// Exact BigInt rational arithmetic for Modules 1-5
-const gcd = (a, b) => { a = a < 0n ? -a : a; while (b) [a, b] = [b, a % b]; return a; };
-const q = (n, d = 1n) => {
-  if (!d) throw new TypeError('zero denominator');
-  if (d < 0n) { n = -n; d = -d; }
-  const g = gcd(n, d); return [n / g, d / g];
-};
-const decimal = value => {
-  if (!/^-?\d+(\.\d+)?$/.test(value)) throw new TypeError(`expected finite decimal string, got ${value}`);
-  const neg = value.startsWith('-');
-  const [whole, fraction = ''] = (neg ? value.slice(1) : value).split('.');
-  return q(BigInt(whole + fraction) * (neg ? -1n : 1n), 10n ** BigInt(fraction.length));
-};
-const add = (a, b) => q(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
-const sub = (a, b) => add(a, [-b[0], b[1]]);
-const mul = (a, b) => q(a[0] * b[0], a[1] * b[1]);
-const div = (a, b) => q(a[0] * b[1], a[1] * b[0]);
+// Exact BigInt rational arithmetic helpers for Modules 1-5 (reusing ./exact-rational.mjs)
 const pow = (a, n) => {
   let out = q(1n);
   for (let i = 0; i < n; i++) out = mul(out, a);
@@ -261,21 +247,8 @@ const pow = (a, n) => {
 };
 const abs = a => a[0] < 0n ? [-a[0], a[1]] : a;
 const cmp = (a, b) => { const n = a[0] * b[1] - b[0] * a[1]; return n < 0n ? -1 : n > 0n ? 1 : 0; };
-
-function fixed(a, places) {
-  const scale = 10n ** BigInt(places), mag = a[0] < 0n ? -a[0] : a[0];
-  let n = mag * scale / a[1];
-  if ((mag * scale % a[1]) * 2n >= a[1]) n++;
-  const sign = a[0] < 0n && n ? '-' : '', digits = String(n).padStart(places + 1, '0');
-  return places ? `${sign}${digits.slice(0, -places)}.${digits.slice(-places)}` : `${sign}${digits}`;
-}
 function result(a) {
-  let d = a[1], twos = 0, fives = 0;
-  while (d % 2n === 0n) { d /= 2n; twos++; }
-  while (d % 5n === 0n) { d /= 5n; fives++; }
-  const terminating = d === 1n, places = Math.max(twos, fives);
-  const exact = terminating ? (places ? fixed(a, places).replace(/0+$/, '').replace(/\.$/, '') : String(a[0])) : `${a[0]}/${a[1]}`;
-  return { exact, fixed2: fixed(a, 2), fixed3: fixed(a, 3), fixed4: fixed(a, 4), fixed6: fixed(a, 6) };
+  return { exact: exactResult(a).exact, fixed2: fixed(a, 2), fixed3: fixed(a, 3), fixed4: fixed(a, 4), fixed6: fixed(a, 6) };
 }
 
 export function evaluateWallExtensionCase(spec) {

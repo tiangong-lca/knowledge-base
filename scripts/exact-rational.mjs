@@ -18,8 +18,13 @@ export function rational(numerator, denominator = 1n) {
 }
 
 export function decimal(value) {
-  const [whole, fraction = ''] = value.split('.');
-  return rational(BigInt(whole + fraction), 10n ** BigInt(fraction.length));
+  if (typeof value !== 'string' || !/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)) {
+    throw new TypeError(`invalid decimal: ${String(value)}`);
+  }
+  const negative = value.startsWith('-');
+  const [whole, fraction = ''] = (negative ? value.slice(1) : value).split('.');
+  const digits = BigInt(whole + fraction);
+  return rational(negative ? -digits : digits, 10n ** BigInt(fraction.length));
 }
 
 export function add(left, right) {

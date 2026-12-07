@@ -101,9 +101,36 @@ export function mergeScientificOutput(previous, rows, key) {
   return result;
 }
 
+function historicalBibliographyBytes(file, bytes) {
+  if (file?.path !== 'downloads/bibliography.json' && file?.path !== 'downloads/research.json') return null;
+  try {
+    const parsed = JSON.parse(bytes);
+    if (parsed?.artifactKind !== 'reader-bibliography' || parsed?.schemaVersion !== 2 || !Array.isArray(parsed.citations)) {
+      return null;
+    }
+    if (!parsed.citations.some(citation => citation && Object.hasOwn(citation, 'numericFacts'))) return null;
+    const legacy = {
+      ...parsed,
+      citations: parsed.citations.map(citation => {
+        if (!citation || !Object.hasOwn(citation, 'numericFacts')) return citation;
+        const { numericFacts: _omitted, ...rest } = citation;
+        return rest;
+      }),
+    };
+    return `${JSON.stringify(legacy, null, 2)}\n`;
+  } catch {
+    return null;
+  }
+}
+
 export function exactPublicJsonReceipt(file, bytes) {
-  return typeof bytes === 'string' && file.sha256 === (file.contentSha256 ?? file.sha256)
-    && file.sha256 === sha256(bytes) && file.bytes === Buffer.byteLength(bytes);
+  if (typeof bytes !== 'string' || file.sha256 !== (file.contentSha256 ?? file.sha256)) return false;
+  if (file.sha256 === sha256(bytes) && file.bytes === Buffer.byteLength(bytes)) return true;
+  // Pre-checkpoint historical receipts (2026-11-15..2026-11-21) predate exporting
+  // citations[*].numericFacts in bibliography.json / research.json; verify exact
+  // historical bytes after stripping only that post-checkpoint additive field.
+  const legacy = historicalBibliographyBytes(file, bytes);
+  return typeof legacy === 'string' && file.sha256 === sha256(legacy) && file.bytes === Buffer.byteLength(legacy);
 }
 
 /** The extractor supplies independently parsed native addresses and exact ordinary destinations. */

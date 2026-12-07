@@ -136,10 +136,9 @@ export async function refreshRevisionArtifacts(revId, { repo = defaultRepoRoot, 
   const newPin = editionDigest(revIndex);
   const cpPath = join(repo, 'scripts/reader-checkpoint.mjs');
   const cpSrc = await readFile(cpPath, 'utf8');
-  const updatedCp = cpSrc.replace(
-    /export const revisionsIndexPin = '[0-9a-f]{64}';/,
-    `export const revisionsIndexPin = '${newPin}';`,
-  );
+  const pinRe = /export const revisionsIndexPin = '[0-9a-f]{64}';/;
+  if (!pinRe.test(cpSrc)) throw new Error('Failed to update revisionsIndexPin');
+  const updatedCp = cpSrc.replace(pinRe, `export const revisionsIndexPin = '${newPin}';`);
   if (!updatedCp.includes(newPin)) throw new Error('Failed to update revisionsIndexPin');
   await writeFile(cpPath, updatedCp);
 

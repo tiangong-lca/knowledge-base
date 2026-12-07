@@ -11,11 +11,17 @@ import { getPresentationUnits } from './reader-numbering.mjs';
 import { getEnSourcePublisher, getEnSourceTitle } from './reader-citation-display.mjs';
 import { validateRepository } from './validate.mjs';
 
+export function filterPublishedEnClaims(enClaims, publishedClaims) {
+  const reviewedIds = new Set((publishedClaims ?? []).map(c => c.id));
+  return (enClaims ?? []).filter(c => c && c.status === 'published' && reviewedIds.has(c.id));
+}
+
 export function renderRedirectHtml(entry, origin = 'https://prism.tiangong.earth') {
   const destPath = entry.to.endsWith('/') ? entry.to : `${entry.to}/`;
   const canonical = `${origin.replace(/\/$/, '')}${destPath}`;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const anchorsJson = JSON.stringify(entry.anchors ?? {}).replace(/</g, '\\u003c');
+  const safeJson = value => JSON.stringify(value).replace(/</g, '\\u003c');
+  const anchorsJson = safeJson(entry.anchors ?? {});
   const isRelocate = entry.kind === 'relocate';
   const isEn = entry.lang === 'en' || String(entry.from ?? '').startsWith('/en/') || destPath.startsWith('/en/');
   const defaultHash = entry.defaultAnchor ? (entry.defaultAnchor.startsWith('#') ? entry.defaultAnchor : `#${entry.defaultAnchor}`) : '';
@@ -55,13 +61,14 @@ export function renderRedirectHtml(entry, origin = 'https://prism.tiangong.earth
   </main>
   <script>
     (function () {
-      var dest = ${JSON.stringify(destPath)};
+      var dest = ${safeJson(destPath)};
       var map = ${anchorsJson};
-      var fallbackHash = ${JSON.stringify(defaultHash ? `#${encodeURIComponent(defaultHash.slice(1))}` : '')};
+      var fallbackHash = ${safeJson(defaultHash ? `#${encodeURIComponent(defaultHash.slice(1))}` : '')};
       var rawHash = window.location.hash ? window.location.hash.slice(1) : '';
       var decoded = rawHash;
       try { decoded = decodeURIComponent(rawHash); } catch (e) {}
-      var nextHash = decoded ? (map[decoded] ? '#' + encodeURIComponent(map[decoded]) : '#' + encodeURIComponent(decoded)) : fallbackHash;
+      var mapped = Object.prototype.hasOwnProperty.call(map, decoded) && typeof map[decoded] === 'string' ? map[decoded] : '';
+      var nextHash = decoded ? (mapped ? '#' + encodeURIComponent(mapped) : '#' + encodeURIComponent(decoded)) : fallbackHash;
       var target = dest + nextHash;
       var link = document.getElementById('redirect-link');
       if (link) link.setAttribute('href', target);
@@ -224,7 +231,7 @@ export async function exportArtifacts(validateSource, validateOutput) {
       kind: 'Index',
     },
     ...readMdxMeta('content-en/docs', '/en/docs').map(p => ({ ...p, kind: 'Chapter' })),
-    ...(enClaimsDoc.claims || []).map(c => ({ title: c.text, text: c.scope || '', url: `/en/claims/#${c.id}`, kind: 'Note' })),
+    ...filterPublishedEnClaims(enClaimsDoc.claims, published.claims).map(c => ({ title: c.text, text: c.scope || '', url: `/en/claims/#${c.id}`, kind: 'Note' })),
     ...published.concepts.map(c => ({ title: formatConceptEn(c.english || c.label), text: formatConceptEn(c.english || ''), url: `/en/concepts/#${c.id}`, kind: 'Concept' })),
     ...published.sources.map(s => ({ title: getEnSourceTitle(s, enBibDoc), text: getEnSourcePublisher(s, enBibDoc), url: `/en/sources/#${s.id}`, kind: 'Source' })),
   ];

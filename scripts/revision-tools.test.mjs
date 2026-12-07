@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import {
   applyCatalogAndMdxTransform,
   assertNoInternalIds,
   validateMdxInvariants,
 } from './revision-apply.mjs';
+import { refreshRevisionArtifacts } from './revision-refresh.mjs';
+import { createUiRevision } from './revision-ui.mjs';
 import { extractRenderedArticleText } from './reader-extract-text.mjs';
 
 function makeFixture() {
@@ -166,4 +172,103 @@ test('extractRenderedArticleText extracts headings, paragraphs, tables, and igno
   assert.match(text, /\| 气候 \| 1\.2 \|/);
   assert.doesNotMatch(text, /Skip navigation/);
   assert.doesNotMatch(text, /__ignored/);
+});
+
+async function makeTempRevisionRepo({ includePin = true } = {}) {
+  const repo = await mkdtemp(join(tmpdir(), 'kb-rev-tools-'));
+  await mkdir(join(repo, 'config/revisions'), { recursive: true });
+  await mkdir(join(repo, 'scripts'), { recursive: true });
+  await mkdir(join(repo, 'out/_next/static/css'), { recursive: true });
+  await mkdir(join(repo, 'out/downloads'), { recursive: true });
+  await mkdir(join(repo, 'out/zh/changes'), { recursive: true });
+  await writeFile(join(repo, 'config/book-edition.json'), JSON.stringify({ version: 1, units: [] }) + '\n');
+  await writeFile(
+    join(repo, 'config/revisions/index.json'),
+    JSON.stringify({ schemaVersion: 1, checkpointId: 'checkpoint-2026-11-21', revisions: [] }, null, 2) + '\n',
+  );
+  const cpBody = includePin
+    ? `export const revisionsIndexPin = '${'0'.repeat(64)}';\n`
+    : `export const otherConstant = 'missing-pin';\n`;
+  await writeFile(join(repo, 'scripts/reader-checkpoint.mjs'), cpBody);
+  await writeFile(join(repo, 'out/_next/static/css/app.css'), 'body{color:#111;}\n');
+  await writeFile(join(repo, 'out/downloads/bibliography.json'), '{"schemaVersion":2}\n');
+  await writeFile(join(repo, 'out/zh/changes/index.html'), '<main id="main-content">changes</main>');
+  execFileSync('git', ['init', '-q'], { cwd: repo });
+  execFileSync('git', ['add', 'config', 'scripts'], { cwd: repo });
+  execFileSync('git', ['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.org', 'commit', '-qm', 'init'], { cwd: repo });
+  return repo;
+}
+
+test('createUiRevision fails closed when revisionsIndexPin cannot be replaced and succeeds on valid repo', async () => {
+  const brokenRepo = await makeTempRevisionRepo({ includePin: false });
+  try {
+    await assert.rejects(
+      () => createUiRevision({
+        id: 'ui-broken-test',
+        date: '2026-12-07',
+        task: 'tiangong-lca/knowledge-base#412',
+        title: 'UI test',
+        rationale: 'Verify pin replacement guard.',
+        routes: ['/docs/book/sample'],
+        repo: brokenRepo,
+        skipBuild: true,
+        verify: false,
+      }),
+      /Failed to update revisionsIndexPin/,
+    );
+  } finally {
+    await rm(brokenRepo, { recursive: true, force: true });
+  }
+
+  const validRepo = await makeTempRevisionRepo({ includePin: true });
+  try {
+    const res = await createUiRevision({
+      id: 'ui-valid-test',
+      date: '2026-12-07',
+      task: 'tiangong-lca/knowledge-base#412',
+      title: 'UI test',
+      rationale: 'Verify UI revision registration.',
+      routes: ['/docs/book/sample'],
+      htmlTargets: ['downloads/bibliography.json'],
+      repo: validRepo,
+      skipBuild: true,
+      verify: false,
+    });
+    assert.equal(res.revId, 'ui-valid-test');
+    assert.equal(res.count, 2);
+    const cp = await readFile(join(validRepo, 'scripts/reader-checkpoint.mjs'), 'utf8');
+    assert.match(cp, new RegExp(`export const revisionsIndexPin = '${res.newPin}';`));
+    const rev = JSON.parse(await readFile(join(validRepo, 'config/revisions/ui-valid-test.json'), 'utf8'));
+    assert.deepEqual(rev.publicArtifacts.map(a => a.path), ['downloads/bibliography.json', 'asset:reader-css']);
+  } finally {
+    await rm(validRepo, { recursive: true, force: true });
+  }
+});
+
+test('refreshRevisionArtifacts rejects unknown revision IDs and missing pin declarations', async () => {
+  const repo = await makeTempRevisionRepo({ includePin: true });
+  try {
+    await assert.rejects(
+      () => refreshRevisionArtifacts('nonexistent-rev', { repo }),
+      /Revision nonexistent-rev not found/,
+    );
+    await createUiRevision({
+      id: 'ui-refresh-test',
+      date: '2026-12-07',
+      task: 'tiangong-lca/knowledge-base#412',
+      title: 'UI refresh test',
+      rationale: 'Verify refresh guard.',
+      routes: ['/docs/book/sample'],
+      repo,
+      skipBuild: true,
+      verify: false,
+    });
+    await writeFile(join(repo, 'scripts/reader-checkpoint.mjs'), 'export const noPinHere = true;\n');
+    await assert.rejects(
+      () => refreshRevisionArtifacts('ui-refresh-test', { repo, includeCss: true, targets: [] }),
+      /Failed to update revisionsIndexPin/,
+    );
+  } finally {
+    await rm(repo, { recursive: true, force: true });
+  }
 });

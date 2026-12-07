@@ -13,59 +13,77 @@ import { baseOptions } from '@/lib/layout.shared';
 import type { Locale } from '@/lib/i18n';
 import { SiteFooter } from '@/components/site-footer';
 import { entryDestination, languageDestination, saveManualLanguage } from '@/lib/locale-preference.mjs';
+import { loadSearchIndex, resolveInitialSearchEntries } from '@/lib/search-index-client.mjs';
 import enUi from '@/config/editions/en/ui.json';
 
 export type SearchEntry = { title: string; text: string; url: string; kind: string };
-const SearchContext = createContext<{ lang: Locale; entries: SearchEntry[] }>({ lang: 'zh', entries: [] });
+const EMPTY_ENTRIES: SearchEntry[] = [];
+const SearchContext = createContext<{ lang: Locale; entries: SearchEntry[] }>({ lang: 'zh', entries: EMPTY_ENTRIES });
 const searchIndexCache: Partial<Record<Locale, SearchEntry[]>> = {};
 
 // Retain local knowledge matching, with the same accessible search controls as Docs.
 function KnowledgeSearchDialog(props: SharedProps) {
   const { lang, entries: initialEntries } = useContext(SearchContext);
+  const [entriesLang, setEntriesLang] = useState<Locale>(lang);
   const [loadedEntries, setLoadedEntries] = useState<SearchEntry[]>(() =>
-    initialEntries.length > 0 ? initialEntries : (searchIndexCache[lang] ?? []),
+    resolveInitialSearchEntries(lang, initialEntries, searchIndexCache),
   );
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [query, setQuery] = useState('');
   const previousFocus = useRef<HTMLElement | null>(null);
 
+  if (entriesLang !== lang) {
+    setEntriesLang(lang);
+    setLoadedEntries(resolveInitialSearchEntries(lang, initialEntries, searchIndexCache));
+    setLoadError(false);
+    setLoading(false);
+  }
+
   useEffect(() => {
-    if (!props.open) return;
-    if (initialEntries.length > 0) {
-      setLoadedEntries(initialEntries);
+    const nextEntries = resolveInitialSearchEntries(lang, initialEntries, searchIndexCache);
+    setLoadedEntries(nextEntries);
+    setLoadError(false);
+    if (!props.open) {
+      setLoading(false);
       return;
     }
-    const cached = searchIndexCache[lang];
-    if (cached) {
-      setLoadedEntries(cached);
+    if (initialEntries.length > 0 || Array.isArray(searchIndexCache[lang])) {
+      setLoading(false);
       return;
     }
     let cancelled = false;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : undefined;
     setLoading(true);
-    fetch(`/downloads/search-index-${lang}.json`)
-      .then(res => (res.ok ? res.json() : []))
+    loadSearchIndex(lang, { cache: searchIndexCache, signal: controller?.signal })
       .then((data: SearchEntry[]) => {
-        if (cancelled || !Array.isArray(data)) return;
-        searchIndexCache[lang] = data;
+        if (cancelled) return;
         setLoadedEntries(data);
+        setLoadError(false);
       })
-      .catch(() => {})
+      .catch(() => {
+        if (cancelled) return;
+        setLoadedEntries([]);
+        setLoadError(true);
+      })
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
     return () => {
       cancelled = true;
+      controller?.abort();
     };
-  }, [props.open, lang, initialEntries]);
+  }, [props.open, lang, initialEntries, retryCount]);
 
   const results = useMemo<SearchItemType[]>(() => {
     const needle = query.trim().toLocaleLowerCase();
-    if (!needle) return [];
+    if (!needle || entriesLang !== lang) return [];
     return loadedEntries.filter(entry => `${entry.title} ${entry.text}`.toLocaleLowerCase().includes(needle)).slice(0, 12).map((entry, index) => ({
       id: `knowledge-result-${index}`, type: 'page', url: entry.url,
       content: <span className="flex min-w-0 flex-col gap-1"><span className="text-xs text-fd-muted-foreground">{entry.kind}</span><span className="font-medium">{entry.title}</span><span className="text-xs text-fd-muted-foreground">{entry.text.slice(0, 100)}</span></span>,
     }));
-  }, [loadedEntries, query]);
+  }, [entriesLang, lang, loadedEntries, query]);
 
   const isEn = lang === 'en';
   return <SearchDialog {...props} search={query} onSearchChange={setQuery}>
@@ -86,13 +104,26 @@ function KnowledgeSearchDialog(props: SharedProps) {
       <SearchDialogList
         items={results}
         Empty={() => (
-          <p role="status" className="px-4 py-10 text-center text-sm text-fd-muted-foreground">
+          <div role="status" className="px-4 py-10 text-center text-sm text-fd-muted-foreground">
             {loading
               ? (isEn ? 'Loading search index…' : '正在加载搜索索引…')
-              : query.trim()
-                ? (isEn ? enUi.searchNoResults : '没有找到匹配内容。可换用英文原词或查看全书导览。')
-                : (isEn ? enUi.searchEmptyQuery : '试试「waste」「功能单位」或某个来源的名称。')}
-          </p>
+              : loadError
+                ? (
+                  <>
+                    <p>{isEn ? 'Unable to load the search index.' : '搜索索引加载失败，请重试。'}</p>
+                    <button
+                      type="button"
+                      onClick={() => setRetryCount(count => count + 1)}
+                      style={{ marginTop: '0.75rem', textDecoration: 'underline', cursor: 'pointer' }}
+                    >
+                      {isEn ? 'Retry' : '重试'}
+                    </button>
+                  </>
+                )
+                : query.trim()
+                  ? (isEn ? enUi.searchNoResults : '没有找到匹配内容。可换用英文原词或查看全书导览。')
+                  : (isEn ? enUi.searchEmptyQuery : '试试「waste」「功能单位」或某个来源的名称。')}
+          </div>
         )}
       />
     </SearchDialogContent>
@@ -130,7 +161,7 @@ const localesList = [
 
 export function SiteProvider({
   lang = 'zh',
-  entries = [],
+  entries = EMPTY_ENTRIES,
   publishedPaths,
   children,
 }: {
