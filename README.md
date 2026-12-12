@@ -14,8 +14,9 @@ checkPaths:
   - "package.json"
   - "app/**"
   - "scripts/**"
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 2954604c0680ca58ee5e4a9614f09de4219af7e1
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: a51de3484552bd618af94335ebc989eeff642254
+lastReviewedNote: "Knowledge Base #416: reviewed scoped Fumadocs core/UI and React-types maintenance through exact whole-manifest historical projection, preserving raw current bytes, original checkpoint/revisions, scientific content, reader boundaries and release authority."
 ---
 
 # LCA Living Knowledge Base and Review

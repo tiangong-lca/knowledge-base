@@ -95,6 +95,18 @@ export async function readReadableBookHistoryFiles(root, fixedFiles) {
       .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
       .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
       .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"')));
+  } else if (manifestSha === 'c73d9a07c6ea73319751f17891b2834fa5cfd6c5400d6013647464254e55574b') {
+    // #416: one independently qualified Fumadocs/React-types maintenance manifest.
+    // Preserve every earlier manifest identity and all raw current source reads.
+    files.set('package.json', Buffer.from(manifest.toString()
+      .replace('"fumadocs-core": "16.19.9"', '"fumadocs-core": "16.17.10"')
+      .replace('"fumadocs-ui": "16.19.9"', '"fumadocs-ui": "16.17.10"')
+      .replace('"fumadocs-mdx": "15.6.4"', '"fumadocs-mdx": "15.4.10"')
+      .replace('"@types/react": "19.3.3"', '"@types/react": "19.3.0"')
+      .replace('"next": "16.4.6"', '"next": "16.4.4"')
+      .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
+      .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
+      .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"')));
   }
   return files;
 }

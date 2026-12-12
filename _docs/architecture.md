@@ -16,8 +16,9 @@ checkPaths:
   - "scripts/**"
   - "package.json"
   - ".github/**"
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 2954604c0680ca58ee5e4a9614f09de4219af7e1
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: a51de3484552bd618af94335ebc989eeff642254
+lastReviewedNote: "Knowledge Base #416: reviewed scoped Fumadocs core/UI and React-types maintenance through exact whole-manifest historical projection, preserving raw current bytes, original checkpoint/revisions, scientific content, reader boundaries and release authority."
 ---
 
 # Publication architecture
@@ -1118,14 +1119,84 @@ actual source hashing through `readReadableBookFiles` and
 SHA-256 (`49fc65f45e5908fa0ad7d86c19cdf8266709d754af3754665f545c0af47b500a` for
 the frozen `checkpoint-2026-11-21` snapshot,
 `24971188eceb36fa984f9abf64c296347952200e6bc1338ceecb409ec989c30b` for #408, and
-`32f212e1ee0a98cf915427d99096728afacce1c285b72d14e20f6473cd2c938b` for the current
-manifest) before reconstructing the original baseline manifest bytes for historical
+`32f212e1ee0a98cf915427d99096728afacce1c285b72d14e20f6473cd2c938b` for the prior
+Fumadocs manifest, and `c73d9a07c6ea73319751f17891b2834fa5cfd6c5400d6013647464254e55574b`
+for the #416 maintenance manifest) before reconstructing the original baseline manifest bytes for historical
 replay. Other manifest changes retain their real bytes and encounter the existing
 history guards. Compiled `asset:reader-css` remains byte-identical
 (`d68d405ab3707ddda5feb7b0a3cac00ccabe0cc6533432dfa88df1e67daaef84`), original
 scientific baselines and reviewed receipts retain their identities, builds execute
 the actual installed patched dependencies, and exported source identity continues
 to describe the actual Git state.
+
+### Dependency maintenance qualification (`#416`)
+
+Dependabot #414 (Fumadocs) and #415 (React types) passed the independent 41-unit,
+184-file historical checkpoint verification, then failed current source qualification
+with `Checkpoint source state differs from reviewed checkpoint`: their complete
+`package.json` hashes were not approved for historical replay. The exact rejected
+hashes were `847594bc8441eeb2339c5266633eb4d9d2d8fcdd1c6e2de4868ecc02a18daa89`
+and `16a40c5e1baefa4ec1c7e575e46c80124baa86f8476c28e76f7ea9b9ad9579ba`.
+The owner maintenance path adds one exact whole-manifest branch to
+`readReadableBookHistoryFiles`; raw current file reads, every older approved
+manifest, the original checkpoint/snapshot and all editorial revisions stay intact.
+An unknown package, script, metadata or unrelated version edit still retains its
+actual bytes and encounters the existing source guard.
+
+On 2026-12-12, Context7's Fumadocs upgrade guidance and exact npm registry metadata
+were checked together. The registry's latest core/UI release was 16.20.4 and
+React types was 19.3.3. Core/UI must have the same exact version, and their
+React/Next peers admit the existing React/React DOM 19.3.1 and Next 16.4.6.
+Compatibility also requires the independent historical renderer and actual
+compiled CSS checks, not just peer ranges:
+
+| Candidate | Actual compatibility result |
+| --- | --- |
+| Fumadocs core/UI 16.20.4, existing MDX 15.6.4 | Typecheck passed; 861/862 repository tests passed, but historical heading SVG qualification and compiled CSS export failed. |
+| Fumadocs core/UI 16.19.11 | Raises Lucide dependency to ^1.87; historical SVG shape and compiled CSS export failed. |
+| Fumadocs core/UI 16.19.10 | Focused historical/maintenance tests passed; actual compiled CSS export failed. |
+| Fumadocs core/UI 16.19.8 (the original PR pair), React types 19.3.3 | Focused tests and complete production build/export passed; CSS exactly matched the original approved receipt. |
+| Fumadocs core/UI 16.19.9, React types 19.3.3 | Selected: all 862 tests passed, historical replay passed, and production build/export preserved the original compiled CSS receipt. |
+
+The selected compatible scoped versions are
+[`fumadocs-core@16.19.9`](https://registry.npmjs.org/fumadocs-core/16.19.9),
+[`fumadocs-ui@16.19.9`](https://registry.npmjs.org/fumadocs-ui/16.19.9), and
+[`@types/react@19.3.3`](https://registry.npmjs.org/@types%2freact/19.3.3).
+The higher 16.19.10/16.19.11 candidates and current stable 16.20.4 fail the existing
+renderer/CSS controls, so they are not treated as compatible merely because their
+peer ranges admit installation. The selected pair retains the original Lucide
+1.81 closure and MDX 15.6.4. Its actual CSS fingerprint remains
+`25079738bc3dce6cf4b6e944c60a8cdc1c5984065e8ec7f4c40180c91129fb3b`.
+Raw current package bytes hash to
+`c73d9a07c6ea73319751f17891b2834fa5cfd6c5400d6013647464254e55574b`;
+only the historical loader projects that exact approved identity to the unchanged
+original baseline manifest `6c45509459669d6cf9bb739b3fdce9c189c18ab836748ea6fe5ee0d86aec7d7d`.
+
+The [16.20.0 upstream release](https://github.com/fuma-nama/fumadocs/releases/tag/fumadocs%4016.20.0)
+documents bundled icons and changed default MDX content loading. A discarded,
+unrequested MDX 16.1.2 trial failed actual `data.toc` typechecks and the historical
+`esbuild` import path; MDX stays at 15.6.4. That trial's automatically generated
+release-age exception was removed. pnpm-workspace.yaml, Next, React, styling,
+compiler and package-manager pins remain unchanged. Only named Fumadocs core/UI
+and React types are considered; each candidate lock starts from the original
+lock so failed trial dependency closures cannot enter the selected result.
+
+No scientific/editorial source, public revision record, output receipt, renderer
+qualification rule or historical snapshot is rewritten. Actual current dependency
+qualification uses frozen installation, full historical replay, negative
+manifest/source tests, the repository suite, types and production build/export.
+Software checks grant no scientific/editorial approval, public release permission
+or authority to rewrite the checkpoint. Uncommitted exports remain visibly
+working previews and report actual Git source identity.
+
+Local validation on Node 24.19.0 / pnpm 12.16.1 passed frozen installation,
+862/862 repository tests, 41-unit/184-file historical checkpoint verification with
+Git byte comparison, type generation/TypeScript, and the complete production
+build/export (1,312 claims, working-preview identity). Strict Docpact configuration
+and changed-path lint pass. Hosted Linux CI, Windows qualification and visual
+reader review are not claimed by these local checks; no hosted workflow, public
+revision or publication was performed. The primary agent owns the later commit,
+reviewed PR and exact workspace integration.
 
 Next.js App Router, Fumadocs MDX/UI, React, TypeScript and Tailwind produce a static site. Chinese was the initial publication language; on 2026-11-23 (`#246`) the user authorized a meaning-equivalent English edition adopting the workspace `docs`/`tidas` bilingual routing pattern (`/zh/**` and `/en/**` full prefixes, `/` as Chinese `x-default` home, `/zh/` canonical to `/`, client-side language negotiation on `/` using `tiangong.manual-language`, hreflang restricted to published counterparts, and no edge language redirects), while retaining client-side per-language static search (no external hosted search service) and keeping `/downloads/manifest.json` intact for EdgeOne verification. Exact compatible dependencies and the pnpm lockfile are authoritative.
 
