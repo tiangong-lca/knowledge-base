@@ -16,8 +16,9 @@ checkPaths:
   - "content/**"
   - "scripts/**"
   - "releases/**"
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 2954604c0680ca58ee5e4a9614f09de4219af7e1
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: a51de3484552bd618af94335ebc989eeff642254
+lastReviewedNote: "Knowledge Base #416: reviewed scoped Fumadocs core/UI and React-types maintenance through exact whole-manifest historical projection, preserving raw current bytes, original checkpoint/revisions, scientific content, reader boundaries and release authority."
 ---
 
 # Publication contract
@@ -49,6 +50,15 @@ commands remain unchanged. CI tests, typechecking, governed-change checks, artif
 dependencies and hosting Git publisher keep their existing owners. No reusable
 validation token, skip variable or new source-admission cache is introduced.
 
+
+Runtime-only dependency maintenance retains the existing complete-manifest
+qualification boundary: `readReadableBookFiles` reports actual current bytes;
+`readReadableBookHistoryFiles` may reconstruct the original package manifest only
+after its exact approved SHA-256 matches. The #416 Fumadocs/React-types maintenance
+adds one such identity while retaining every older approved manifest and the
+original checkpoint and historical snapshot. Installed current dependencies and
+exported Git source identity are never replaced by the replay projection. See
+[dependency maintenance qualification](architecture.md#dependency-maintenance-qualification-416).
 
 ## Scoped scientific successors
 

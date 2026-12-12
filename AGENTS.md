@@ -13,8 +13,9 @@ checkPaths:
   - "AGENTS.md"
   - ".docpact/config.yaml"
   - "_docs/**"
-lastReviewedAt: 2026-12-07
-lastReviewedCommit: 2954604c0680ca58ee5e4a9614f09de4219af7e1
+lastReviewedAt: 2026-12-12
+lastReviewedCommit: a51de3484552bd618af94335ebc989eeff642254
+lastReviewedNote: "Knowledge Base #416: reviewed dependency maintenance compatibility and exact-manifest historical projection; ownership, publication/scientific authority, original checkpoint, reader and Git coordination requirements remain unchanged."
 ---
 
 # Knowledge Base contributor contract
