@@ -13,9 +13,9 @@ checkPaths:
   - "AGENTS.md"
   - ".docpact/config.yaml"
   - "_docs/**"
-lastReviewedAt: 2026-12-12
-lastReviewedCommit: a51de3484552bd618af94335ebc989eeff642254
-lastReviewedNote: "Knowledge Base #416: reviewed dependency maintenance compatibility and exact-manifest historical projection; ownership, publication/scientific authority, original checkpoint, reader and Git coordination requirements remain unchanged."
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: c17645e8a25d54645b606a8156350fa319b5e193
+lastReviewedNote: "Knowledge-base #422: reviewed Fumadocs 16.20.1, PostCSS 8.5.34, and security-patched semver 7.8.6 maintenance manifest plus UI CSS revision fumadocs-postcss-upgrade-422; governance and publication boundaries remain unchanged."
 ---
 
 # Knowledge Base contributor contract

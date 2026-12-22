@@ -107,6 +107,18 @@ export async function readReadableBookHistoryFiles(root, fixedFiles) {
       .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
       .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
       .replace('"postcss": "8.5.33"', '"postcss": "8.5.32"')));
+  } else if (manifestSha === '2f75f7f6244349d952882c902fcce24da7c6ad129ca9a131542574ce2f4927cd') {
+    // #422: one independently qualified Fumadocs 16.20.1 / PostCSS 8.5.34 / semver 7.8.6 maintenance manifest.
+    // Preserve every earlier manifest identity and all raw current source reads.
+    files.set('package.json', Buffer.from(manifest.toString()
+      .replace('"fumadocs-core": "16.20.1"', '"fumadocs-core": "16.17.10"')
+      .replace('"fumadocs-ui": "16.20.1"', '"fumadocs-ui": "16.17.10"')
+      .replace('"fumadocs-mdx": "15.6.4"', '"fumadocs-mdx": "15.4.10"')
+      .replace('"@types/react": "19.3.3"', '"@types/react": "19.3.0"')
+      .replace('"next": "16.4.6"', '"next": "16.4.4"')
+      .replace('"@tailwindcss/postcss": "4.3.5"', '"@tailwindcss/postcss": "4.3.4"')
+      .replace('"tailwindcss": "4.3.5"', '"tailwindcss": "4.3.4"')
+      .replace('"postcss": "8.5.34"', '"postcss": "8.5.32"')));
   }
   return files;
 }

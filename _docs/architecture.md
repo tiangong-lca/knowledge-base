@@ -16,9 +16,9 @@ checkPaths:
   - "scripts/**"
   - "package.json"
   - ".github/**"
-lastReviewedAt: 2026-12-12
-lastReviewedCommit: a51de3484552bd618af94335ebc989eeff642254
-lastReviewedNote: "Knowledge Base #416: reviewed scoped Fumadocs core/UI and React-types maintenance through exact whole-manifest historical projection, preserving raw current bytes, original checkpoint/revisions, scientific content, reader boundaries and release authority."
+lastReviewedAt: 2026-12-22
+lastReviewedCommit: c17645e8a25d54645b606a8156350fa319b5e193
+lastReviewedNote: "Knowledge-base #422: reviewed Fumadocs 16.20.1, PostCSS 8.5.34, and security-patched semver 7.8.6 maintenance manifest plus UI CSS revision fumadocs-postcss-upgrade-422; editorial content and publication boundaries remain unchanged."
 ---
 
 # Publication architecture
