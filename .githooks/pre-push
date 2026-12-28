@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[pre-push] knowledge-base: running typecheck and publication validation..."
+pnpm typecheck
+pnpm validate

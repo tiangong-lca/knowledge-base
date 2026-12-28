@@ -11,7 +11,8 @@
     "dev": "next dev",
     "validate": "node scripts/validate.mjs",
     "test": "node --test scripts/*.test.mjs",
-    "build": "pnpm validate && next build && node scripts/export.mjs",
+    "build:web": "next build && node scripts/export.mjs",
+    "build": "pnpm validate && pnpm build:web",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
