@@ -13,9 +13,9 @@ checkPaths:
   - "AGENTS.md"
   - ".docpact/config.yaml"
   - "_docs/**"
-lastReviewedAt: 2026-12-22
-lastReviewedCommit: c17645e8a25d54645b606a8156350fa319b5e193
-lastReviewedNote: "Knowledge-base #422: reviewed Fumadocs 16.20.1, PostCSS 8.5.34, and security-patched semver 7.8.6 maintenance manifest plus UI CSS revision fumadocs-postcss-upgrade-422; governance and publication boundaries remain unchanged."
+lastReviewedAt: "2026-12-29"
+lastReviewedCommit: "485fb4ddc094ce12f8163220d07ca6a6302d955c"
+lastReviewedNote: "Routed checks to isolated local Linux pool, replaced cargo install docpact with verified prebuilt 0.1.9, split EdgeOne build:web command, skipped redundant main push build, and added pre-push hook."
 ---
 
 # Knowledge Base contributor contract

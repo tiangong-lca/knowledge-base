@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm exec next build && node scripts/export.mjs",
   "outputDirectory": "out",
   "installCommand": "pnpm install --frozen-lockfile",
   "nodeVersion": "24.18.0",
