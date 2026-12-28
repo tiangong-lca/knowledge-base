@@ -219,14 +219,14 @@ jobs:
           if node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const { scripts = {} } = JSON.parse(readFileSync('package.json', 'utf8'));
-          const audited = scripts['build:web'] === 'next build && node scripts/export.mjs'
-            && (scripts.build === 'pnpm validate && pnpm build:web' || scripts.build === 'pnpm validate && next build && node scripts/export.mjs')
+          const audited = scripts.build === 'pnpm validate && next build && node scripts/export.mjs'
             && scripts.validate === 'node scripts/validate.mjs'
             && ['prebuild', 'postbuild', 'prevalidate', 'postvalidate'].every((hook) => !Object.hasOwn(scripts, hook));
           process.exit(audited ? 0 : 1);
           NODE
           then
-            pnpm run build:web
+            pnpm exec next build
+            node scripts/export.mjs
           else
             pnpm build
           fi
